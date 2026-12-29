@@ -410,9 +410,6 @@ $('authGuest').onclick=()=>{localStorage.removeItem('etec_account');localStorage
 $('authForgot').onclick=async()=>{const email=$('authEmail').value.trim();if(!email){$('authMsg').textContent='Enter your email above first, then tap Forgot password.';return}
  try{await fbAuth.sendPasswordResetEmail(email);$('authMsg').textContent='Reset email sent. Check your inbox and Spam.'}catch(e){authErr(e)}};
 $('authOut').onclick=async()=>{if(fbAuth)await fbAuth.signOut();localStorage.removeItem('etec_account');$('authDrawer').classList.add('hidden');refreshAccount();renderLevels()};
-refreshAccount();renderLevels();progress();
- alert('Welcome, '+u.name.split(' ')[0]+'! Your streak, levels and certificates are saved to your account.');};
-$('authOut').onclick=()=>{localStorage.removeItem('etec_account');$('authDrawer').classList.add('hidden');refreshAccount();renderLevels()};
 refreshAccount();renderLevels();
 
 applyS();refresh();renderLevels();
