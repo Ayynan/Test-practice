@@ -32,6 +32,10 @@ label{font-weight:750;display:block;margin:18px 0 9px}select,input[type=range]{w
 .exp{background:var(--soft);border-radius:16px;padding:16px;line-height:1.65}
 .drawer{position:fixed;inset:0;background:rgba(10,25,21,.45);z-index:40}.panel{position:absolute;right:0;top:0;height:100%;width:min(380px,92vw);background:var(--surface);padding:24px;overflow:auto}
 .switch{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.switch input[type=checkbox]{appearance:none;-webkit-appearance:none;width:52px;height:30px;border-radius:999px;background:#cbd5d1;position:relative;cursor:pointer;transition:.25s;flex:none;margin:0}
+.switch input[type=checkbox]::after{content:'';position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.25);transition:.25s}
+.switch input[type=checkbox]:checked{background:var(--brand)}
+.switch input[type=checkbox]:checked::after{left:25px}
 .listitem{padding:14px 0;border-bottom:1px solid var(--line);line-height:1.55}.small{color:var(--muted);font-size:14px;line-height:1.6}
 footer{text-align:center;color:var(--muted);padding:28px}.scorebig{font-size:72px;font-weight:900;letter-spacing:-.05em;color:var(--brand)}
 </style></head><body>
@@ -114,12 +118,50 @@ Q.forEach((q,i)=>{q.diff=(q.q.length>55||/average|percent|workers|speed|next num
 function rnd(a,b){return Math.floor(Math.random()*(b-a+1))+a}
 function shuffle(a){return a.sort(()=>Math.random()-.5)}
 function opts(ans,spread){let s=new Set([ans]);while(s.size<4){let v=ans+rnd(-spread,spread);if(v!==ans&&v>=0)s.add(v)}let o=shuffle([...s].map(String));return{o,a:o.indexOf(String(ans))}}
-function genMath(diff,n){let out=[];for(let i=0;i<n;i++){let q,ans,exp;
- if(diff==='easy'){let a=rnd(3,19),b=rnd(3,12);if(i%2){ans=a+b;q=`What is ${a} + ${b}?`;exp=`${a} + ${b} = ${ans}.`}else{ans=a*b;q=`What is ${a} × ${b}?`;exp=`${a} × ${b} = ${ans}.`}}
- else if(diff==='medium'){let a=rnd(12,48),b=rnd(3,9);if(i%3===0){ans=a*b;q=`A book costs ${a} riyals. How much do ${b} books cost?`;exp=`${a} × ${b} = ${ans} riyals.`}else if(i%3===1){let p=[10,20,25,50][rnd(0,3)];let base=rnd(2,12)*20;ans=base*p/100;q=`What is ${p}% of ${base}?`;exp=`${p}% of ${base} = ${ans}.`}else{let x=rnd(4,30);ans=x;q=`If 3x + ${b} = ${3*x+b}, what is x?`;exp=`3x = ${3*x}, so x = ${x}.`}}
- else{let a=rnd(6,18),b=rnd(4,15),c=rnd(5,40);if(i%3===0){ans=a*b-c;q=`What is ${a} × ${b} − ${c}?`;exp=`${a} × ${b} = ${a*b}. ${a*b} − ${c} = ${ans}.`}else if(i%3===1){let x=rnd(3,15);ans=x;q=`If 4(x + ${b}) = ${4*(x+b)}, what is x?`;exp=`x + ${b} = ${x+b}, so x = ${x}.`}else{let d=rnd(2,9),t=rnd(2,6);ans=d*t*10;q=`A car travels ${d*10} km in 1 hour. How far in ${t} hours at the same speed?`;exp=`${d*10} × ${t} = ${ans} km.`}}
- let oo=opts(ans,diff==='hard'?18:10);out.push({test:Math.random()<.7?'gat':'saat',cat:'quant',diff,q,o:oo.o,a:oo.a,e:exp,id:'g'+diff+q})}
- return out}
+function genMath(diff,n){let out=[];const names=['Ali','Sara','Omar','Noura','Khalid','Lama','Fahad','Reem'];
+const items=['notebooks','pens','books','apples','tickets','chairs','phones','bottles'];
+for(let i=0;i<n;i++){let q,ans,exp;const name=names[rnd(0,names.length-1)],item=items[rnd(0,items.length-1)],type=i%12;
+ if(diff==='easy'){
+  if(type===0){let a=rnd(7,89),b=rnd(6,67);ans=a+b;q=`What is ${a} + ${b}?`;exp=`${a} + ${b} = ${ans}.`}
+  else if(type===1){let a=rnd(20,99),b=rnd(3,19);ans=a-b;q=`What is ${a} − ${b}?`;exp=`${a} − ${b} = ${ans}.`}
+  else if(type===2){let a=rnd(3,12),b=rnd(3,12);ans=a*b;q=`What is ${a} × ${b}?`;exp=`${a} × ${b} = ${ans}.`}
+  else if(type===3){let b=rnd(3,12),ans=rnd(3,15);q=`What is ${b*ans} ÷ ${b}?`;exp=`${b} × ${ans} = ${b*ans}, so answer is ${ans}.`}
+  else if(type===4){let a=rnd(2,9),s=rnd(2,7);ans=a+4*s;q=`Next number? ${a}, ${a+s}, ${a+2*s}, ${a+3*s}, ?`;exp=`Add ${s} each time. Next is ${ans}.`}
+  else if(type===5){let a=rnd(3,15),b=rnd(2,9);ans=a*b;q=`${name} buys ${b} ${item} for ${a} riyals each. Total cost?`;exp=`${a} × ${b} = ${ans} riyals.`}
+  else if(type===6){let a=rnd(4,30);ans=a*2;q=`Double of ${a} is?`;exp=`${a} × 2 = ${ans}.`}
+  else if(type===7){let a=rnd(3,20)*2;ans=a/2;q=`Half of ${a} is?`;exp=`${a} ÷ 2 = ${ans}.`}
+  else if(type===8){let a=rnd(3,15);ans=a*a;q=`What is ${a} squared (${a}²)?`;exp=`${a} × ${a} = ${ans}.`}
+  else if(type===9){let a=rnd(10,60),b=rnd(5,40);ans=a+b;q=`${name} has ${a} riyals and earns ${b} more. How much now?`;exp=`${a} + ${b} = ${ans}.`}
+  else if(type===10){let a=rnd(5,25);ans=a*10;q=`What is ${a} × 10?`;exp=`${a} × 10 = ${ans}.`}
+  else{let a=rnd(2,12),b=rnd(2,12),c=rnd(2,20);ans=a*b+c;q=`What is ${a} × ${b} + ${c}?`;exp=`${a} × ${b} = ${a*b}. + ${c} = ${ans}.`}}
+ else if(diff==='medium'){
+  if(type===0){let p=[10,15,20,25,30,40,50,75][rnd(0,7)],base=rnd(2,20)*20;ans=base*p/100;q=`What is ${p}% of ${base}?`;exp=`${base} × ${p} ÷ 100 = ${ans}.`}
+  else if(type===1){let x=rnd(4,35),a=rnd(2,9),b=rnd(3,30);ans=x;q=`If ${a}x + ${b} = ${a*x+b}, what is x?`;exp=`${a}x = ${a*x}, so x = ${x}.`}
+  else if(type===2){let a=rnd(3,15),b=rnd(3,15),c=rnd(3,15);ans=Math.round((a+b+c)/3);q=`Average of ${a*3}, ${b*3} and ${c*3} is?`;ans=a+b+c;q=`Average of ${a*3}, ${b*3} and ${c*3} is?`;exp=`Sum = ${(a+b+c)*3}. ÷ 3 = ${ans}.`}
+  else if(type===3){let s=rnd(3,12)*10,t=rnd(2,7);ans=s*t;q=`A car travels ${s} km/h for ${t} hours. Distance?`;exp=`${s} × ${t} = ${ans} km.`}
+  else if(type===4){let a=rnd(2,8),s=rnd(2,6);ans=a+5*s*s;q=`Next number? ${a}, ${a+s}, ${a+4*s}, ${a+9*s}, ${a+16*s}, ?`;exp=`Pattern adds growing squares. Next is ${ans}.`}
+  else if(type===5){let w=rnd(4,20),l=rnd(4,20);ans=w*l;q=`Area of rectangle ${l} × ${w} is?`;exp=`${l} × ${w} = ${ans}.`}
+  else if(type===6){let price=rnd(4,20)*10,d=[10,20,25,50][rnd(0,3)];ans=price-price*d/100;q=`${item[0].toUpperCase()+item.slice(1)} price ${price} riyals, discount ${d}%. New price?`;exp=`Discount = ${price*d/100}. ${price} − ${price*d/100} = ${ans}.`}
+  else if(type===7){let a=rnd(2,9),b=rnd(2,9),k=rnd(3,12);ans=b*k;q=`Ratio of boys to girls is ${a}:${b}. If boys are ${a*k}, girls are?`;exp=`Multiply ratio by ${k}: girls = ${b} × ${k} = ${ans}.`}
+  else if(type===8){let total=rnd(4,15)*6;ans=total/6;q=`${name} shares ${total} riyals equally among 6 friends. Each gets?`;exp=`${total} ÷ 6 = ${ans}.`}
+  else if(type===9){let a=rnd(3,14);ans=a*a+ a;q=`What is ${a}² + ${a}?`;exp=`${a}² = ${a*a}. + ${a} = ${ans}.`}
+  else if(type===10){let h1=rnd(1,11),m=[0,15,30,45][rnd(0,3)];ans=h1*60+m;q=`How many minutes in ${h1} hours and ${m} minutes?`;exp=`${h1} × 60 + ${m} = ${ans}.`}
+  else{let a=rnd(12,60),b=rnd(3,15);ans=a*b-a;q=`What is ${a} × ${b} − ${a}?`;exp=`${a} × ${b} = ${a*b}. − ${a} = ${ans}.`}}
+ else{
+  if(type===0){let x=rnd(3,18),a=rnd(3,9),b=rnd(2,20);ans=x;q=`If ${a}(x + ${b}) = ${a*(x+b)}, what is x?`;exp=`x + ${b} = ${x+b}, so x = ${x}.`}
+  else if(type===1){let a=rnd(6,19),b=rnd(6,19),c=rnd(11,79);ans=a*b-c;q=`What is ${a} × ${b} − ${c}?`;exp=`${a} × ${b} = ${a*b}. − ${c} = ${ans}.`}
+  else if(type===2){let w=rnd(3,12),d=rnd(4,20);ans=d/2;q=`${w} workers finish a job in ${d} days. ${w*2} workers need?`;exp=`Double workers, half time: ${d} ÷ 2 = ${ans} days.`}
+  else if(type===3){let a=rnd(2,7),r=rnd(2,4);ans=a*r*r*r;q=`Next number? ${a}, ${a*r}, ${a*r*r}, ?`;exp=`Multiply by ${r} each time. Next is ${ans}.`}
+  else if(type===4){let age=rnd(8,25),y=rnd(3,15);ans=age+y;q=`${name} is ${age} years old. Age after ${y} years?`;exp=`${age} + ${y} = ${ans}.`}
+  else if(type===5){let red=rnd(2,9),blue=rnd(2,9);ans=red+blue;q=`A bag has ${red} red and ${blue} blue balls. Total balls? (Probability denominator)`;exp=`${red} + ${blue} = ${ans}.`}
+  else if(type===6){let a=rnd(5,20),b=rnd(5,20);ans=2*(a+b);q=`Perimeter of rectangle ${a} by ${b} is?`;exp=`2 × (${a} + ${b}) = ${ans}.`}
+  else if(type===7){let x=rnd(4,20);ans=x*x-1;q=`If x = ${x}, what is x² − 1?`;exp=`${x}² = ${x*x}. − 1 = ${ans}.`}
+  else if(type===8){let p=rnd(5,40)*5;ans=p*120/100;q=`Price ${p} riyals increases by 20%. New price?`;exp=`20% of ${p} = ${p/5}. New = ${ans}.`}
+  else if(type===9){let a=rnd(3,12),b=rnd(3,12),c=rnd(3,12);ans=a+b+c;q=`Average of three numbers is ${Math.round((a+b+c)/3)} approx. Their sum if numbers are ${a*3}, ${b*3}, ${c*3} divided by 3 is?`;exp=`(${a*3}+${b*3}+${c*3}) ÷ 3 = ${ans}.`}
+  else if(type===10){let s=rnd(40,120),t=rnd(2,6);ans=s/t;q=`Travel ${s} km in ${t} hours. Speed km/h?`;exp=`${s} ÷ ${t} = ${ans}.`}
+  else{let a=rnd(7,25),b=rnd(7,25);ans=(a+b)*(a-b);q=`What is (${a} + ${b}) × (${a} − ${b})?`;exp=`${a+b} × ${a-b} = ${ans}.`}}
+ let oo=opts(ans,diff==='hard'?24:12);out.push({test:Math.random()<.65?'gat':'saat',cat:'quant',diff,q,o:oo.o,a:oo.a,e:exp,id:'g'+diff+q})}
+return out}
 function genVerbal(diff){const banks={
 easy:[['Synonym of "big"?',['small','large','thin','weak'],1,'Large means big.'],['Opposite of "hot"?',['warm','cold','dry','bright'],1,'Opposite of hot is cold.'],['Choose correct: I ___ a student.',['is','am','are','be'],1,'I am.'],['Synonym of "quick"?',['slow','fast','late','soft'],1,'Quick means fast.']],
 medium:[['Book is to pages as wall is to ___',['bricks','house','paint','room'],0,'A book is made of pages; a wall is made of bricks.'],['Choose correct: Neither Ali nor Omar ___ here.',['are','is','were','be'],1,'With neither/nor, verb agrees with nearer subject (singular).'],['Synonym of "scarce"?',['common','rare','cheap','large'],1,'Scarce means rare.'],['Opposite of "expand"?',['grow','shrink','open','rise'],1,'Expand opposite is shrink.']],
@@ -130,7 +172,7 @@ easy:[['Which gas do we breathe to live?',['Oxygen','Carbon dioxide','Nitrogen',
 medium:[['Which organ filters blood?', ['Heart','Liver','Kidney','Lung'],2,'Kidneys filter blood.'],['Speed = distance ÷ ___',['mass','time','force','area'],1,'Speed = distance ÷ time.']],
 hard:[['If voltage is 12V and resistance is 4Ω, current is:',['2A','3A','4A','48A'],1,'Current = voltage ÷ resistance = 12 ÷ 4 = 3A.'],['Which particle has a negative charge?',['Proton','Neutron','Electron','Nucleus'],2,'Electrons are negative.']]};
 return banks[diff].map((x,i)=>({test:'saat',cat:'science',diff,q:x[0],o:x[1],a:x[2],e:x[3],id:'s'+diff+i}))}
-function allQuestions(){let extra=[];['easy','medium','hard'].forEach(d=>{extra.push(...genMath(d,40),...genVerbal(d),...genScience(d))});return [...Q,...extra]}
+function allQuestions(){let extra=[];['easy','medium','hard'].forEach(d=>{extra.push(...genMath(d,90),...genVerbal(d),...genScience(d))});return [...Q,...extra]}
 
 const TESTS={gat:['GAT','General Aptitude Test','Quantitative and verbal reasoning for university admission.'],
 saat:['Scholastic','Scholastic Achievement','Math, science and English achievement questions.'],
@@ -236,7 +278,7 @@ $('badgesBtn').onclick=()=>{const h=JSON.parse(localStorage.getItem('etec_histor
 $('shareBtn').onclick=async()=>{const t=`I scored ${$('final').textContent} on ETEC Practice! Try it free: https://ayynan.github.io/Test-practice/`;
  try{await navigator.clipboard.writeText(t);$('shareBtn').textContent='Copied'}catch(e){prompt('Copy your result:',t)}};
 // Flashcards
-const FLASH=[['Rapid','Fast'],['Ancient','Very old'],['Generous','Giving freely'],['Scarce','Rare, not enough'],['Meticulous','Very careful with details'],['Expand','Become bigger'],['Shrink','Become smaller'],['Borrow','Take and return later'],['Achieve','Reach a goal successfully'],['Essential','Very important, necessary'],['Approximately','Almost, about'],['Conclude','Finish or decide after thinking']];
+const FLASH=[['Rapid','Fast'],['Ancient','Very old'],['Generous','Giving freely'],['Scarce','Rare, not enough'],['Meticulous','Very careful with details'],['Expand','Become bigger'],['Shrink','Become smaller'],['Borrow','Take and return later'],['Achieve','Reach a goal successfully'],['Essential','Very important, necessary'],['Approximately','Almost, about'],['Conclude','Finish or decide after thinking'],['Abundant','Plenty, more than enough'],['Cautious','Careful to avoid danger'],['Diverse','Different, varied'],['Efficient','Working well without waste'],['Fragile','Easily broken'],['Genuine','Real, true'],['Hesitate','Pause before doing something'],['Identical','Exactly the same'],['Justify','Give a good reason'],['Keen','Eager, very interested'],['Logical','Reasonable, making sense']];
 let fi=0,known=new Set(JSON.parse(localStorage.getItem('etec_known')||'[]'));
 function flashShow(){$('flashWord').textContent=FLASH[fi][0];$('flashMean').textContent=FLASH[fi][1];$('flashMean').classList.add('hidden');$('flashHint').classList.remove('hidden');
  $('flashProg').textContent=`Card ${fi+1} of ${FLASH.length} • Known: ${known.size} / ${FLASH.length}`}
