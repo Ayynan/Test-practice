@@ -43,7 +43,7 @@ footer{text-align:center;color:var(--muted);padding:28px}.scorebig{font-size:72p
 <p class="sub">Choose your test, set your time, answer real-style questions, review every mistake, and watch your progress grow — all free, on phone and laptop.</p>
 <div class="row"><button class="btn primary" onclick="document.getElementById('setup').scrollIntoView({behavior:'smooth'})">Start practice</button>
 <button class="btn" id="mistakesBtn">Review mistakes</button><button class="btn" id="historyBtn">History</button><button class="btn" id="dailyBtn">Daily challenge</button></div>
-<div class="row" style="margin-top:14px"><button class="btn sel" data-tab="practice">Practice</button><button class="btn" data-tab="tools">Free tools</button><button class="btn" data-tab="flash">Flashcards</button><button class="btn" data-tab="formulas">Formulas</button><button class="btn" id="badgesBtn">Achievements</button></div></div>
+<div class="row" style="margin-top:14px"><button class="btn sel" data-tab="practice">Practice</button><button class="btn" data-tab="flash">Flashcards</button><button class="btn" data-tab="formulas">Formulas</button><button class="btn" id="badgesBtn">Achievements</button></div></div>
 <div class="card"><h3>Your progress</h3><div class="stats"><div class="stat"><b id="stBest">–</b><span>Best score</span></div><div class="stat"><b id="stDone">0</b><span>Practices</span></div><div class="stat"><b id="stStreak">0</b><span>Day streak</span></div></div>
 <p class="small" id="goalText"></p><div class="bar"><i id="goalBar"></i></div></div></div>
 
@@ -62,16 +62,6 @@ footer{text-align:center;color:var(--muted);padding:28px}.scorebig{font-size:72p
 <div class="card"><div class="tag">TRACK</div><h3>Progress & streak</h3><p class="small">Best score, history, daily goal and streak — saved on your device.</p></div>
 </div>
 </section>
-<section id="tools" class="hidden"><div class="card"><h2>Free tools</h2><p class="small">Useful tools for students — free, no sign-up.</p>
-<div class="grid">
-<div class="card"><h3>Percentage calculator</h3><label>Number</label><input id="pcNum" type="number" value="200" style="width:100%;padding:12px;border-radius:12px;border:1px solid var(--line)"><label>Percent %</label><input id="pcPct" type="number" value="25" style="width:100%;padding:12px;border-radius:12px;border:1px solid var(--line)"><p><b id="pcOut"></b></p></div>
-<div class="card"><h3>Word counter</h3><textarea id="wcText" rows="4" style="width:100%;padding:12px;border-radius:12px;border:1px solid var(--line)" placeholder="Type or paste text..."></textarea><p class="small" id="wcOut">0 words • 0 characters</p></div>
-<div class="card"><h3>Password generator</h3><p><b id="pwOut" style="word-break:break-all"></b></p><div class="row"><button class="btn" id="pwGen">Generate</button><button class="btn" id="pwCopy">Copy</button></div></div>
-<div class="card"><h3>QR code maker</h3><input id="qrText" style="width:100%;padding:12px;border-radius:12px;border:1px solid var(--line)" placeholder="Link or text"><div class="row" style="margin-top:10px"><button class="btn" id="qrGen">Make QR</button></div><img id="qrImg" style="max-width:180px;margin-top:12px;border-radius:12px"></div>
-<div class="card"><h3>Study timer</h3><div class="scorebig" id="pomo" style="font-size:48px">25:00</div><div class="row"><button class="btn primary" id="pomoStart">Start 25 min</button><button class="btn" id="pomoReset">Reset</button></div></div>
-<div class="card"><h3>Unit converter</h3><label>Kilometres</label><input id="km" type="number" value="1" style="width:100%;padding:12px;border-radius:12px;border:1px solid var(--line)"><p><b id="kmOut"></b></p><label>Celsius</label><input id="cel" type="number" value="30" style="width:100%;padding:12px;border-radius:12px;border:1px solid var(--line)"><p><b id="celOut"></b></p></div>
-</div></div></section>
-
 <section id="flash" class="hidden"><div class="card" style="text-align:center"><h2>Vocabulary flashcards</h2>
 <div class="card" id="flashCard" style="cursor:pointer;min-height:190px;display:grid;place-items:center"><div><div class="scorebig" style="font-size:44px" id="flashWord"></div><p class="small" id="flashHint">Tap card to see meaning</p><p id="flashMean" class="hidden" style="font-size:20px"></p></div></div>
 <div class="row" style="justify-content:center"><button class="btn" id="flashPrev">Previous</button><button class="btn" id="flashKnow">I know this</button><button class="btn primary" id="flashNext">Next</button></div>
@@ -230,7 +220,7 @@ $('resetAll').onclick=()=>{if(confirm('Reset all progress?')){localStorage.remov
 
 // Tabs
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');
- const t=b.dataset.tab;['tools','flash','formulas'].forEach(id=>$(id).classList.toggle('hidden',id!==t));
+ const t=b.dataset.tab;['flash','formulas'].forEach(id=>$(id).classList.toggle('hidden',id!==t));
  $('setup').classList.toggle('hidden',t!=='practice');window.scrollTo({top:400,behavior:'smooth'})});
 // Daily challenge: 5 hard mixed, once marked per day
 $('dailyBtn').onclick=()=>{test='all';cat='all';diff='hard';count=5;mode='practice';refresh();start();
@@ -245,19 +235,6 @@ $('badgesBtn').onclick=()=>{const h=JSON.parse(localStorage.getItem('etec_histor
 // Share result
 $('shareBtn').onclick=async()=>{const t=`I scored ${$('final').textContent} on ETEC Practice! Try it free: https://ayynan.github.io/Test-practice/`;
  try{await navigator.clipboard.writeText(t);$('shareBtn').textContent='Copied'}catch(e){prompt('Copy your result:',t)}};
-// Tools
-function pc(){$('pcOut').textContent=`${$('pcPct').value}% of ${$('pcNum').value} = ${(+$('pcNum').value*+$('pcPct').value/100)}`}
-$('pcNum').oninput=pc;$('pcPct').oninput=pc;pc();
-$('wcText').oninput=e=>{const v=e.target.value.trim();$('wcOut').textContent=`${v?v.split(/\s+/).length:0} words • ${e.target.value.length} characters`};
-function genPw(){const c='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#$%';$('pwOut').textContent=[...crypto.getRandomValues(new Uint8Array(16))].map(x=>c[x%c.length]).join('')}
-$('pwGen').onclick=genPw;genPw();$('pwCopy').onclick=()=>navigator.clipboard&&navigator.clipboard.writeText($('pwOut').textContent);
-$('qrGen').onclick=()=>{const v=encodeURIComponent($('qrText').value||'https://ayynan.github.io/Test-practice/');$('qrImg').src='https://api.qrserver.com/v1/create-qr-code/?size=220x220&data='+v};
-let pomoLeft=1500,pomoTick=null;function pomoShow(){$('pomo').textContent=Math.floor(pomoLeft/60)+':'+String(pomoLeft%60).padStart(2,'0')}
-$('pomoStart').onclick=()=>{clearInterval(pomoTick);pomoTick=setInterval(()=>{pomoLeft--;pomoShow();if(pomoLeft<=0){clearInterval(pomoTick);alert('Study time finished. Take a 5 minute break.');pomoLeft=1500;pomoShow()}},1000)};
-$('pomoReset').onclick=()=>{clearInterval(pomoTick);pomoLeft=1500;pomoShow()};
-function conv(){$('kmOut').textContent=`${$('km').value} km = ${(+$('km').value*0.621371).toFixed(2)} miles`;
- $('celOut').textContent=`${$('cel').value}°C = ${(+$('cel').value*9/5+32).toFixed(1)}°F`}
-$('km').oninput=conv;$('cel').oninput=conv;conv();
 // Flashcards
 const FLASH=[['Rapid','Fast'],['Ancient','Very old'],['Generous','Giving freely'],['Scarce','Rare, not enough'],['Meticulous','Very careful with details'],['Expand','Become bigger'],['Shrink','Become smaller'],['Borrow','Take and return later'],['Achieve','Reach a goal successfully'],['Essential','Very important, necessary'],['Approximately','Almost, about'],['Conclude','Finish or decide after thinking']];
 let fi=0,known=new Set(JSON.parse(localStorage.getItem('etec_known')||'[]'));
