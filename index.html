@@ -38,6 +38,25 @@ label{font-weight:750;display:block;margin:18px 0 9px}select,input[type=range]{w
 .switch input[type=checkbox]:checked::after{left:25px}
 .listitem{padding:14px 0;border-bottom:1px solid var(--line);line-height:1.55}.small{color:var(--muted);font-size:14px;line-height:1.6}
 footer{text-align:center;color:var(--muted);padding:28px}.scorebig{font-size:72px;font-weight:900;letter-spacing:-.05em;color:var(--brand)}
+
+@media(max-width:760px){
+ main{padding:18px 14px 56px}.nav{padding:12px 14px;gap:10px}.brand{font-size:18px}.by{font-size:11px}
+ .mark{width:38px;height:38px}.iconbtn{width:38px;height:38px}
+ h1{font-size:38px}.sub{font-size:15px}
+ .card{padding:17px;border-radius:20px;margin:14px 0}
+ .row{gap:8px}.btn{padding:11px 14px;font-size:14px;max-width:100%}
+ .btn.primary{width:100%;text-align:center}
+ .hero .row .btn{flex:1 1 auto}
+ .stats{gap:8px}.stat{padding:12px 6px}.stat b{font-size:21px}.stat span{font-size:11px}
+ .grid{grid-template-columns:1fr}
+ .opt{padding:14px;font-size:15px}
+ .meta{font-size:13px}
+ .scorebig{font-size:56px}
+ select,input{font-size:16px}
+}
+@media(max-width:380px){h1{font-size:33px}.stats{grid-template-columns:repeat(3,1fr)}.btn{font-size:13px;padding:10px 12px}}
+html,body{overflow-x:hidden;max-width:100%}
+img{max-width:100%}
 </style></head><body>
 <header><div class="nav"><div class="mark">E</div><div><div class="brand">ETEC <span>Practice</span></div><div class="by">Built by Ayynan</div></div><div class="spacer"></div>
 <button class="iconbtn" id="themeBtn" title="Theme">◐</button><button class="iconbtn" id="settingsBtn" title="Settings">⚙</button></div></header>
