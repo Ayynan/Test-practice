@@ -75,6 +75,13 @@ img{max-width:100%}
 #testGrid .test.sel{border-color:var(--brand);background:rgba(15,118,110,.08)}
 .chips .btn.sel{background:var(--brand);color:#fff;border-color:var(--brand)}
 #startBtn{font-size:17px;padding:16px}
+
+#qBoxes{gap:6px}
+.qbox{width:34px;height:34px;border-radius:9px;border:2px solid var(--line);background:#fff;color:#17332e;font-weight:800;cursor:pointer}
+.qbox.done{background:#16a34a;border-color:#16a34a;color:#fff}
+.qbox.flag{background:#facc15;border-color:#eab308;color:#713f12}
+.qbox.current{outline:3px solid var(--brand);outline-offset:1px}
+body.dark .qbox{background:#1e293b;color:#e2e8f0}
 </style></head><body>
 <header><div class="nav"><div class="mark">E</div><div><div class="brand">ETEC <span>Practice</span></div><div class="by">Built by Ayynan</div></div><div class="spacer"></div>
 <button class="btn" id="accountBtn">Sign in</button><button class="iconbtn" id="themeBtn" title="Theme">◐</button><button class="iconbtn" id="settingsBtn" title="Settings">⚙</button></div></header>
@@ -274,12 +281,18 @@ function start(){let p=mode==='mistakes'?JSON.parse(localStorage.getItem('etec_m
  left=list.length*60;show('quiz');clearInterval(tick);
  tick=setInterval(()=>{if(paused||!S.timer)return;left--;const m=Math.floor(left/60),s=left%60;$('timer').textContent='Time '+m+':'+String(s).padStart(2,'0');if(left<=0)finish()},1000);
  $('timer').textContent=S.timer?'Time '+list.length+':00':'No timer';render()}
+
+function renderBoxes(){const el=$('qBoxes');if(!el)return;el.innerHTML='';
+ list.forEach((q,i)=>{const b=document.createElement('button');b.className='qbox';
+  if(flags.has(i))b.classList.add('flag');else if(answers[i]!==undefined)b.classList.add('done');
+  if(i===idx)b.classList.add('current');b.textContent=i+1;b.title='Question '+(i+1);
+  b.onclick=()=>{idx=i;render()};el.appendChild(b)})}
 function render(){answered=false;const q=list[idx];$('qnum').textContent=`Question ${idx+1} of ${list.length}`;$('score').textContent=mode==='exam'?'Exam mode':'Score '+score;
  $('fill').style.width=(idx/list.length*100)+'%';$('qtag').textContent=TESTS[q.test][0]+' • '+CATS[q.cat];$('qdiff').textContent=q.diff;
  $('flagBtn').textContent=flags.has(idx)?'Flagged':'Flag';$('qtext').textContent=q.q;$('exp').classList.add('hidden');$('next').classList.add('hidden');$('opts').innerHTML='';
  q.o.forEach((t,i)=>{const b=document.createElement('button');b.className='btn opt';b.innerHTML=`<span class="letter">${'ABCD'[i]}</span><span></span>`;b.lastChild.textContent=t;
  b.onclick=()=>choose(i,b);$('opts').appendChild(b)})}
-function choose(i,btn){if(answered||paused)return;answered=true;const q=list[idx],ok=i===q.a;answers[idx]={q,chosen:i,ok};if(ok)score++;beep(ok);
+function choose(i,btn){if(answered||paused)return;answered=true;const q=list[idx],ok=i===q.a;answers[idx]={q,chosen:i,ok};renderBoxes();if(ok)score++;beep(ok);
  if(mode!=='exam'){btn.classList.add(ok?'correct':'wrong');$('opts').children[q.a].classList.add('correct');
   if(S.exp){$('exp').textContent=(ok?'Correct. ':'Not correct. ')+q.e;$('exp').classList.remove('hidden')}}
  else btn.classList.add('sel');
@@ -290,7 +303,7 @@ $('skipBtn').onclick=()=>{const used=new Set(list.map(x=>x.id||x.q));
  let fresh=pool().filter(x=>!used.has(x.id||x.q));
  if(fresh.length){list[idx]=fresh[Math.floor(Math.random()*fresh.length)];answered=false;render()}
  else alert('No more new questions to replace this one.')};
-$('flagBtn').onclick=()=>{flags.has(idx)?flags.delete(idx):flags.add(idx);renderFlag()};function renderFlag(){$('flagBtn').textContent=flags.has(idx)?'Flagged':'Flag'}
+$('flagBtn').onclick=()=>{flags.has(idx)?flags.delete(idx):flags.add(idx);renderFlag()};function renderFlag(){$('flagBtn').textContent=flags.has(idx)?'Flagged':'Flag';renderBoxes()}
 $('pauseBtn').onclick=()=>{paused=!paused;$('pauseBtn').textContent=paused?'Resume':'Pause';$('opts').style.opacity=paused?.25:1};
 $('quitBtn').onclick=()=>{if(confirm('Quit this practice?')){clearInterval(tick);show('home');refresh()}};
 function finish(){clearInterval(tick);const pct=Math.round(score/list.length*100),secs=Math.round((Date.now()-started)/1000);
