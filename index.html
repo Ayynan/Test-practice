@@ -57,7 +57,9 @@ footer{text-align:center;color:var(--muted);padding:28px}.scorebig{font-size:72p
 @media(max-width:380px){h1{font-size:33px}.stats{grid-template-columns:repeat(3,1fr)}.btn{font-size:13px;padding:10px 12px}}
 html,body{overflow-x:hidden;max-width:100%}
 img{max-width:100%}
-</style></head><body>
+</style><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script></head><body>
 <header><div class="nav"><div class="mark">E</div><div><div class="brand">ETEC <span>Practice</span></div><div class="by">Built by Ayynan</div></div><div class="spacer"></div>
 <button class="btn" id="accountBtn">Sign in</button><button class="iconbtn" id="themeBtn" title="Theme">◐</button><button class="iconbtn" id="settingsBtn" title="Settings">⚙</button></div></header>
 <main>
@@ -136,12 +138,14 @@ img{max-width:100%}
 
 
 <div class="drawer hidden" id="authDrawer"><div class="panel"><div class="row"><h2 style="margin:0" id="authTitle">Sign in</h2><div class="spacer"></div><button class="iconbtn" id="closeAuth">✕</button></div>
-<p class="small">Your streak, levels, XP and certificates are saved to your account on this device.</p>
+<p class="small">Sign in to sync streak, levels, XP and certificates on every device. Guest progress stays on this device.</p>
 <label>Your name (for certificate)</label><input id="authName" style="width:100%;padding:13px;border-radius:14px;border:1px solid var(--line)" placeholder="Your full name">
 <label>Email</label><input id="authEmail" type="email" style="width:100%;padding:13px;border-radius:14px;border:1px solid var(--line)" placeholder="you@example.com">
 <label>Password</label><input id="authPass" type="password" style="width:100%;padding:13px;border-radius:14px;border:1px solid var(--line)" placeholder="Password">
 <p class="small" id="authMsg"></p>
-<button class="btn primary" id="authGo" style="width:100%">Sign in</button>
+<button class="btn" id="authGoogle" style="width:100%;background:#fff;color:#17332e;font-weight:800">Continue with Google</button>
+<button class="btn primary" id="authGo" style="width:100%;margin-top:10px">Sign in</button>
+<div class="row" style="margin-top:12px"><button class="btn" id="authGuest">Continue as Guest</button><button class="btn" id="authForgot">Forgot password?</button></div>
 <div class="row" style="margin-top:12px"><button class="btn" id="authToggle">Create account</button><button class="btn hidden" id="authOut">Sign out</button></div>
 </div></div>
 <script>
@@ -269,7 +273,7 @@ $('flagBtn').onclick=()=>{flags.has(idx)?flags.delete(idx):flags.add(idx);render
 $('pauseBtn').onclick=()=>{paused=!paused;$('pauseBtn').textContent=paused?'Resume':'Pause';$('opts').style.opacity=paused?.25:1};
 $('quitBtn').onclick=()=>{if(confirm('Quit this practice?')){clearInterval(tick);show('home');refresh()}};
 function finish(){clearInterval(tick);const pct=Math.round(score/list.length*100),secs=Math.round((Date.now()-started)/1000);
- const h=JSON.parse(localStorage.getItem('etec_history')||'[]');h.push({day:new Date().toISOString().slice(0,10),test,score,total:list.length,pct,secs});localStorage.setItem('etec_history',JSON.stringify(h));
+ const h=JSON.parse(localStorage.getItem('etec_history')||'[]');h.push({day:new Date().toISOString().slice(0,10),test,score,total:list.length,pct,secs});localStorage.setItem('etec_history',JSON.stringify(h));if(typeof syncUp==='function')syncUp();
  show('result');$('review').classList.add('hidden');$('final').textContent=pct+'%';
  $('msg').textContent=pct>=80?'Excellent. You are ready for harder questions.':pct>=50?'Good work. Review your mistakes and try again.':'Keep going. Every practice makes you stronger.';
  $('detail').textContent=`${score} correct out of ${list.length} • ${Math.floor(secs/60)}m ${secs%60}s • ${flags.size} flagged`;
@@ -375,20 +379,38 @@ finish=function(){const wasLevel=mode==='level'&&currentLevel;const pct=list.len
   mode='practice';renderLevels();}};
 // Account (local, on this device)
 let authMode='in';
-async function hashPw(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+const firebaseConfig={apiKey:"AIzaSyAIcS6I-nd9ptkwELsrWKlx_8v3B2ugkzI",authDomain:"etec-practice.firebaseapp.com",projectId:"etec-practice",storageBucket:"etec-practice.firebasestorage.app",messagingSenderId:"311563309513",appId:"1:311563309513:web:9a233a7927a1d18af99818"};
+let fbAuth=null,fbDb=null;
+try{firebase.initializeApp(firebaseConfig);fbAuth=firebase.auth();fbDb=firebase.firestore()}catch(e){}
 function refreshAccount(){const a=account();$('accountBtn').textContent=a?('Hi, '+a.name.split(' ')[0]):'Sign in';$('authOut').classList.toggle('hidden',!a)}
-$('accountBtn').onclick=()=>{$('authDrawer').classList.remove('hidden')};
+async function syncUp(){const a=account();if(!a||!a.uid||!fbDb)return;
+ try{await fbDb.doc('users/'+a.uid+'/data/progress').set({game:gameState(),history:JSON.parse(localStorage.getItem('etec_history')||'[]'),mistakes:JSON.parse(localStorage.getItem('etec_mistakes')||'[]'),name:a.name,updated:Date.now()},{merge:true})}catch(e){}}
+async function syncDown(uid){if(!fbDb)return;try{const s=await fbDb.doc('users/'+uid+'/data/progress').get();
+ if(s.exists){const d=s.data();if(d.game)localStorage.setItem('etec_game_'+account().email,JSON.stringify(d.game));
+  if(d.history)localStorage.setItem('etec_history',JSON.stringify(d.history));
+  if(d.mistakes)localStorage.setItem('etec_mistakes',JSON.stringify(d.mistakes));}
+ else await syncUp();}catch(e){}
+ renderLevels();progress()}
+const _saveGame=saveGame;saveGame=function(g){_saveGame(g);syncUp()};
+if(fbAuth)fbAuth.onAuthStateChanged(async u=>{if(u){localStorage.setItem('etec_account',JSON.stringify({name:u.displayName||u.email.split('@')[0],email:u.email,uid:u.uid}));
+  refreshAccount();await syncDown(u.uid)}else if(account()&&account().uid){localStorage.removeItem('etec_account');refreshAccount();renderLevels()}});
+$('accountBtn').onclick=()=>$('authDrawer').classList.remove('hidden');
 $('closeAuth').onclick=()=>$('authDrawer').classList.add('hidden');
 $('authToggle').onclick=()=>{authMode=authMode==='in'?'up':'in';$('authTitle').textContent=authMode==='in'?'Sign in':'Create account';$('authGo').textContent=authMode==='in'?'Sign in':'Create account';$('authToggle').textContent=authMode==='in'?'Create account':'I have an account'};
+function authErr(e){$('authMsg').textContent=({'auth/invalid-credential':'Wrong email or password.','auth/email-already-in-use':'Account already exists. Sign in instead.','auth/weak-password':'Password should be at least 6 characters.','auth/invalid-email':'Enter a correct email.','auth/popup-closed-by-user':'Google sign-in was closed.'}[e.code])||e.message}
 $('authGo').onclick=async()=>{const name=$('authName').value.trim(),email=$('authEmail').value.trim().toLowerCase(),pass=$('authPass').value;
- if(!email||pass.length<4){$('authMsg').textContent='Enter email and a password of at least 4 characters.';return}
- const users=JSON.parse(localStorage.getItem('etec_users')||'{}');const hp=await hashPw(pass);
- if(authMode==='up'){if(!name){$('authMsg').textContent='Enter your name — it goes on your certificate.';return}
-  if(users[email]){$('authMsg').textContent='Account already exists. Sign in instead.';return}
-  users[email]={name,pass:hp};localStorage.setItem('etec_users',JSON.stringify(users));}
- else{if(!users[email]||users[email].pass!==hp){$('authMsg').textContent='Wrong email or password. New here? Tap Create account.';return}}
- const u=users[email];localStorage.setItem('etec_account',JSON.stringify({name:u.name,email}));
- $('authDrawer').classList.add('hidden');refreshAccount();renderLevels();progress();
+ if(!fbAuth){$('authMsg').textContent='Firebase is loading, try again in a moment.';return}
+ try{if(authMode==='up'){if(!name){$('authMsg').textContent='Enter your name — it goes on your certificate.';return}
+   const r=await fbAuth.createUserWithEmailAndPassword(email,pass);await r.user.updateProfile({displayName:name});}
+  else await fbAuth.signInWithEmailAndPassword(email,pass);
+  $('authDrawer').classList.add('hidden');}catch(e){authErr(e)}};
+$('authGoogle').onclick=async()=>{try{await fbAuth.signInWithPopup(new firebase.auth.GoogleAuthProvider());$('authDrawer').classList.add('hidden')}catch(e){
+  if(e.code==='auth/popup-blocked'||e.code==='auth/operation-not-supported-in-this-environment'){try{await fbAuth.signInWithRedirect(new firebase.auth.GoogleAuthProvider())}catch(e2){authErr(e2)}}else authErr(e)}};
+$('authGuest').onclick=()=>{localStorage.removeItem('etec_account');localStorage.setItem('etec_guest','1');$('authDrawer').classList.add('hidden');refreshAccount();renderLevels();alert('Guest mode: progress is saved on this device only.')};
+$('authForgot').onclick=async()=>{const email=$('authEmail').value.trim();if(!email){$('authMsg').textContent='Enter your email above first, then tap Forgot password.';return}
+ try{await fbAuth.sendPasswordResetEmail(email);$('authMsg').textContent='Reset email sent. Check your inbox and Spam.'}catch(e){authErr(e)}};
+$('authOut').onclick=async()=>{if(fbAuth)await fbAuth.signOut();localStorage.removeItem('etec_account');$('authDrawer').classList.add('hidden');refreshAccount();renderLevels()};
+refreshAccount();renderLevels();progress();
  alert('Welcome, '+u.name.split(' ')[0]+'! Your streak, levels and certificates are saved to your account.');};
 $('authOut').onclick=()=>{localStorage.removeItem('etec_account');$('authDrawer').classList.add('hidden');refreshAccount();renderLevels()};
 refreshAccount();renderLevels();
