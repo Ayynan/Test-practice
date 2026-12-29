@@ -165,7 +165,7 @@ const Q=[{"test":"gat","cat":"quant","q":"3 notebooks cost 36 riyals. How much d
 Q.forEach((q,i)=>{q.diff=(q.q.length>55||/average|percent|workers|speed|next number/i.test(q.q))?'medium':'easy';q.id='c'+i});
 function rnd(a,b){return Math.floor(Math.random()*(b-a+1))+a}
 function shuffle(a){return a.sort(()=>Math.random()-.5)}
-function opts(ans,spread){let s=new Set([ans]);let guard=0;while(s.size<4&&guard++<200){let v=ans+rnd(-spread,spread);if(v!==ans)s.add(v)}while(s.size<4)s.add(ans+s.size*3+1);let o=shuffle([...s].map(String));return{o,a:o.indexOf(String(ans))}}
+function opts(ans,spread){let s=new Set([ans]);let guard=0;while(s.size<4&&guard++<200){let v=ans+rnd(-spread,spread);if(v!==ans)s.add(v)}let g2=0;while(s.size<4&&g2++<50)s.add((+ans||0)+s.size*3+g2);let o=shuffle([...s].map(String));return{o,a:o.indexOf(String(ans))}}
 function genMath(diff,n){let out=[];const names=['Ali','Sara','Omar','Noura','Khalid','Lama','Fahad','Reem'];
 const items=['notebooks','pens','books','apples','tickets','chairs','phones','bottles'];
 for(let i=0;i<n;i++){let q,ans,exp;const name=names[rnd(0,names.length-1)],item=items[rnd(0,items.length-1)],type=i%12;
@@ -173,7 +173,7 @@ for(let i=0;i<n;i++){let q,ans,exp;const name=names[rnd(0,names.length-1)],item=
   if(type===0){let a=rnd(7,89),b=rnd(6,67);ans=a+b;q=`What is ${a} + ${b}?`;exp=`${a} + ${b} = ${ans}.`}
   else if(type===1){let a=rnd(20,99),b=rnd(3,19);ans=a-b;q=`What is ${a} − ${b}?`;exp=`${a} − ${b} = ${ans}.`}
   else if(type===2){let a=rnd(3,12),b=rnd(3,12);ans=a*b;q=`What is ${a} × ${b}?`;exp=`${a} × ${b} = ${ans}.`}
-  else if(type===3){let b=rnd(3,12),ans=rnd(3,15);q=`What is ${b*ans} ÷ ${b}?`;exp=`${b} × ${ans} = ${b*ans}, so answer is ${ans}.`}
+  else if(type===3){let b=rnd(3,12);ans=rnd(3,15);q=`What is ${b*ans} ÷ ${b}?`;exp=`${b} × ${ans} = ${b*ans}, so answer is ${ans}.`}
   else if(type===4){let a=rnd(2,9),s=rnd(2,7);ans=a+4*s;q=`Next number? ${a}, ${a+s}, ${a+2*s}, ${a+3*s}, ?`;exp=`Add ${s} each time. Next is ${ans}.`}
   else if(type===5){let a=rnd(3,15),b=rnd(2,9);ans=a*b;q=`${name} buys ${b} ${item} for ${a} riyals each. Total cost?`;exp=`${a} × ${b} = ${ans} riyals.`}
   else if(type===6){let a=rnd(4,30);ans=a*2;q=`Double of ${a} is?`;exp=`${a} × 2 = ${ans}.`}
