@@ -57,6 +57,17 @@ footer{text-align:center;color:var(--muted);padding:28px}.scorebig{font-size:72p
 @media(max-width:380px){h1{font-size:33px}.stats{grid-template-columns:repeat(3,1fr)}.btn{font-size:13px;padding:10px 12px}}
 html,body{overflow-x:hidden;max-width:100%}
 img{max-width:100%}
+
+@media(min-width:900px){
+ main{max-width:1240px;padding:36px 32px 80px}
+ h1{font-size:64px}
+ .grid{grid-template-columns:repeat(3,1fr)}
+ #levelGrid{grid-template-columns:repeat(5,1fr)}
+ .stats{grid-template-columns:repeat(3,1fr);max-width:760px}
+ .card{padding:26px}
+ .nav{padding:16px 32px}
+}
+@media(min-width:1400px){main{max-width:1360px}}
 </style><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script></head><body>
