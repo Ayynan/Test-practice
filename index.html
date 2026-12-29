@@ -68,9 +68,7 @@ img{max-width:100%}
  .nav{padding:16px 32px}
 }
 @media(min-width:1400px){main{max-width:1360px}}
-</style><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script></head><body>
+</style></head><body>
 <header><div class="nav"><div class="mark">E</div><div><div class="brand">ETEC <span>Practice</span></div><div class="by">Built by Ayynan</div></div><div class="spacer"></div>
 <button class="btn" id="accountBtn">Sign in</button><button class="iconbtn" id="themeBtn" title="Theme">◐</button><button class="iconbtn" id="settingsBtn" title="Settings">⚙</button></div></header>
 <main>
@@ -392,7 +390,12 @@ finish=function(){const wasLevel=mode==='level'&&currentLevel;const pct=list.len
 let authMode='in';
 const firebaseConfig={apiKey:"AIzaSyAIcS6I-nd9ptkwELsrWKlx_8v3B2ugkzI",authDomain:"etec-practice.firebaseapp.com",projectId:"etec-practice",storageBucket:"etec-practice.firebasestorage.app",messagingSenderId:"311563309513",appId:"1:311563309513:web:9a233a7927a1d18af99818"};
 let fbAuth=null,fbDb=null;
-try{firebase.initializeApp(firebaseConfig);fbAuth=firebase.auth();fbDb=firebase.firestore()}catch(e){}
+function loadFb(){return new Promise(res=>{let n=0;['firebase-app-compat','firebase-auth-compat','firebase-firestore-compat'].forEach(name=>{
+ const sc=document.createElement('script');sc.src='https://www.gstatic.com/firebasejs/10.12.2/'+name+'.js';
+ sc.onload=()=>{if(++n===3)res(true)};sc.onerror=()=>res(false);document.head.appendChild(sc)})})}
+loadFb().then(ok=>{if(!ok)return;try{firebase.initializeApp(firebaseConfig);fbAuth=firebase.auth();fbDb=firebase.firestore();
+ fbAuth.onAuthStateChanged(async u=>{if(u){localStorage.setItem('etec_account',JSON.stringify({name:u.displayName||u.email.split('@')[0],email:u.email,uid:u.uid}));refreshAccount();await syncDown(u.uid)}
+ else if(account()&&account().uid){localStorage.removeItem('etec_account');refreshAccount();renderLevels()}})}catch(e){}});
 function refreshAccount(){const a=account();$('accountBtn').textContent=a?('Hi, '+a.name.split(' ')[0]):'Sign in';$('authOut').classList.toggle('hidden',!a)}
 async function syncUp(){const a=account();if(!a||!a.uid||!fbDb)return;
  try{await fbDb.doc('users/'+a.uid+'/data/progress').set({game:gameState(),history:JSON.parse(localStorage.getItem('etec_history')||'[]'),mistakes:JSON.parse(localStorage.getItem('etec_mistakes')||'[]'),name:a.name,updated:Date.now()},{merge:true})}catch(e){}}
@@ -403,8 +406,6 @@ async function syncDown(uid){if(!fbDb)return;try{const s=await fbDb.doc('users/'
  else await syncUp();}catch(e){}
  renderLevels();progress()}
 const _saveGame=saveGame;saveGame=function(g){_saveGame(g);syncUp()};
-if(fbAuth)fbAuth.onAuthStateChanged(async u=>{if(u){localStorage.setItem('etec_account',JSON.stringify({name:u.displayName||u.email.split('@')[0],email:u.email,uid:u.uid}));
-  refreshAccount();await syncDown(u.uid)}else if(account()&&account().uid){localStorage.removeItem('etec_account');refreshAccount();renderLevels()}});
 $('accountBtn').onclick=()=>$('authDrawer').classList.remove('hidden');
 $('closeAuth').onclick=()=>$('authDrawer').classList.add('hidden');
 $('authToggle').onclick=()=>{authMode=authMode==='in'?'up':'in';$('authTitle').textContent=authMode==='in'?'Sign in':'Create account';$('authGo').textContent=authMode==='in'?'Sign in':'Create account';$('authToggle').textContent=authMode==='in'?'Create account':'I have an account'};
