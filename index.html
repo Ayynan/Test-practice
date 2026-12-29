@@ -92,6 +92,8 @@ img{max-width:100%}
 <div class="card" id="levelsCard"><div class="row"><h2 style="margin:0">Adventure Levels</h2><span class="pill" id="xpPill">0 XP</span><span class="pill" id="streakPill">Streak 0 days</span></div>
 <p class="small">Read the lesson first, then take the level test. Clear a level to unlock the next one and earn a certificate with your name. Lower levels are fun and easy to start; upper levels need 90–95% to clear.</p>
 <div class="grid" id="levelGrid"></div></div>
+<div class="card" id="dailyCard"><div class="row"><h2 style="margin:0">Daily Challenges</h2><span class="pill" id="dailyXpPill">Today: 0 XP</span></div>
+<p class="small">Earn <b>50 XP today</b> to gain today's streak. Challenges reset every day.</p><div id="dailyList"></div></div>
 <div class="card hidden" id="lessonCard"></div>
 <div class="card hidden" id="certCard" style="text-align:center;border:3px solid var(--gold)"></div>
 <div id="setup" class="card"><h2>1. Choose your test</h2><div class="grid" id="tests"></div>
@@ -284,7 +286,10 @@ function choose(i,btn){if(answered||paused)return;answered=true;const q=list[idx
  if(!ok){let m=JSON.parse(localStorage.getItem('etec_mistakes')||'[]');if(!m.some(x=>x.q===q.q)){m.push(q);localStorage.setItem('etec_mistakes',JSON.stringify(m))}}
  $('score').textContent=mode==='exam'?'Exam mode':'Score '+score;$('next').classList.remove('hidden');$('next').textContent=idx===list.length-1?'See result':'Next question'}
 $('next').onclick=()=>{idx++;idx<list.length?render():finish()};
-$('skipBtn').onclick=()=>{if(!answers[idx])answers[idx]={q:list[idx],chosen:-1,ok:false};idx++;idx<list.length?render():finish()};
+$('skipBtn').onclick=()=>{const used=new Set(list.map(x=>x.id||x.q));
+ let fresh=pool().filter(x=>!used.has(x.id||x.q));
+ if(fresh.length){list[idx]=fresh[Math.floor(Math.random()*fresh.length)];answered=false;render()}
+ else alert('No more new questions to replace this one.')};
 $('flagBtn').onclick=()=>{flags.has(idx)?flags.delete(idx):flags.add(idx);renderFlag()};function renderFlag(){$('flagBtn').textContent=flags.has(idx)?'Flagged':'Flag'}
 $('pauseBtn').onclick=()=>{paused=!paused;$('pauseBtn').textContent=paused?'Resume':'Pause';$('opts').style.opacity=paused?.25:1};
 $('quitBtn').onclick=()=>{if(confirm('Quit this practice?')){clearInterval(tick);show('home');refresh()}};
@@ -402,7 +407,7 @@ function showLesson(n,play){const L=LEVELS[n-1];currentLevel=L;const c=$('lesson
  $('startLevel').onclick=()=>{test='all';cat='all';diff=L.diff;count=10;mode='level';refresh();start()};}
 // certificate + level result hook: wrap finish
 const _finish=finish;
-finish=function(){const wasLevel=mode==='level'&&currentLevel;const pct=list.length?Math.round(score/list.length*100):0;_finish();
+finish=function(){const wasLevel=mode==='level'&&currentLevel;const pct=list.length?Math.round(score/list.length*100):0;dailyProgress('bestPct',pct,true);_finish();
  if(wasLevel){const L=currentLevel;const g=gameState();const passed=pct>=L.pass;
   if(passed){if(!g.cleared.includes(L.n))g.cleared.push(L.n);g.xp+=L.n*50;
    const name=(account()&&account().name)||'Student';
@@ -455,5 +460,37 @@ $('authForgot').onclick=async()=>{const email=$('authEmail').value.trim();if(!em
 $('authOut').onclick=async()=>{if(fbAuth)await fbAuth.signOut();localStorage.removeItem('etec_account');$('authDrawer').classList.add('hidden');refreshAccount();renderLevels()};
 refreshAccount();renderLevels();
 
-applyS();refresh();renderLevels();
+
+// Daily challenges + streak XP
+const DAILY=[{id:'ans10',title:'Answer 10 questions',xp:30,target:10,key:'answered'},
+{id:'score80',title:'Score 80% or more in a test',xp:50,target:80,key:'bestPct'},
+{id:'hard5',title:'Answer 5 hard questions',xp:40,target:5,key:'hard'}];
+function dailyState(){const today=new Date().toISOString().slice(0,10);
+ let d=JSON.parse(localStorage.getItem('etec_daily_ch')||'null');
+ if(!d||d.day!==today)d={day:today,answered:0,bestPct:0,hard:0,claimed:[],xp:0};
+ return d}
+function saveDaily(d){localStorage.setItem('etec_daily_ch',JSON.stringify(d));
+ if(d.xp>=50){let days=JSON.parse(localStorage.getItem('etec_streak_days')||'[]');
+  if(!days.includes(d.day)){days.push(d.day);localStorage.setItem('etec_streak_days',JSON.stringify(days))}}
+ renderDaily()}
+function renderDaily(){const d=dailyState();const el=$('dailyList');if(!el)return;
+ $('dailyXpPill').textContent='Today: '+d.xp+' / 50 XP for streak'+(d.xp>=50?' ✓ Streak gained!':'');
+ el.innerHTML=DAILY.map(c=>{const val=d[c.key]||0,done=d.claimed.includes(c.id);
+  return `<div class="row" style="justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)"><span>${done?'✓':'○'} ${c.title}<br><span class="small">${Math.min(val,c.target)} / ${c.target}</span></span><span class="pill">+${c.xp} XP</span></div>`}).join('')}
+function dailyProgress(key,amount,isPct){let d=dailyState();
+ if(isPct)d.bestPct=Math.max(d.bestPct,amount);else d[key]=(d[key]||0)+amount;
+ DAILY.forEach(c=>{if(!d.claimed.includes(c.id)&&(d[c.key]||0)>=c.target){d.claimed.push(c.id);d.xp+=c.xp;
+  const g=gameState();g.xp+=c.xp;saveGame(g);alert('Daily challenge complete: '+c.title+' (+'+c.xp+' XP)')}});
+ saveDaily(d);renderLevels()}
+// streak from XP days
+const _progress=progress;
+progress=function(){_progress();const days=JSON.parse(localStorage.getItem('etec_streak_days')||'[]');
+ let streak=0,d=new Date();for(;;){const k=d.toISOString().slice(0,10);
+  if(days.includes(k)){streak++;d.setDate(d.getDate()-1)}
+  else if(streak===0&&k===new Date().toISOString().slice(0,10)){d.setDate(d.getDate()-1);continue}
+  else break}
+ $('stStreak').textContent=streak;const sp=$('streakPill');if(sp)sp.textContent='Streak '+streak+' days'};
+renderDaily();
+
+applyS();refresh();renderLevels();renderDaily();
 </script><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js")</script></body></html>
