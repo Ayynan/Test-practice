@@ -156,7 +156,7 @@ const Q=[{"test":"gat","cat":"quant","q":"3 notebooks cost 36 riyals. How much d
 Q.forEach((q,i)=>{q.diff=(q.q.length>55||/average|percent|workers|speed|next number/i.test(q.q))?'medium':'easy';q.id='c'+i});
 function rnd(a,b){return Math.floor(Math.random()*(b-a+1))+a}
 function shuffle(a){return a.sort(()=>Math.random()-.5)}
-function opts(ans,spread){let s=new Set([ans]);let guard=0;while(s.size<4&&guard++<200){let v=ans+rnd(-spread,spread);if(v!==ans)s.add(v)}while(s.size<4)s.add(ans+s.size*3+1)let o=shuffle([...s].map(String));return{o,a:o.indexOf(String(ans))}}
+function opts(ans,spread){let s=new Set([ans]);let guard=0;while(s.size<4&&guard++<200){let v=ans+rnd(-spread,spread);if(v!==ans)s.add(v)}while(s.size<4)s.add(ans+s.size*3+1);let o=shuffle([...s].map(String));return{o,a:o.indexOf(String(ans))}}
 function genMath(diff,n){let out=[];const names=['Ali','Sara','Omar','Noura','Khalid','Lama','Fahad','Reem'];
 const items=['notebooks','pens','books','apples','tickets','chairs','phones','bottles'];
 for(let i=0;i<n;i++){let q,ans,exp;const name=names[rnd(0,names.length-1)],item=items[rnd(0,items.length-1)],type=i%12;
