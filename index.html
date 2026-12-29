@@ -59,7 +59,7 @@ html,body{overflow-x:hidden;max-width:100%}
 img{max-width:100%}
 </style></head><body>
 <header><div class="nav"><div class="mark">E</div><div><div class="brand">ETEC <span>Practice</span></div><div class="by">Built by Ayynan</div></div><div class="spacer"></div>
-<button class="iconbtn" id="themeBtn" title="Theme">◐</button><button class="iconbtn" id="settingsBtn" title="Settings">⚙</button></div></header>
+<button class="btn" id="accountBtn">Sign in</button><button class="iconbtn" id="themeBtn" title="Theme">◐</button><button class="iconbtn" id="settingsBtn" title="Settings">⚙</button></div></header>
 <main>
 <section id="home">
 <div class="hero"><div><span class="pill">Free • GAT • Scholastic • STEP</span><h1>Practice smart.<br><em>Pass with confidence.</em></h1>
@@ -70,6 +70,12 @@ img{max-width:100%}
 <div class="card"><h3>Your progress</h3><div class="stats"><div class="stat"><b id="stBest">–</b><span>Best score</span></div><div class="stat"><b id="stDone">0</b><span>Practices</span></div><div class="stat"><b id="stStreak">0</b><span>Day streak</span></div></div>
 <p class="small" id="goalText"></p><div class="bar"><i id="goalBar"></i></div></div></div>
 
+
+<div class="card" id="levelsCard"><div class="row"><h2 style="margin:0">Adventure Levels</h2><span class="pill" id="xpPill">0 XP</span><span class="pill" id="streakPill">Streak 0 days</span></div>
+<p class="small">Read the lesson first, then take the level test. Clear a level to unlock the next one and earn a certificate with your name. Lower levels are fun and easy to start; upper levels need 90–95% to clear.</p>
+<div class="grid" id="levelGrid"></div></div>
+<div class="card hidden" id="lessonCard"></div>
+<div class="card hidden" id="certCard" style="text-align:center;border:3px solid var(--gold)"></div>
 <div id="setup" class="card"><h2>1. Choose your test</h2><div class="grid" id="tests"></div>
 <h2 style="margin-top:28px">2. Set up your practice</h2>
 <label>Section</label><div class="row" id="cats"></div>
@@ -128,6 +134,16 @@ img{max-width:100%}
 <div style="margin-top:24px" class="row"><button class="btn" id="clearMistakes">Clear mistakes</button><button class="btn" id="resetAll">Reset progress</button></div>
 <p class="small">Settings and progress are saved on this device only. No account needed.</p></div></div>
 
+
+<div class="drawer hidden" id="authDrawer"><div class="panel"><div class="row"><h2 style="margin:0" id="authTitle">Sign in</h2><div class="spacer"></div><button class="iconbtn" id="closeAuth">✕</button></div>
+<p class="small">Your streak, levels, XP and certificates are saved to your account on this device.</p>
+<label>Your name (for certificate)</label><input id="authName" style="width:100%;padding:13px;border-radius:14px;border:1px solid var(--line)" placeholder="Your full name">
+<label>Email</label><input id="authEmail" type="email" style="width:100%;padding:13px;border-radius:14px;border:1px solid var(--line)" placeholder="you@example.com">
+<label>Password</label><input id="authPass" type="password" style="width:100%;padding:13px;border-radius:14px;border:1px solid var(--line)" placeholder="Password">
+<p class="small" id="authMsg"></p>
+<button class="btn primary" id="authGo" style="width:100%">Sign in</button>
+<div class="row" style="margin-top:12px"><button class="btn" id="authToggle">Create account</button><button class="btn hidden" id="authOut">Sign out</button></div>
+</div></div>
 <script>
 const Q=[{"test":"gat","cat":"quant","q":"3 notebooks cost 36 riyals. How much do 7 notebooks cost?","o":["72","84","96","108"],"a":1,"e":"One notebook = 36 ÷ 3 = 12. Seven = 12 × 7 = 84."},{"test":"gat","cat":"quant","q":"What is the next number? 2, 6, 12, 20, 30, ?","o":["40","42","44","36"],"a":1,"e":"Differences: 4, 6, 8, 10, next 12. 30 + 12 = 42."},{"test":"gat","cat":"quant","q":"Average of 10, 20, 30 and 40?","o":["20","30","25","35"],"a":2,"e":"Sum = 100. 100 ÷ 4 = 25."},{"test":"gat","cat":"quant","q":"If x + 7 = 15, what is x?","o":["6","7","8","9"],"a":2,"e":"x = 15 − 7 = 8."},{"test":"gat","cat":"quant","q":"What is 25% of 200?","o":["25","40","50","75"],"a":2,"e":"25% is one quarter. 200 ÷ 4 = 50."},{"test":"gat","cat":"quant","q":"A car travels 180 km in 3 hours. Its speed is?","o":["50 km/h","60 km/h","70 km/h","90 km/h"],"a":1,"e":"Speed = distance ÷ time = 180 ÷ 3 = 60 km/h."},{"test":"gat","cat":"quant","q":"What is 9 × 8 − 12?","o":["60","64","72","52"],"a":0,"e":"9 × 8 = 72. 72 − 12 = 60."},{"test":"gat","cat":"quant","q":"Next number? 5, 10, 20, 40, ?","o":["60","70","80","100"],"a":2,"e":"Each number doubles. 40 × 2 = 80."},{"test":"gat","cat":"verbal","q":"Choose the word closest in meaning to \"rapid\".","o":["slow","fast","weak","quiet"],"a":1,"e":"Rapid means fast."},{"test":"gat","cat":"verbal","q":"Book is to reading as pen is to ___","o":["paper","writing","ink","school"],"a":1,"e":"A book is used for reading; a pen is used for writing."},{"test":"gat","cat":"verbal","q":"Choose the opposite of \"ancient\".","o":["old","modern","large","rare"],"a":1,"e":"Ancient means very old; opposite is modern."},{"test":"gat","cat":"verbal","q":"Which word does not belong?","o":["apple","banana","carrot","orange"],"a":2,"e":"Carrot is a vegetable; the others are fruits."},{"test":"gat","cat":"verbal","q":"Doctor is to hospital as teacher is to ___","o":["student","school","book","lesson"],"a":1,"e":"A doctor works in a hospital; a teacher works in a school."},{"test":"gat","cat":"verbal","q":"Choose the correct sentence.","o":["He go to school.","He goes to school.","He going school.","He gone to school."],"a":1,"e":"With he/she/it, use goes."},{"test":"gat","cat":"verbal","q":"Meaning of \"generous\"?","o":["giving freely","very angry","very tired","always late"],"a":0,"e":"Generous means giving freely."},{"test":"gat","cat":"quant","q":"If 5 workers finish in 10 days, 10 workers finish in?","o":["20 days","10 days","5 days","2 days"],"a":2,"e":"Double workers, half time: 5 days."},{"test":"gat","cat":"quant","q":"What is the square root of 144?","o":["11","12","13","14"],"a":1,"e":"12 × 12 = 144."},{"test":"gat","cat":"verbal","q":"Water is to thirst as food is to ___","o":["hunger","taste","kitchen","health"],"a":0,"e":"Water removes thirst; food removes hunger."},{"test":"gat","cat":"quant","q":"A price rises from 100 to 120. Percent increase?","o":["10%","15%","20%","25%"],"a":2,"e":"Increase 20 out of 100 = 20%."},{"test":"gat","cat":"verbal","q":"Choose the word closest to \"begin\".","o":["finish","start","wait","close"],"a":1,"e":"Begin means start."},{"test":"saat","cat":"science","q":"Which organ pumps blood in the body?","o":["Liver","Heart","Lung","Kidney"],"a":1,"e":"The heart pumps blood."},{"test":"saat","cat":"science","q":"Water chemical formula is?","o":["CO2","O2","H2O","NaCl"],"a":2,"e":"Water is H2O."},{"test":"saat","cat":"quant","q":"Solve: 2x = 18","o":["7","8","9","10"],"a":2,"e":"x = 18 ÷ 2 = 9."},{"test":"saat","cat":"science","q":"Which planet is closest to the Sun?","o":["Venus","Earth","Mercury","Mars"],"a":2,"e":"Mercury is closest."},{"test":"saat","cat":"quant","q":"Area of a square with side 6?","o":["12","24","36","42"],"a":2,"e":"6 × 6 = 36."},{"test":"saat","cat":"science","q":"Unit of force is?","o":["Joule","Newton","Watt","Volt"],"a":1,"e":"Force is measured in newtons."},{"test":"saat","cat":"verbal","q":"Choose correct: She ___ to school every day.","o":["go","goes","going","gone"],"a":1,"e":"She goes."},{"test":"saat","cat":"science","q":"Gas plants use for photosynthesis?","o":["Oxygen","Nitrogen","Carbon dioxide","Hydrogen"],"a":2,"e":"Plants use carbon dioxide."},{"test":"step","cat":"verbal","q":"Choose correct: I have lived here ___ 2020.","o":["for","since","from","at"],"a":1,"e":"Since + a point in time."},{"test":"step","cat":"verbal","q":"Synonym of \"happy\"?","o":["sad","joyful","tired","angry"],"a":1,"e":"Joyful means happy."},{"test":"step","cat":"verbal","q":"Choose correct: The book is ___ the table.","o":["on","in","at school","understand"],"a":0,"e":"On the table."},{"test":"step","cat":"verbal","q":"Past tense of \"teach\"?","o":["teached","taught","teaching","teach"],"a":1,"e":"Teach → taught."},{"test":"step","cat":"verbal","q":"Choose correct: He is taller ___ me.","o":["then","than","to","from"],"a":1,"e":"Taller than."},{"test":"step","cat":"verbal","q":"Meaning of \"borrow\"?","o":["give forever","take and return later","buy","sell"],"a":1,"e":"Borrow = take and return later."},{"test":"step","cat":"verbal","q":"Choose correct question:","o":["Where you live?","Where do you live?","Where lives you?","You where live?"],"a":1,"e":"Where do you live?"}]
 ;
@@ -306,5 +322,76 @@ $('flashNext').onclick=()=>{fi=(fi+1)%FLASH.length;flashShow()};$('flashPrev').o
 $('flashKnow').onclick=()=>{known.add(FLASH[fi][0]);localStorage.setItem('etec_known',JSON.stringify([...known]));fi=(fi+1)%FLASH.length;flashShow()};
 flashShow();
 
-applyS();refresh();
+
+// ===== Game levels, lessons, certificates, account =====
+const LEVELS=[
+{n:1,title:'Number Explorer',topic:'Addition, subtraction, multiplication',diff:'easy',pass:70,lesson:'Warm up your brain. Look for friendly numbers first: 38 + 25 = 38 + 20 + 5 = 63. For multiplication, break it: 7 × 12 = 7 × 10 + 7 × 2 = 84. Speed comes from small smart steps, not rushing.'},
+{n:2,title:'Pattern Hunter',topic:'Sequences and patterns',diff:'easy',pass:75,lesson:'In a sequence, ask: what changes each time? 3, 7, 11, 15 adds 4. 2, 6, 18 multiplies by 3. 1, 4, 9, 16 are square numbers. Find the rule, then apply it once more.'},
+{n:3,title:'Word Wizard',topic:'Vocabulary and analogies',diff:'easy',pass:80,lesson:'Analogy means same relationship. Book : reading :: pen : writing — both are tools and their use. For vocabulary, look at the sentence around the word; context usually gives the meaning away.'},
+{n:4,title:'Percent Pro',topic:'Percentages and discounts',diff:'medium',pass:85,lesson:'Percent means out of 100. 25% is one quarter, 50% is half, 10% is divide by 10. Discount: find the discount amount first, then subtract. 20% off 150 = 150 − 30 = 120.'},
+{n:5,title:'Algebra Knight',topic:'Equations',diff:'medium',pass:90,lesson:'An equation is a balance. Do the same to both sides. 3x + 6 = 21 → subtract 6: 3x = 15 → divide 3: x = 5. Undo operations in reverse order: addition first, then multiplication.'},
+{n:6,title:'Ratio Ranger',topic:'Ratio, average, speed',diff:'medium',pass:90,lesson:'Ratio 2:3 with total 25: parts = 5, one part = 5, so amounts are 10 and 15. Average = sum ÷ count. Speed = distance ÷ time. Always check units: km/h means kilometres in one hour.'},
+{n:7,title:'Geometry Builder',topic:'Area and perimeter',diff:'medium',pass:90,lesson:'Perimeter is walking around the edge; area is covering the inside. Rectangle area = length × width. Triangle area = base × height ÷ 2. Draw a quick picture — it prevents most mistakes.'},
+{n:8,title:'Logic Master',topic:'Hard reasoning',diff:'hard',pass:95,lesson:'Hard questions hide a simple rule. Read twice, underline what is asked, and eliminate impossible options first. In logic, "some" does not mean "all" — careful words decide the answer.'},
+{n:9,title:'Grammar Guardian',topic:'Advanced English',diff:'hard',pass:95,lesson:'Advanced grammar loves pairs: hardly...when, neither...nor, not only...but also. Subject and verb must agree even when words sit between them. Read the sentence aloud in your head.'},
+{n:10,title:'ETEC Champion',topic:'Final mixed challenge',diff:'hard',pass:95,lesson:'Final level: everything together. Manage time — about one minute per question. Skip a hard one, flag it, return later. Calm students score higher than fast students.'}];
+let currentLevel=null;
+function account(){try{return JSON.parse(localStorage.getItem('etec_account')||'null')}catch(e){return null}}
+function userKey(){const a=account();return a?a.email:'guest'}
+function gameState(){return JSON.parse(localStorage.getItem('etec_game_'+userKey())||'{"cleared":[],"xp":0,"certs":[]}')}
+function saveGame(g){localStorage.setItem('etec_game_'+userKey(),JSON.stringify(g))}
+function renderLevels(){const g=gameState();$('xpPill').textContent=g.xp+' XP';
+ const hist=JSON.parse(localStorage.getItem('etec_history')||'[]');$('streakPill').textContent='Streak '+$('stStreak').textContent+' days';
+ $('levelGrid').innerHTML='';
+ LEVELS.forEach(L=>{const cleared=g.cleared.includes(L.n);const unlocked=L.n===1||g.cleared.includes(L.n-1);
+  const d=document.createElement('div');d.className='card test'+(cleared?' sel':'');d.style.opacity=unlocked?1:.55;
+  d.innerHTML=`<div class="tag">LEVEL ${L.n} ${cleared?'• CLEARED ✓':unlocked?'• OPEN':'• LOCKED'}</div><h3>${L.title}</h3><p>${L.topic}</p><p class="small">${L.diff==='easy'?'Simple':L.diff} • Pass: ${L.pass}% • Lesson + test</p>
+  <div class="row" style="margin-top:12px"><button class="btn" data-lesson="${L.n}" ${unlocked?'':'disabled'}>Read lesson</button><button class="btn primary" data-play="${L.n}" ${unlocked?'':'disabled'} style="width:auto">Play level</button></div>`;
+  $('levelGrid').appendChild(d)});
+ document.querySelectorAll('[data-lesson]').forEach(b=>b.onclick=()=>showLesson(+b.dataset.lesson));
+ document.querySelectorAll('[data-play]').forEach(b=>b.onclick=()=>{showLesson(+b.dataset.play,true)});}
+function showLesson(n,play){const L=LEVELS[n-1];currentLevel=L;const c=$('lessonCard');c.classList.remove('hidden');
+ c.innerHTML=`<div class="tag">LEVEL ${L.n} LESSON</div><h2>${L.title} — ${L.topic}</h2><p style="line-height:1.8">${L.lesson}</p>
+ <p class="small">Pass mark: <b>${L.pass}%</b> • 10 questions • ${L.diff==='easy'?'Simple':L.diff} difficulty • Certificate when you clear it</p>
+ <div class="row"><button class="btn primary" id="startLevel" style="width:auto">Start level test</button><button class="btn" onclick="document.getElementById('lessonCard').classList.add('hidden')">Close lesson</button></div>`;
+ c.scrollIntoView({behavior:'smooth'});
+ $('startLevel').onclick=()=>{test='all';cat='all';diff=L.diff;count=10;mode='level';refresh();start()};}
+// certificate + level result hook: wrap finish
+const _finish=finish;
+finish=function(){const wasLevel=mode==='level'&&currentLevel;const pct=list.length?Math.round(score/list.length*100):0;_finish();
+ if(wasLevel){const L=currentLevel;const g=gameState();const passed=pct>=L.pass;
+  if(passed){if(!g.cleared.includes(L.n))g.cleared.push(L.n);g.xp+=L.n*50;
+   const name=(account()&&account().name)||'Student';
+   if(!g.certs.some(c=>c.level===L.n))g.certs.push({level:L.n,name,pct,date:new Date().toLocaleDateString()});
+   saveGame(g);
+   const cert=$('certCard');cert.classList.remove('hidden');
+   cert.innerHTML=`<div class="tag">CERTIFICATE OF ACHIEVEMENT</div><h1 style="font-size:38px">ETEC Practice</h1>
+   <p class="small">This certificate is proudly presented to</p><div class="scorebig" style="font-size:42px">${name}</div>
+   <p>for clearing <b>Level ${L.n} — ${L.title}</b> with <b>${pct}%</b></p>
+   <p class="small">${new Date().toLocaleDateString()} • Built by Ayynan</p>
+   <div class="row" style="justify-content:center"><button class="btn primary" style="width:auto" onclick="window.print()">Print / save certificate</button></div>`;
+   cert.scrollIntoView({behavior:'smooth'});}
+  else{$('msg').textContent=`Level ${L.n} needs ${L.pass}% to clear. You got ${pct}%. Read the lesson and try again — you can do it.`}
+  mode='practice';renderLevels();}};
+// Account (local, on this device)
+let authMode='in';
+async function hashPw(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+function refreshAccount(){const a=account();$('accountBtn').textContent=a?('Hi, '+a.name.split(' ')[0]):'Sign in';$('authOut').classList.toggle('hidden',!a)}
+$('accountBtn').onclick=()=>{$('authDrawer').classList.remove('hidden')};
+$('closeAuth').onclick=()=>$('authDrawer').classList.add('hidden');
+$('authToggle').onclick=()=>{authMode=authMode==='in'?'up':'in';$('authTitle').textContent=authMode==='in'?'Sign in':'Create account';$('authGo').textContent=authMode==='in'?'Sign in':'Create account';$('authToggle').textContent=authMode==='in'?'Create account':'I have an account'};
+$('authGo').onclick=async()=>{const name=$('authName').value.trim(),email=$('authEmail').value.trim().toLowerCase(),pass=$('authPass').value;
+ if(!email||pass.length<4){$('authMsg').textContent='Enter email and a password of at least 4 characters.';return}
+ const users=JSON.parse(localStorage.getItem('etec_users')||'{}');const hp=await hashPw(pass);
+ if(authMode==='up'){if(!name){$('authMsg').textContent='Enter your name — it goes on your certificate.';return}
+  if(users[email]){$('authMsg').textContent='Account already exists. Sign in instead.';return}
+  users[email]={name,pass:hp};localStorage.setItem('etec_users',JSON.stringify(users));}
+ else{if(!users[email]||users[email].pass!==hp){$('authMsg').textContent='Wrong email or password. New here? Tap Create account.';return}}
+ const u=users[email];localStorage.setItem('etec_account',JSON.stringify({name:u.name,email}));
+ $('authDrawer').classList.add('hidden');refreshAccount();renderLevels();progress();
+ alert('Welcome, '+u.name.split(' ')[0]+'! Your streak, levels and certificates are saved to your account.');};
+$('authOut').onclick=()=>{localStorage.removeItem('etec_account');$('authDrawer').classList.add('hidden');refreshAccount();renderLevels()};
+refreshAccount();renderLevels();
+
+applyS();refresh();renderLevels();
 </script><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js")</script></body></html>
