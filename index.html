@@ -1,0 +1,97 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Test Practice — Built by Ayynan</title><meta name="description" content="Free ETEC General Aptitude Test practice: quantitative and verbal questions, timer, score and explanations. Built by Ayynan.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#090d16;color:#e8eefc}
+header{padding:18px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1e2a44;position:sticky;top:0;background:rgba(9,13,22,.96)}
+.logo{font-weight:800;font-size:20px}.logo span{color:#60a5fa}.by{color:#94a3b8;font-size:13px}
+main{max-width:820px;margin:0 auto;padding:24px 18px 60px}
+h1{font-size:clamp(28px,6vw,44px);margin:18px 0 8px}.sub{color:#a8b6cf;line-height:1.6}
+.card{background:#111a2e;border:1px solid #223254;border-radius:18px;padding:20px;margin:18px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap}.btn{border:1px solid #2b3f66;background:#16223c;color:#e8eefc;padding:12px 18px;border-radius:999px;cursor:pointer;font-size:15px}
+.btn.primary{background:linear-gradient(135deg,#3b82f6,#60a5fa);color:white;border:none;font-weight:700}
+.btn.sel{outline:2px solid #60a5fa}.opt{display:block;width:100%;text-align:left;margin:10px 0;padding:14px;border-radius:14px}
+.opt.correct{background:#12351f;border-color:#22c55e}.opt.wrong{background:#3a1620;border-color:#ef4444}
+.meta{display:flex;justify-content:space-between;color:#94a3b8;font-size:14px;flex-wrap:wrap;gap:8px}
+.bar{height:8px;background:#1e2a44;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:#3b82f6;width:0}
+.exp{color:#c7d2e8;line-height:1.6;background:#0d1628;padding:14px;border-radius:12px}
+.hidden{display:none}footer{text-align:center;color:#64748b;padding:24px}
+</style></head><body>
+<header><div class="logo">Test <span>Practice</span></div><div class="by">Built by Ayynan</div></header>
+<main>
+<section id="home">
+<h1>Practice. Learn. Pass.</h1><p class="sub">Free practice for different tests. Choose your test, answer with a timer, see your score and learn from every mistake.</p>
+<div class="card"><h3>Choose your test</h3><div class="row" id="tests">
+<button class="btn sel" data-test="gat">GAT — General Aptitude</button>
+<button class="btn" data-test="saat">Scholastic Achievement</button>
+<button class="btn" data-test="step">STEP — English</button>
+<button class="btn" data-test="all">All Tests Mix</button>
+</div><p class="sub" id="testdesc">Quantitative and verbal reasoning for university admission.</p>
+<div class="row" id="cats"><button class="btn sel" data-cat="all">All</button><button class="btn" data-cat="quant">Quantitative / Math</button><button class="btn" data-cat="verbal">Verbal / English</button><button class="btn" data-cat="science">Science</button></div>
+<p class="sub">10 questions • about 10 minutes</p><button class="btn primary" id="start">Start practice</button></div>
+<div class="card"><h3>Your progress</h3><p class="sub" id="progress">No practice yet. Your best score will show here.</p></div>
+</section>
+<section id="quiz" class="hidden">
+<div class="meta"><span id="qnum"></span><span id="timer">10:00</span><span id="score"></span></div>
+<div class="bar" style="margin:12px 0"><i id="fill"></i></div>
+<div class="card"><p class="sub" id="qcat"></p><h2 id="qtext"></h2><div id="opts"></div><p class="exp hidden" id="exp"></p>
+<div class="row"><button class="btn primary hidden" id="next">Next</button></div></div>
+</section>
+<section id="result" class="hidden"><div class="card" style="text-align:center"><h1 id="final"></h1><p class="sub" id="msg"></p>
+<div class="row" style="justify-content:center"><button class="btn primary" id="again">Practice again</button><button class="btn" id="homebtn">Home</button></div></div></section>
+</main><footer>Test Practice • Free • Built by Ayynan</footer>
+<script>
+const Q=[
+{test:'gat',cat:'quant',q:'3 notebooks cost 36 riyals. How much do 7 notebooks cost?',o:['72','84','96','108'],a:1,e:'One notebook = 36 ÷ 3 = 12. Seven = 12 × 7 = 84.'},
+{test:'gat',cat:'quant',q:'What is the next number? 2, 6, 12, 20, 30, ?',o:['40','42','44','36'],a:1,e:'Differences: 4, 6, 8, 10, next 12. 30 + 12 = 42.'},
+{test:'gat',cat:'quant',q:'Average of 10, 20, 30 and 40?',o:['20','30','25','35'],a:2,e:'Sum = 100. 100 ÷ 4 = 25.'},
+{test:'gat',cat:'quant',q:'If x + 7 = 15, what is x?',o:['6','7','8','9'],a:2,e:'x = 15 − 7 = 8.'},
+{test:'gat',cat:'quant',q:'What is 25% of 200?',o:['25','40','50','75'],a:2,e:'25% is one quarter. 200 ÷ 4 = 50.'},
+{test:'gat',cat:'quant',q:'A car travels 180 km in 3 hours. Its speed is?',o:['50 km/h','60 km/h','70 km/h','90 km/h'],a:1,e:'Speed = distance ÷ time = 180 ÷ 3 = 60 km/h.'},
+{test:'gat',cat:'quant',q:'What is 9 × 8 − 12?',o:['60','64','72','52'],a:0,e:'9 × 8 = 72. 72 − 12 = 60.'},
+{test:'gat',cat:'quant',q:'Next number? 5, 10, 20, 40, ?',o:['60','70','80','100'],a:2,e:'Each number doubles. 40 × 2 = 80.'},
+{test:'gat',cat:'verbal',q:'Choose the word closest in meaning to "rapid".',o:['slow','fast','weak','quiet'],a:1,e:'Rapid means fast.'},
+{test:'gat',cat:'verbal',q:'Book is to reading as pen is to ___',o:['paper','writing','ink','school'],a:1,e:'A book is used for reading; a pen is used for writing.'},
+{test:'gat',cat:'verbal',q:'Choose the opposite of "ancient".',o:['old','modern','large','rare'],a:1,e:'Ancient means very old; opposite is modern.'},
+{test:'gat',cat:'verbal',q:'Which word does not belong?',o:['apple','banana','carrot','orange'],a:2,e:'Carrot is a vegetable; the others are fruits.'},
+{test:'gat',cat:'verbal',q:'Doctor is to hospital as teacher is to ___',o:['student','school','book','lesson'],a:1,e:'A doctor works in a hospital; a teacher works in a school.'},
+{test:'gat',cat:'verbal',q:'Choose the correct sentence.',o:['He go to school.','He goes to school.','He going school.','He gone to school.'],a:1,e:'With he/she/it, use goes.'},
+{test:'gat',cat:'verbal',q:'Meaning of "generous"?',o:['giving freely','very angry','very tired','always late'],a:0,e:'Generous means giving freely.'},
+{test:'gat',cat:'quant',q:'If 5 workers finish in 10 days, 10 workers finish in?',o:['20 days','10 days','5 days','2 days'],a:2,e:'Double workers, half time: 5 days.'},
+{test:'gat',cat:'quant',q:'What is the square root of 144?',o:['11','12','13','14'],a:1,e:'12 × 12 = 144.'},
+{test:'gat',cat:'verbal',q:'Water is to thirst as food is to ___',o:['hunger','taste','kitchen','health'],a:0,e:'Water removes thirst; food removes hunger.'},
+{test:'gat',cat:'quant',q:'A price rises from 100 to 120. Percent increase?',o:['10%','15%','20%','25%'],a:2,e:'Increase 20 out of 100 = 20%.'},
+{test:'gat',cat:'verbal',q:'Choose the word closest to "begin".',o:['finish','start','wait','close'],a:1,e:'Begin means start.'}
+,{test:'saat',cat:'science',q:'Which organ pumps blood in the body?',o:['Liver','Heart','Lung','Kidney'],a:1,e:'The heart pumps blood.'}
+,{test:'saat',cat:'science',q:'Water chemical formula is?',o:['CO2','O2','H2O','NaCl'],a:2,e:'Water is H2O.'}
+,{test:'saat',cat:'quant',q:'Solve: 2x = 18',o:['7','8','9','10'],a:2,e:'x = 18 ÷ 2 = 9.'}
+,{test:'saat',cat:'science',q:'Which planet is closest to the Sun?',o:['Venus','Earth','Mercury','Mars'],a:2,e:'Mercury is closest.'}
+,{test:'saat',cat:'quant',q:'Area of a square with side 6?',o:['12','24','36','42'],a:2,e:'6 × 6 = 36.'}
+,{test:'saat',cat:'science',q:'Unit of force is?',o:['Joule','Newton','Watt','Volt'],a:1,e:'Force is measured in newtons.'}
+,{test:'saat',cat:'verbal',q:'Choose correct: She ___ to school every day.',o:['go','goes','going','gone'],a:1,e:'She goes.'}
+,{test:'saat',cat:'science',q:'Gas plants use for photosynthesis?',o:['Oxygen','Nitrogen','Carbon dioxide','Hydrogen'],a:2,e:'Plants use carbon dioxide.'}
+,{test:'step',cat:'verbal',q:'Choose correct: I have lived here ___ 2020.',o:['for','since','from','at'],a:1,e:'Since + a point in time.'}
+,{test:'step',cat:'verbal',q:'Synonym of "happy"?',o:['sad','joyful','tired','angry'],a:1,e:'Joyful means happy.'}
+,{test:'step',cat:'verbal',q:'Choose correct: The book is ___ the table.',o:['on','in','at school','understand'],a:0,e:'On the table.'}
+,{test:'step',cat:'verbal',q:'Past tense of "teach"?',o:['teached','taught','teaching','teach'],a:1,e:'Teach → taught.'}
+,{test:'step',cat:'verbal',q:'Choose correct: He is taller ___ me.',o:['then','than','to','from'],a:1,e:'Taller than.'}
+,{test:'step',cat:'verbal',q:'Meaning of "borrow"?',o:['give forever','take and return later','buy','sell'],a:1,e:'Borrow = take and return later.'}
+,{test:'step',cat:'verbal',q:'Choose correct question:',o:['Where you live?','Where do you live?','Where lives you?','You where live?'],a:1,e:'Where do you live?'}
+
+];
+let test='gat',cat='all',list=[],i=0,score=0,left=600,tick=null,answered=false;
+const $=id=>document.getElementById(id);
+function showProgress(){const b=localStorage.getItem('etec_best');if(b)$('progress').textContent='Best score: '+b+' / 10';}
+showProgress();
+const DESC={gat:'Quantitative and verbal reasoning for university admission.',saat:'Math, science and English for scholastic achievement.',step:'English grammar, vocabulary and reading.',all:'Mixed questions from all tests.'};
+document.querySelectorAll('#tests .btn').forEach(b=>b.onclick=()=>{document.querySelectorAll('#tests .btn').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');test=b.dataset.test;document.getElementById('testdesc').textContent=DESC[test]});
+document.querySelectorAll('#cats .btn').forEach(b=>b.onclick=()=>{const DESC={gat:'Quantitative and verbal reasoning for university admission.',saat:'Math, science and English for scholastic achievement.',step:'English grammar, vocabulary and reading.',all:'Mixed questions from all tests.'};
+document.querySelectorAll('#tests .btn').forEach(b=>b.onclick=()=>{document.querySelectorAll('#tests .btn').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');test=b.dataset.test;document.getElementById('testdesc').textContent=DESC[test]});
+document.querySelectorAll('#cats .btn').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');cat=b.dataset.cat});
+$('start').onclick=start;$('again').onclick=start;$('homebtn').onclick=()=>{show('home');showProgress()};
+function show(id){['home','quiz','result'].forEach(x=>$(x).classList.toggle('hidden',x!==id))}
+function start(){list=Q.filter(q=>(test==='all'||q.test===test)&&(cat==='all'||q.cat===cat)); if(list.length<5)list=Q.filter(q=>test==='all'||q.test===test).sort(()=>Math.random()-.5).slice(0,10);i=0;score=0;left=600;show('quiz');clearInterval(tick);tick=setInterval(()=>{left--;let m=Math.floor(left/60),s=left%60;$('timer').textContent=m+':'+String(s).padStart(2,'0');if(left<=0)finish()},1000);render()}
+function render(){answered=false;const q=list[i];$('qnum').textContent='Question '+(i+1)+' of '+list.length;$('score').textContent='Score '+score;$('fill').style.width=(i/list.length*100)+'%';$('qcat').textContent=({gat:'GAT',saat:'Scholastic',step:'STEP'}[q.test]||'')+' • '+({quant:'Quantitative',verbal:'Verbal / English',science:'Science'}[q.cat]);$('qtext').textContent=q.q;$('exp').classList.add('hidden');$('next').classList.add('hidden');$('opts').innerHTML='';
+q.o.forEach((t,idx)=>{const b=document.createElement('button');b.className='btn opt';b.textContent='ABCD'[idx]+') '+t;b.onclick=()=>{if(answered)return;answered=true;const ok=idx===q.a;if(ok)score++;b.classList.add(ok?'correct':'wrong');[...$('opts').children][q.a].classList.add('correct');$('exp').textContent=(ok?'Correct. ':'Not correct. ')+q.e;$('exp').classList.remove('hidden');$('next').classList.remove('hidden');$('next').textContent=i===list.length-1?'See result':'Next';$('score').textContent='Score '+score};$('opts').appendChild(b)})}
+$('next').onclick=()=>{i++;i<list.length?render():finish()};
+function finish(){clearInterval(tick);show('result');$('final').textContent=score+' / '+list.length;$('msg').textContent=score>=8?'Excellent. You are ready for harder questions.':score>=5?'Good. Practice your mistakes and try again.':'Keep going. Every practice makes you stronger.';const b=+localStorage.getItem('etec_best')||0;if(score>b)localStorage.setItem('etec_best',score)}
+</script></body></html>
