@@ -233,6 +233,7 @@ saat:['Scholastic','Scholastic Achievement','Math, science and English achieveme
 step:['STEP','STEP English','English grammar, vocabulary and usage.'],
 all:['All Tests','Mixed Practice','Questions mixed from every test.']};
 const CATS={all:'All sections',quant:'Quantitative / Math',verbal:'Verbal / English',science:'Science'};
+const TEST_CATS={gat:['all','quant','verbal'],saat:['all','quant','verbal','science'],step:['all','verbal'],all:['all','quant','verbal','science']};
 let S=JSON.parse(localStorage.getItem('etec_settings')||'{}');
 S={dark:false,timer:true,exp:true,sound:false,font:16,goal:10,count:10,...S};
 let test='gat',cat='all',diff='all',count=S.count,mode='practice';
@@ -244,12 +245,12 @@ $('setDark').checked=S.dark;$('setTimer').checked=S.timer;$('setExp').checked=S.
 function chips(el,obj,get,set){el.innerHTML='';Object.entries(obj).forEach(([k,v])=>{const b=document.createElement('button');b.className='btn'+(get()===k?' sel':'');b.textContent=v;b.onclick=()=>{set(k);refresh()};el.appendChild(b)})}
 let BANK=allQuestions();
 function pool(){let seen=new Set(JSON.parse(localStorage.getItem('etec_seen')||'[]'));
- let p=BANK.filter(q=>(test==='all'||q.test===test)&&(cat==='all'||q.cat===cat)&&(diff==='all'||q.diff===diff));
+ let p=BANK.filter(q=>(test==='all'||q.test===test)&&(cat==='all'||q.cat===cat)&&(diff==='all'||q.diff===diff)&&TEST_CATS[test].includes(q.cat));
  let fresh=p.filter(q=>!seen.has(q.id));
  return fresh.length>=Math.min(count,p.length)?fresh:p}
 function refresh(){
  $('tests').innerHTML='';Object.entries(TESTS).forEach(([k,v])=>{const d=document.createElement('div');d.className='card test'+(test===k?' sel':'');d.innerHTML=`<div class="tag">${v[0]}</div><h3>${v[1]}</h3><p>${v[2]}</p><p class="small">${k==='all'?BANK.length:BANK.filter(q=>q.test===k).length} questions</p>`;d.onclick=()=>{test=k;refresh()};$('tests').appendChild(d)});
- chips($('cats'),CATS,()=>cat,v=>cat=v);chips($('diffs'),{all:'All levels',easy:'Simple',medium:'Medium',hard:'Hard'},()=>diff,v=>diff=v);
+ if(!TEST_CATS[test].includes(cat))cat='all';chips($('cats'),Object.fromEntries(Object.entries(CATS).filter(([k])=>TEST_CATS[test].includes(k))),()=>cat,v=>cat=v);chips($('diffs'),{all:'All levels',easy:'Simple',medium:'Medium',hard:'Hard'},()=>diff,v=>diff=v);
  chips($('counts'),{5:'5 questions',10:'10 questions',15:'15 questions',20:'20 questions'},()=>String(count),v=>count=+v);
  chips($('modes'),{practice:'Practice — learn as you go',exam:'Exam — answers at the end',mistakes:'Mistakes only'},()=>mode,v=>mode=v);
  $('setupInfo').textContent=`${pool().length} questions available • ${Math.min(count,pool().length)} in this practice • about ${Math.min(count,pool().length)} minutes`;
