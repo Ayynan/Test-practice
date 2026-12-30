@@ -134,7 +134,7 @@ body.dark .qbox{background:#1e293b;color:#e2e8f0}
 </div></div></section>
 
 <section id="quiz" class="hidden">
-<div class="meta"><span id="qnum"></span><span id="timer"></span><span id="score"></span></div><div class="bar"><i id="fill"></i></div>
+<div class="meta"><span id="qnum"></span><span id="timer"></span><span id="score"></span></div><div class="bar"><i id="fill"></i></div><div id="qBoxes" class="row" style="margin:12px 0"></div>
 <div class="card"><div class="row"><span class="pill" id="qtag"></span><span class="pill" id="qdiff"></span><div class="spacer"></div>
 <button class="btn" id="flagBtn">Flag</button><button class="btn" id="pauseBtn">Pause</button><button class="btn" id="quitBtn">Quit</button></div>
 <h2 id="qtext" style="line-height:1.45"></h2><div id="opts"></div><p class="exp hidden" id="exp"></p>
@@ -292,7 +292,7 @@ function render(){answered=false;const q=list[idx];$('qnum').textContent=`Questi
  $('flagBtn').textContent=flags.has(idx)?'Flagged':'Flag';$('qtext').textContent=q.q;$('exp').classList.add('hidden');$('next').classList.add('hidden');$('opts').innerHTML='';
  q.o.forEach((t,i)=>{const b=document.createElement('button');b.className='btn opt';b.innerHTML=`<span class="letter">${'ABCD'[i]}</span><span></span>`;b.lastChild.textContent=t;
  b.onclick=()=>choose(i,b);$('opts').appendChild(b)})}
-function choose(i,btn){if(answered||paused)return;answered=true;const q=list[idx],ok=i===q.a;answers[idx]={q,chosen:i,ok};renderBoxes();if(ok)score++;beep(ok);
+function choose(i,btn){if(answered||paused)return;answered=true;const q=list[idx],ok=i===q.a;answers[idx]={q,chosen:i,ok};if(ok)score++;beep(ok);dailyProgress('answered',1);if(q.diff==='hard')dailyProgress('hard',1);renderBoxes();
  if(mode!=='exam'){btn.classList.add(ok?'correct':'wrong');$('opts').children[q.a].classList.add('correct');
   if(S.exp){$('exp').textContent=(ok?'Correct. ':'Not correct. ')+q.e;$('exp').classList.remove('hidden')}}
  else btn.classList.add('sel');
