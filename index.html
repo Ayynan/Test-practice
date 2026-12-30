@@ -178,6 +178,37 @@ const Q=[{"test": "gat", "cat": "quant", "q": "3 notebooks cost 36 riyals. How m
 
 // Curated questions are Simple/Medium. Hard questions are generated below so difficulty is real.
 Q.forEach((q,i)=>{q.diff=(q.q.length>55||/average|percent|workers|speed|next number/i.test(q.q))?'medium':'easy';q.id='c'+i});
+
+// Sub-topic banks: each test has its own parts
+const SUBQ=[
+ // GAT verbal parts
+ ['gat','verbal','Analogy','easy','Pen is to writing as knife is to ___',['cutting','eating','paper','sharp'],0,'A pen is used for writing; a knife for cutting.'],
+ ['gat','verbal','Analogy','medium','Bird is to nest as bee is to ___',['honey','hive','flower','wing'],1,'A bird lives in a nest; a bee in a hive.'],
+ ['gat','verbal','Sentence Completion','easy','She was tired, ___ she went to bed early.',['but','so','or','because of'],1,'Result: so.'],
+ ['gat','verbal','Sentence Completion','medium','The exam was difficult; ___, he passed with high marks.',['therefore','however','moreover','unless'],1,'Contrast: however.'],
+ ['gat','verbal','Odd One Out','easy','Which word does not belong?',['dog','cat','cow','eagle'],3,'Eagle is a bird; others are mammals.'],
+ ['gat','verbal','Reading','medium','Passage: "Ali studies every day for one hour. His marks improved." Why did his marks improve?',['Luck','Daily study','Easy exams','New school'],1,'Daily study improved his marks.'],
+ // STEP parts
+ ['step','verbal','Grammar','easy','Choose correct: They ___ playing football now.',['is','are','am','be'],1,'They are.'],
+ ['step','verbal','Grammar','medium','Choose correct: If it rains, we ___ at home.',['would stay','will stay','stayed','stay yesterday'],1,'First conditional: will stay.'],
+ ['step','verbal','Grammar','hard','Choose correct: The report ___ by the manager yesterday.',['wrote','was written','has write','writing'],1,'Passive past: was written.'],
+ ['step','verbal','Vocabulary','medium','Synonym of "essential"?',['unimportant','necessary','easy','rare'],1,'Essential means necessary.'],
+ ['step','verbal','Reading','medium','Passage: "The library opens at 8 and closes at 10." How many hours is it open?',['12','14','10','18'],1,'From 8 to 22 = 14 hours.'],
+ // GAT math parts
+ ['gat','quant','Arithmetic','easy','What is 15% of 80?',['10','12','15','20'],1,'80 × 15 ÷ 100 = 12.'],
+ ['gat','quant','Algebra','medium','If 4x - 8 = 20, x = ?',['5','6','7','8'],2,'4x = 28, x = 7.'],
+ ['gat','quant','Geometry','medium','Angles of a triangle add to:',['90°','180°','270°','360°'],1,'Triangle angles = 180°.'],
+ ['gat','quant','Statistics','medium','Median of 3, 7, 9, 15, 21 is:',['7','9','11','15'],1,'Middle value is 9.'],
+ // SAAT math/science parts
+ ['saat','quant','Algebra','medium','Solve x² = 49 (positive x):',['6','7','8','9'],1,'7 × 7 = 49.'],
+ ['saat','quant','Geometry','hard','Hypotenuse of right triangle with sides 6 and 8:',['10','12','14','48'],0,'6²+8²=100, square root = 10.'],
+ ['saat','quant','Statistics','hard','Mean of 4, 8, 12, 16 is:',['8','10','12','14'],1,'Sum 40 ÷ 4 = 10.'],
+ ['saat','science','Biology','medium','Which part of the cell makes energy?',['Nucleus','Mitochondria','Ribosome','Wall'],1,'Mitochondria make energy.'],
+ ['saat','science','Chemistry','medium','pH of a neutral solution is:',['0','7','14','1'],1,'Neutral pH = 7.'],
+ ['saat','science','Physics','hard','Force = mass × ___',['speed','acceleration','distance','energy'],1,'F = m × a.'],
+];
+SUBQ.forEach((x,i)=>Q.push({test:x[0],cat:x[1],sub:x[2],diff:x[3],q:x[4],o:x[5],a:x[6],e:x[7],id:'sub'+i}));
+
 function rnd(a,b){return Math.floor(Math.random()*(b-a+1))+a}
 function shuffle(a){return a.sort(()=>Math.random()-.5)}
 function opts(ans,spread){let s=new Set([ans]);let guard=0;while(s.size<4&&guard++<200){let v=ans+rnd(-spread,spread);if(v!==ans)s.add(v)}let g2=0;while(s.size<4&&g2++<50)s.add((+ans||0)+s.size*3+g2);let o=shuffle([...s].map(String));return{o,a:o.indexOf(String(ans))}}
@@ -288,7 +319,7 @@ function renderBoxes(){const el=$('qBoxes');if(!el)return;const pb=$('prevBtn');
   if(i===idx)b.classList.add('current');b.textContent=i+1;b.title='Question '+(i+1);
   b.onclick=()=>{idx=i;render()};el.appendChild(b)})}
 function render(){answered=false;const q=list[idx];$('qnum').textContent=`Question ${idx+1} of ${list.length}`;$('score').textContent=mode==='exam'?'Exam mode':'Score '+score;
- $('fill').style.width=(idx/list.length*100)+'%';$('qtag').textContent=TESTS[q.test][0]+' • '+CATS[q.cat];$('qdiff').textContent=q.diff;
+ $('fill').style.width=(idx/list.length*100)+'%';$('qtag').textContent=TESTS[q.test][0]+' • '+(q.sub||CATS[q.cat]);$('qdiff').textContent=q.diff;
  $('flagBtn').textContent=flags.has(idx)?'Flagged':'Flag';$('qtext').textContent=q.q;$('exp').classList.add('hidden');$('next').classList.add('hidden');$('opts').innerHTML='';
  q.o.forEach((t,i)=>{const b=document.createElement('button');b.className='btn opt';b.innerHTML=`<span class="letter">${'ABCD'[i]}</span><span></span>`;b.lastChild.textContent=t;
  b.onclick=()=>choose(i,b);$('opts').appendChild(b)})}
