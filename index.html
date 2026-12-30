@@ -474,9 +474,10 @@ finish=function(){const wasLevel=mode==='level'&&currentLevel;const pct=list.len
 let authMode='in';
 const firebaseConfig={apiKey:"AIzaSyAIcS6I-nd9ptkwELsrWKlx_8v3B2ugkzI",authDomain:"etec-practice.firebaseapp.com",projectId:"etec-practice",storageBucket:"etec-practice.firebasestorage.app",messagingSenderId:"311563309513",appId:"1:311563309513:web:9a233a7927a1d18af99818"};
 let fbAuth=null,fbDb=null;
-function loadFb(){return new Promise(res=>{let n=0;['firebase-app-compat','firebase-auth-compat','firebase-firestore-compat'].forEach(name=>{
- const sc=document.createElement('script');sc.src='https://www.gstatic.com/firebasejs/10.12.2/'+name+'.js';
- sc.onload=()=>{if(++n===3)res(true)};sc.onerror=()=>res(false);document.head.appendChild(sc)})})}
+async function loadFb(){for(const name of ['firebase-app-compat','firebase-auth-compat','firebase-firestore-compat']){
+ const ok=await new Promise(res=>{const sc=document.createElement('script');
+ sc.src='https://www.gstatic.com/firebasejs/10.12.2/'+name+'.js';sc.onload=()=>res(true);sc.onerror=()=>res(false);document.head.appendChild(sc)});
+ if(!ok)return false}return true}
 loadFb().then(ok=>{if(!ok)return;try{firebase.initializeApp(firebaseConfig);fbAuth=firebase.auth();fbDb=firebase.firestore();
  fbAuth.onAuthStateChanged(async u=>{if(u){localStorage.setItem('etec_account',JSON.stringify({name:u.displayName||u.email.split('@')[0],email:u.email,uid:u.uid}));refreshAccount();await syncDown(u.uid)}
  else if(account()&&account().uid){localStorage.removeItem('etec_account');refreshAccount();renderLevels()}})}catch(e){}});
@@ -500,11 +501,11 @@ $('authGo').onclick=async()=>{const name=$('authName').value.trim(),email=$('aut
    const r=await fbAuth.createUserWithEmailAndPassword(email,pass);await r.user.updateProfile({displayName:name});}
   else await fbAuth.signInWithEmailAndPassword(email,pass);
   $('authDrawer').classList.add('hidden');}catch(e){authErr(e)}};
-$('authGoogle').onclick=async()=>{try{await fbAuth.signInWithPopup(new firebase.auth.GoogleAuthProvider());$('authDrawer').classList.add('hidden')}catch(e){
+$('authGoogle').onclick=async()=>{if(!fbAuth){$('authMsg').textContent='Sign-in is loading, wait a second and try again.';return}try{await fbAuth.signInWithPopup(new firebase.auth.GoogleAuthProvider());$('authDrawer').classList.add('hidden')}catch(e){
   if(e.code==='auth/popup-blocked'||e.code==='auth/operation-not-supported-in-this-environment'){try{await fbAuth.signInWithRedirect(new firebase.auth.GoogleAuthProvider())}catch(e2){authErr(e2)}}else authErr(e)}};
 $('authGuest').onclick=()=>{localStorage.removeItem('etec_account');localStorage.setItem('etec_guest','1');$('authDrawer').classList.add('hidden');refreshAccount();renderLevels();alert('Guest mode: progress is saved on this device only.')};
 $('authForgot').onclick=async()=>{const email=$('authEmail').value.trim();if(!email){$('authMsg').textContent='Enter your email above first, then tap Forgot password.';return}
- try{await fbAuth.sendPasswordResetEmail(email);$('authMsg').textContent='Reset email sent. Check your inbox and Spam.'}catch(e){authErr(e)}};
+ if(!fbAuth){$('authMsg').textContent='Sign-in is loading, wait a second and try again.';return}try{await fbAuth.sendPasswordResetEmail(email);$('authMsg').textContent='Reset email sent. Check your inbox and Spam.'}catch(e){authErr(e)}};
 $('authOut').onclick=async()=>{if(fbAuth)await fbAuth.signOut();localStorage.removeItem('etec_account');$('authDrawer').classList.add('hidden');refreshAccount();renderLevels()};
 refreshAccount();renderLevels();
 
