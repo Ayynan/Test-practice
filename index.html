@@ -98,7 +98,7 @@ body.dark .qbox{background:#1e293b;color:#e2e8f0}
 
 <div class="card" id="levelsCard"><div class="row"><h2 style="margin:0">Adventure Levels</h2><span class="pill" id="xpPill">0 XP</span><span class="pill" id="streakPill">Streak 0 days</span></div>
 <p class="small">Read the lesson first, then take the level test. Clear a level to unlock the next one and earn a certificate with your name. Lower levels are fun and easy to start; upper levels need 90–95% to clear.</p>
-<div class="grid" id="levelGrid"></div></div>
+<div class="row" id="levelTestBtns" style="margin:14px 0"></div><div class="grid" id="levelGrid"></div></div>
 <div class="card" id="dailyCard"><div class="row"><h2 style="margin:0">Daily Challenges</h2><span class="pill" id="dailyXpPill">Today: 0 XP</span></div>
 <p class="small">Earn <b>50 XP today</b> to gain today's streak. Challenges reset every day.</p><div id="dailyList"></div></div>
 <div class="card hidden" id="lessonCard"></div>
@@ -181,9 +181,9 @@ Q.forEach((q,i)=>{q.diff=(q.q.length>55||/average|percent|workers|speed|next num
 function rnd(a,b){return Math.floor(Math.random()*(b-a+1))+a}
 function shuffle(a){return a.sort(()=>Math.random()-.5)}
 function opts(ans,spread){let s=new Set([ans]);let guard=0;while(s.size<4&&guard++<200){let v=ans+rnd(-spread,spread);if(v!==ans)s.add(v)}let g2=0;while(s.size<4&&g2++<50)s.add((+ans||0)+s.size*3+g2);let o=shuffle([...s].map(String));return{o,a:o.indexOf(String(ans))}}
-function genMath(diff,n){let out=[];const names=['Ali','Sara','Omar','Noura','Khalid','Lama','Fahad','Reem'];
+function genMath(diff,n,forTest){let out=[];const names=['Ali','Sara','Omar','Noura','Khalid','Lama','Fahad','Reem'];
 const items=['notebooks','pens','books','apples','tickets','chairs','phones','bottles'];
-for(let i=0;i<n;i++){let q,ans,exp;const name=names[rnd(0,names.length-1)],item=items[rnd(0,items.length-1)],type=i%12;
+for(let i=0;i<n;i++){let q,ans,exp;const name=names[rnd(0,names.length-1)],item=items[rnd(0,items.length-1)];const typeSet=forTest==='saat'?[2,3,5,7,8,11]:[0,1,4,6,9,10];const type=typeSet[i%typeSet.length];
  if(diff==='easy'){
   if(type===0){let a=rnd(7,89),b=rnd(6,67);ans=a+b;q=`What is ${a} + ${b}?`;exp=`${a} + ${b} = ${ans}.`}
   else if(type===1){let a=rnd(20,99),b=rnd(3,19);ans=a-b;q=`What is ${a} − ${b}?`;exp=`${a} − ${b} = ${ans}.`}
@@ -223,19 +223,19 @@ for(let i=0;i<n;i++){let q,ans,exp;const name=names[rnd(0,names.length-1)],item=
   else if(type===9){let a=rnd(3,12),b=rnd(3,12),c=rnd(3,12);ans=a+b+c;q=`Average of three numbers is ${Math.round((a+b+c)/3)} approx. Their sum if numbers are ${a*3}, ${b*3}, ${c*3} divided by 3 is?`;exp=`(${a*3}+${b*3}+${c*3}) ÷ 3 = ${ans}.`}
   else if(type===10){let s=rnd(40,120),t=rnd(2,6);ans=s/t;q=`Travel ${s} km in ${t} hours. Speed km/h?`;exp=`${s} ÷ ${t} = ${ans}.`}
   else{let a=rnd(7,25),b=rnd(7,25);ans=(a+b)*(a-b);q=`What is (${a} + ${b}) × (${a} − ${b})?`;exp=`${a+b} × ${a-b} = ${ans}.`}}
- let oo=opts(ans,diff==='hard'?24:12);out.push({test:Math.random()<.65?'gat':'saat',cat:'quant',diff,q,o:oo.o,a:oo.a,e:exp,id:'g'+diff+q})}
+ let oo=opts(ans,diff==='hard'?24:12);out.push({test:forTest||'gat',cat:'quant',diff,q,o:oo.o,a:oo.a,e:exp,id:'g'+(forTest||'gat')+diff+q})}
 return out}
 function genVerbal(diff){const banks={
 easy:[['Synonym of "big"?',['small','large','thin','weak'],1,'Large means big.'],['Opposite of "hot"?',['warm','cold','dry','bright'],1,'Opposite of hot is cold.'],['Choose correct: I ___ a student.',['is','am','are','be'],1,'I am.'],['Synonym of "quick"?',['slow','fast','late','soft'],1,'Quick means fast.']],
 medium:[['Book is to pages as wall is to ___',['bricks','house','paint','room'],0,'A book is made of pages; a wall is made of bricks.'],['Choose correct: Neither Ali nor Omar ___ here.',['are','is','were','be'],1,'With neither/nor, verb agrees with nearer subject (singular).'],['Synonym of "scarce"?',['common','rare','cheap','large'],1,'Scarce means rare.'],['Opposite of "expand"?',['grow','shrink','open','rise'],1,'Expand opposite is shrink.']],
 hard:[['Choose correct: Hardly had he arrived ___ the meeting started.',['than','when','then','that'],1,'Hardly had... when... is the correct pair.'],['Synonym of "meticulous"?',['careless','very careful','very fast','very loud'],1,'Meticulous means very careful with details.'],['If all roses are flowers and some flowers fade quickly, then:',['all roses fade quickly','some roses may fade quickly','no roses fade','roses are not flowers'],1,'We cannot be certain; some roses may fade quickly.'],['Choose correct: The data ___ collected yesterday.',['was','were','is being','has'],1,'Data is treated as plural in formal usage here: were collected.']]};
-return banks[diff].map((x,i)=>({test:Math.random()<.5?'gat':'step',cat:'verbal',diff,q:x[0],o:x[1],a:x[2],e:x[3],id:'v'+diff+i}))}
+return banks[diff].flatMap((x,i)=>[{test:'gat',cat:'verbal',diff,q:x[0],o:x[1],a:x[2],e:x[3],id:'vg'+diff+i},{test:'step',cat:'verbal',diff,q:x[0],o:x[1],a:x[2],e:x[3],id:'vs'+diff+i}])}
 function genScience(diff){const banks={
 easy:[['Which gas do we breathe to live?',['Oxygen','Carbon dioxide','Nitrogen','Helium'],0,'We need oxygen.'],['Ice melting is a change from:',['liquid to gas','solid to liquid','gas to solid','solid to gas'],1,'Ice (solid) melts to water (liquid).']],
 medium:[['Which organ filters blood?', ['Heart','Liver','Kidney','Lung'],2,'Kidneys filter blood.'],['Speed = distance ÷ ___',['mass','time','force','area'],1,'Speed = distance ÷ time.']],
 hard:[['If voltage is 12V and resistance is 4Ω, current is:',['2A','3A','4A','48A'],1,'Current = voltage ÷ resistance = 12 ÷ 4 = 3A.'],['Which particle has a negative charge?',['Proton','Neutron','Electron','Nucleus'],2,'Electrons are negative.']]};
 return banks[diff].map((x,i)=>({test:'saat',cat:'science',diff,q:x[0],o:x[1],a:x[2],e:x[3],id:'s'+diff+i}))}
-function allQuestions(){let extra=[];['easy','medium','hard'].forEach(d=>{extra.push(...genMath(d,90),...genVerbal(d),...genScience(d))});return [...Q,...extra]}
+function allQuestions(){let extra=[];['easy','medium','hard'].forEach(d=>{extra.push(...genMath(d,60,'gat'),...genMath(d,60,'saat'),...genVerbal(d),...genScience(d))});return [...Q,...extra]}
 
 const TESTS={gat:['GAT','General Aptitude Test','Quantitative and verbal reasoning for university admission.'],
 saat:['Scholastic','Scholastic Achievement','Math, science and English achievement questions.'],
@@ -394,10 +394,12 @@ const LEVEL_TOPICS=[
 ['Grand Strategist','Exam strategy','About one minute per question. Easy marks first, hard marks last.'],
 ['Final Guardian','Near-final challenge','Everything together. Check answers by estimating size first.'],
 ['ETEC Champion','Final mixed challenge','Final level. Calm students score higher than fast students. You earned this.']];
-const LEVELS=LEVEL_TOPICS.map((t,i)=>{const n=i+1;
+let levelTest='gat';
+const LEVEL_TEST_NAMES={gat:'GAT Qudrat',saat:'Scholastic SAAT',step:'STEP English'};
+function makeLevels(forTest){return LEVEL_TOPICS.map((t,i)=>{const n=i+1;
  const diff=n<=8?'easy':n<=18?'medium':'hard';
  const pass=n<=3?70:n<=6?75:n<=10?80:n<=15?85:n<=22?90:95;
- return{n,title:t[0],topic:t[1],diff,pass,lesson:t[2]}});
+ return{n,test:forTest,title:t[0],topic:(forTest==='gat'?'GAT: ':forTest==='saat'?'SAAT: ':'STEP English: ')+t[1],diff,pass,lesson:t[2]}})}
 let currentLevel=null;
 function account(){try{return JSON.parse(localStorage.getItem('etec_account')||'null')}catch(e){return null}}
 function userKey(){const a=account();return a?a.email:'guest'}
@@ -406,31 +408,32 @@ function saveGame(g){localStorage.setItem('etec_game_'+userKey(),JSON.stringify(
 function renderLevels(){const g=gameState();$('xpPill').textContent=g.xp+' XP';
  const hist=JSON.parse(localStorage.getItem('etec_history')||'[]');$('streakPill').textContent='Streak '+$('stStreak').textContent+' days';
  $('levelGrid').innerHTML='';
- LEVELS.forEach(L=>{const cleared=g.cleared.includes(L.n);const unlocked=L.n===1||g.cleared.includes(L.n-1);
+ $('levelTestBtns').innerHTML='';Object.entries(LEVEL_TEST_NAMES).forEach(([k,v])=>{const b=document.createElement('button');b.className='btn'+(levelTest===k?' sel':'');b.textContent=v+' • 30 levels';b.onclick=()=>{levelTest=k;renderLevels()};$('levelTestBtns').appendChild(b)});
+ makeLevels(levelTest).forEach(L=>{const key=L.test+'-'+L.n;const cleared=g.cleared.includes(key)||g.cleared.includes(L.n);const unlocked=L.n===1||g.cleared.includes(L.test+'-'+(L.n-1))||g.cleared.includes(L.n-1);
   const d=document.createElement('div');d.className='card test'+(cleared?' sel':'');d.style.opacity=unlocked?1:.55;
   d.innerHTML=`<div class="tag">LEVEL ${L.n} ${cleared?'• CLEARED ✓':unlocked?'• OPEN':'• LOCKED'}</div><h3>${L.title}</h3><p>${L.topic}</p><p class="small">${L.diff==='easy'?'Simple':L.diff} • Pass: ${L.pass}% • Lesson + test</p>
   <div class="row" style="margin-top:12px"><button class="btn" data-lesson="${L.n}" ${unlocked?'':'disabled'}>Read lesson</button><button class="btn primary" data-play="${L.n}" ${unlocked?'':'disabled'} style="width:auto">Play level</button></div>`;
   $('levelGrid').appendChild(d)});
  document.querySelectorAll('[data-lesson]').forEach(b=>b.onclick=()=>showLesson(+b.dataset.lesson));
  document.querySelectorAll('[data-play]').forEach(b=>b.onclick=()=>{showLesson(+b.dataset.play,true)});}
-function showLesson(n,play){const L=LEVELS[n-1];currentLevel=L;const c=$('lessonCard');c.classList.remove('hidden');
+function showLesson(n,play){const L=makeLevels(levelTest)[n-1];currentLevel=L;const c=$('lessonCard');c.classList.remove('hidden');
  c.innerHTML=`<div class="tag">LEVEL ${L.n} LESSON</div><h2>${L.title} — ${L.topic}</h2><p style="line-height:1.8">${L.lesson}</p>
  <p class="small">Pass mark: <b>${L.pass}%</b> • 10 questions • ${L.diff==='easy'?'Simple':L.diff} difficulty • Certificate when you clear it</p>
  <div class="row"><button class="btn primary" id="startLevel" style="width:auto">Start level test</button><button class="btn" onclick="document.getElementById('lessonCard').classList.add('hidden')">Close lesson</button></div>`;
  c.scrollIntoView({behavior:'smooth'});
- $('startLevel').onclick=()=>{test='all';cat='all';diff=L.diff;count=10;mode='level';refresh();start()};}
+ $('startLevel').onclick=()=>{test=L.test;cat=L.test==='step'?'verbal':'all';diff=L.diff;count=10;mode='level';refresh();start()};}
 // certificate + level result hook: wrap finish
 const _finish=finish;
 finish=function(){const wasLevel=mode==='level'&&currentLevel;const pct=list.length?Math.round(score/list.length*100):0;dailyProgress('bestPct',pct,true);_finish();
  if(wasLevel){const L=currentLevel;const g=gameState();const passed=pct>=L.pass;
-  if(passed){if(!g.cleared.includes(L.n))g.cleared.push(L.n);g.xp+=L.n*50;
+  if(passed){const _k=L.test+'-'+L.n;if(!g.cleared.includes(_k))g.cleared.push(_k);g.xp+=L.n*50;
    const name=(account()&&account().name)||'Student';
    if(!g.certs.some(c=>c.level===L.n))g.certs.push({level:L.n,name,pct,date:new Date().toLocaleDateString()});
    saveGame(g);
    const cert=$('certCard');cert.classList.remove('hidden');
    cert.innerHTML=`<div class="tag">CERTIFICATE OF ACHIEVEMENT</div><h1 style="font-size:38px">ETEC Practice</h1>
    <p class="small">This certificate is proudly presented to</p><div class="scorebig" style="font-size:42px">${name}</div>
-   <p>for clearing <b>Level ${L.n} — ${L.title}</b> with <b>${pct}%</b></p>
+   <p>for clearing <b>${LEVEL_TEST_NAMES[L.test]} Level ${L.n} — ${L.title}</b> with <b>${pct}%</b></p>
    <p class="small">${new Date().toLocaleDateString()} • Built by Ayynan</p>
    <div class="row" style="justify-content:center"><button class="btn primary" style="width:auto" onclick="window.print()">Print / save certificate</button></div>`;
    cert.scrollIntoView({behavior:'smooth'});}
