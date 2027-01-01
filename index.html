@@ -357,7 +357,7 @@ $('historyBtn').onclick=()=>{const h=JSON.parse(localStorage.getItem('etec_histo
  <p class="small">GAT: ${byTest.gat||0} tests • Scholastic: ${byTest.saat||0} tests • STEP: ${byTest.step||0} tests • Mixed: ${byTest.all||0} tests</p>`;
  listPage('History — tests you have given',summary+h.slice().reverse().map((x,i)=>`<div class="listitem"><b>Test ${h.length-i}: ${x.pct}%</b> — ${TESTS[x.test]?.[1]||x.test}<br><span class="small">${x.day} • ${x.score}/${x.total} correct • ${Math.floor((x.secs||0)/60)}m ${(x.secs||0)%60}s</span></div>`).join(''))};
 $('listHome').onclick=()=>{show('home');refresh()};
-$('settingsBtn').onclick=()=>$('drawer').classList.remove('hidden');$('closeSettings').onclick=()=>$('drawer').classList.add('hidden');
+$('settingsBtn').onclick=()=>{const d=$('drawer');d.classList.toggle('hidden');document.body.style.overflow=d.classList.contains('hidden')?'':'hidden'};$('closeSettings').onclick=()=>{$('drawer').classList.add('hidden');document.body.style.overflow=''};$('drawer').addEventListener('click',e=>{if(e.target.id==='drawer'){$('drawer').classList.add('hidden');document.body.style.overflow=''}});
 $('drawer').onclick=e=>{if(e.target.id==='drawer')$('drawer').classList.add('hidden')};
 $('themeBtn').onclick=()=>{S.dark=!S.dark;saveS()};
 $('setDark').onchange=e=>{S.dark=e.target.checked;saveS()};$('setTimer').onchange=e=>{S.timer=e.target.checked;saveS()};
