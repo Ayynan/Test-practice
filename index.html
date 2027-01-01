@@ -354,7 +354,7 @@ function longLesson(L){
  +'<p><b>Mistake 4 - Time.</b> About one minute per question. If a question takes longer, flag it yellow, move on, and return with fresh eyes. The question boxes show you exactly what is done, flagged and left.</p>'
  +'<p><b>Mistake 5 - Units and size.</b> If your answer for a distance is 5,000 km for a walk to school, something is wrong. Estimate before you calculate.</p>'
  +'<p><b>Practice plan before the test:</b> redo Examples 1 to 7 without looking. Say each step out loud like a teacher. If you can teach it, you know it. Then start the level test and aim above the pass mark of '+L.pass+'%.</p>';
- const pages=[['Introduction',intro],['The Core Basics',basics],['Worked Examples - Part One',ex1],['Worked Examples - Part Two',ex2],['Common Mistakes and Practice Plan',mistakes]];
+ const TG=topicGuide(L.title);const pages=[['Introduction - '+L.title,intro+'<p>'+TG+'</p>'],['The Core Basics - '+L.title,basics],['Worked Examples - '+L.title+' Part One','<p>Apply this topic rule: '+TG+'</p>'+ex1],['Worked Examples - '+L.title+' Part Two','<p>Harder '+L.title+' questions add a trap. Rule: '+TG+'</p>'+ex2],['Common Mistakes in '+L.title,'<p>Most '+L.title+' mistakes come from forgetting: '+TG+'</p>'+mistakes]];
  return pages.map(pg=>'<section class="lessonPage"><h3 style="margin:20px 0 6px">'+pg[0]+'</h3>'+pg[1]+'</section>').join('');
 }
 async function printLesson(){const L=currentLevel;
