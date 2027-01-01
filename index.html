@@ -30,7 +30,7 @@ label{font-weight:750;display:block;margin:18px 0 9px}select,input[type=range]{w
 .opt .letter{width:34px;height:34px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-weight:900;flex:none}
 .opt.correct{border-color:var(--good);background:color-mix(in srgb,var(--good) 12%,var(--surface))}.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--surface))}
 .exp{background:var(--soft);border-radius:16px;padding:16px;line-height:1.65}
-.drawer{position:fixed;inset:0;background:rgba(10,25,21,.45);z-index:40}.panel{position:absolute;right:0;top:0;height:100%;width:min(380px,92vw);background:var(--surface);padding:24px;overflow:auto}
+.drawer{position:fixed;inset:0;background:rgba(10,25,21,.45);z-index:40}.panel{position:absolute;right:0;top:0;height:100%;width:min(380px,92vw);background:var(--surface);padding:96px 24px 24px;overflow:auto}
 .switch{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
 .switch input[type=checkbox]{appearance:none;-webkit-appearance:none;width:52px;height:30px;border-radius:999px;background:#cbd5d1;position:relative;cursor:pointer;transition:.25s;flex:none;margin:0}
 .switch input[type=checkbox]::after{content:'';position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.25);transition:.25s}
@@ -588,8 +588,8 @@ async function syncDown(uid){if(!fbDb)return;try{const s=await fbDb.doc('users/'
  renderLevels();progress()}
 const _saveGame=saveGame;saveGame=function(g){_saveGame(g);syncUp()};
 $('accountBtn').onclick=()=>$('authDrawer').classList.remove('hidden');
-$('closeAuth').onclick=()=>$('authDrawer').classList.add('hidden');
-$('authToggle').onclick=()=>{authMode=authMode==='in'?'up':'in';$('authTitle').textContent=authMode==='in'?'Sign in':'Create account';$('authGo').textContent=authMode==='in'?'Sign in':'Create account';$('authToggle').textContent=authMode==='in'?'Create account':'I have an account';$('authName').classList.toggle('hidden',authMode==='in');$('authNameLabel').classList.toggle('hidden',authMode==='in')};
+$('closeAuth').onclick=()=>$('authDrawer').classList.add('hidden');$('authDrawer').addEventListener('click',e=>{if(e.target.id==='authDrawer')$('authDrawer').classList.add('hidden')});document.addEventListener('keydown',e=>{if(e.key==='Escape')$('authDrawer').classList.add('hidden')});
+$('authToggle').onclick=()=>{authMode=authMode==='in'?'up':'in';$('authTitle').textContent=authMode==='in'?'Sign in':'Create account';$('authGo').textContent=authMode==='in'?'Sign in':'Create account';$('authToggle').textContent=authMode==='in'?'Create account':'I have an account';$('authName').classList.toggle('hidden',authMode==='in');$('authNameLabel').classList.toggle('hidden',authMode==='in');$('authForgot').classList.toggle('hidden',authMode!=='in');$('authMsg').textContent=''};
 function authErr(e){$('authMsg').textContent=({'auth/invalid-credential':'Wrong email or password.','auth/email-already-in-use':'Account already exists. Sign in instead.','auth/weak-password':'Password should be at least 6 characters.','auth/invalid-email':'Enter a correct email.','auth/popup-closed-by-user':'Google sign-in was closed.'}[e.code])||e.message}
 $('authGo').onclick=async()=>{const name=$('authName').value.trim(),email=$('authEmail').value.trim().toLowerCase(),pass=$('authPass').value;
  if(!fbAuth){$('authMsg').textContent='Firebase is loading, try again in a moment.';return}
@@ -603,7 +603,7 @@ $('authGuest').onclick=()=>{localStorage.removeItem('etec_account');localStorage
 $('authForgot').onclick=async()=>{const email=$('authEmail').value.trim();if(!email){$('authMsg').textContent='Enter your email above first, then tap Forgot password.';return}
  if(!fbAuth){$('authMsg').textContent='Sign-in is loading, wait a second and try again.';return}try{await fbAuth.sendPasswordResetEmail(email);$('authMsg').textContent='Reset email sent. Check your inbox and Spam.'}catch(e){authErr(e)}};
 $('authOut').onclick=async()=>{if(fbAuth)await fbAuth.signOut();localStorage.removeItem('etec_account');$('authDrawer').classList.add('hidden');refreshAccount();renderLevels()};
-refreshAccount();renderLevels();
+refreshAccount();renderLevels();if(window.firebase&&firebase.auth)firebase.auth().onAuthStateChanged(u=>{if(u){localStorage.setItem('etec_account',JSON.stringify({name:u.displayName||u.email.split('@')[0],email:u.email,uid:u.uid}))}refreshAccount()});
 
 
 // Daily challenges + streak XP
