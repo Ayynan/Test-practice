@@ -228,7 +228,7 @@ for(let i=0;i<n;i++){let q,ans,exp;const name=names[rnd(0,names.length-1)],item=
   else if(type===2){let a=rnd(3,15),b=rnd(3,15),c=rnd(3,15);ans=Math.round((a+b+c)/3);q=`Average of ${a*3}, ${b*3} and ${c*3} is?`;ans=a+b+c;q=`Average of ${a*3}, ${b*3} and ${c*3} is?`;exp=`Sum = ${(a+b+c)*3}. ÷ 3 = ${ans}.`}
   else if(type===3){let s=rnd(3,12)*10,t=rnd(2,7);ans=s*t;q=`A car travels ${s} km/h for ${t} hours. Distance?`;exp=`${s} × ${t} = ${ans} km.`}
   else if(type===4){let a=rnd(2,8),s=rnd(2,6);ans=a+25*s;q=`Next number? ${a}, ${a+s}, ${a+4*s}, ${a+9*s}, ${a+16*s}, ?`;exp=`Differences grow: +${s}, +${3*s}, +${5*s}, +${7*s}, next +${9*s}. ${a+16*s} + ${9*s} = ${ans}.`}
-  else if(type===5){let w=rnd(4,20),l=rnd(4,20);ans=w*l;q=`Area of rectangle ${l} × ${w} is?`;exp=`${l} × ${w} = ${ans}.`}
+  else if(type===5){let l=rnd(14,38),w=rnd(9,27),c=rnd(3,8);ans=l*w-c*c;q=`A rectangle ${l} by ${w} has a square hole of side ${c} cut out. Remaining area?`;exp=`Rectangle ${l}×${w}=${l*w}. Square ${c}²=${c*c}. Remaining = ${ans}.`}
   else if(type===6){let price=rnd(4,20)*10,d=[10,20,25,50][rnd(0,3)];ans=price-price*d/100;q=`${item[0].toUpperCase()+item.slice(1)} price ${price} riyals, discount ${d}%. New price?`;exp=`Discount = ${price*d/100}. ${price} − ${price*d/100} = ${ans}.`}
   else if(type===7){let a=rnd(2,9),b=rnd(2,9),k=rnd(3,12);ans=b*k;q=`Ratio of boys to girls is ${a}:${b}. If boys are ${a*k}, girls are?`;exp=`Multiply ratio by ${k}: girls = ${b} × ${k} = ${ans}.`}
   else if(type===8){let total=rnd(4,15)*6;ans=total/6;q=`${name} shares ${total} riyals equally among 6 friends. Each gets?`;exp=`${total} ÷ 6 = ${ans}.`}
@@ -240,15 +240,15 @@ for(let i=0;i<n;i++){let q,ans,exp;const name=names[rnd(0,names.length-1)],item=
   else if(type===1){let a=rnd(6,19),b=rnd(6,19),c=rnd(11,79);ans=a*b-c;q=`What is ${a} × ${b} − ${c}?`;exp=`${a} × ${b} = ${a*b}. − ${c} = ${ans}.`}
   else if(type===2){let w=rnd(3,12),d=rnd(2,10)*2;ans=d/2;q=`${w} workers finish a job in ${d} days. ${w*2} workers need?`;exp=`Double workers, half time: ${d} ÷ 2 = ${ans} days.`}
   else if(type===3){let a=rnd(2,7),r=rnd(2,4);ans=a*r*r*r;q=`Next number? ${a}, ${a*r}, ${a*r*r}, ?`;exp=`Multiply by ${r} each time. Next is ${ans}.`}
-  else if(type===4){let age=rnd(8,25),y=rnd(3,15);ans=age+y;q=`${name} is ${age} years old. Age after ${y} years?`;exp=`${age} + ${y} = ${ans}.`}
-  else if(type===5){let red=rnd(2,9),blue=rnd(2,9);ans=red+blue;q=`A bag has ${red} red and ${blue} blue balls. Total balls? (Probability denominator)`;exp=`${red} + ${blue} = ${ans}.`}
+  else if(type===4){let son=rnd(6,14),mult=rnd(3,5),y=rnd(4,12);ans=son*mult+y;q=`A father is ${mult} times as old as his son, who is ${son}. How old will the father be in ${y} years?`;exp=`Father now ${mult}×${son}=${son*mult}. In ${y} years: ${ans}.`}
+  else if(type===5){let red=rnd(4,15),blue=rnd(4,15),g=rnd(2,9);ans=red+blue;q=`A bag has ${red} red, ${blue} blue and ${g} green balls. One ball is taken and it is NOT green. How many balls could it be?`;exp=`Not green = red + blue = ${red}+${blue} = ${red+blue}. Total balls = ${ans} is the trap.`}
   else if(type===6){let a=rnd(5,20),b=rnd(5,20);ans=2*(a+b);q=`Perimeter of rectangle ${a} by ${b} is?`;exp=`2 × (${a} + ${b}) = ${ans}.`}
   else if(type===7){let x=rnd(4,20);ans=x*x-1;q=`If x = ${x}, what is x² − 1?`;exp=`${x}² = ${x*x}. − 1 = ${ans}.`}
   else if(type===8){let p=rnd(5,40)*5;ans=p*120/100;q=`Price ${p} riyals increases by 20%. New price?`;exp=`20% of ${p} = ${p/5}. New = ${ans}.`}
   else if(type===9){let a=rnd(24,96),b=rnd(24,96),c=rnd(24,96);while((a+b+c)%3)a++;ans=(a+b+c)/3;q=`Average of ${a}, ${b} and ${c} is?`;exp=`Sum = ${a+b+c}. ${a+b+c} ÷ 3 = ${ans}.`}
   else if(type===10){let t=rnd(2,6),ans=rnd(20,90),s=ans*t;q=`Travel ${s} km in ${t} hours. Speed km/h?`;exp=`${s} ÷ ${t} = ${ans}.`}
   else{let a=rnd(7,25),b=rnd(7,25);ans=(a+b)*(a-b);q=`What is (${a} + ${b}) × (${a} − ${b})?`;exp=`${a+b} × ${a-b} = ${ans}.`}}
- let oo=opts(ans,diff==='hard'?24:12);out.push({test:forTest||'gat',cat:'quant',diff,q,o:oo.o,a:oo.a,e:exp,id:'g'+(forTest||'gat')+diff+q})}
+ let oo=opts(ans,diff==='hard'?24:12);if(!oo.o.includes(String(ans)))oo={o:[String(ans),String(ans+7),String(ans-5),String(ans+13)],a:0};out.push({test:forTest||'gat',cat:'quant',diff,q,o:oo.o,a:oo.a,e:exp,id:'g'+(forTest||'gat')+diff+q})}
 return out}
 function genVerbal(diff){const banks={
 easy:[['Synonym of "big"?',['small','large','thin','weak'],1,'Large means big.'],['Opposite of "hot"?',['warm','cold','dry','bright'],1,'Opposite of hot is cold.'],['Choose correct: I ___ a student.',['is','am','are','be'],1,'I am.'],['Synonym of "quick"?',['slow','fast','late','soft'],1,'Quick means fast.']],
