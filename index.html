@@ -1018,5 +1018,6 @@ $('catTests').onclick=()=>{$('testsWrap').classList.remove('hidden');$('levelsWr
 $('catLevels').onclick=()=>{$('levelsWrap').classList.remove('hidden');$('testsWrap').classList.add('hidden');
  $('catLevels').classList.add('primary');$('catTests').classList.remove('primary');renderLevels()};
 
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('sel',x===b));const t=b.dataset.tab;$('home').classList.toggle('hidden',t!=='practice');$('flash').classList.toggle('hidden',t!=='flash');$('formulas').classList.toggle('hidden',t!=='formulas');window.scrollTo({top:0,behavior:'smooth'})});
 refresh();progress();
 </script><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js")</script></body></html>
