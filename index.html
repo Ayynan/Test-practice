@@ -271,12 +271,12 @@ return banks[diff].map((x,i)=>({test:'saat',cat:'science',diff,q:x[0],o:x[1],a:x
 function allQuestions(){let extra=[];['easy','medium','hard'].forEach(d=>{extra.push(...genMath(d,60,'gat'),...genMath(d,60,'saat'),...genVerbal(d),...genScience(d))});return [...Q,...extra]}
 
 const TESTS={gat:['GAT','General Aptitude Test','Quantitative and verbal reasoning for university admission.'],
-saat:["Biology: Cell Biology", "Biology: Human Body", "Biology: Genetics", "Biology: Ecology", "Biology: Plants", "Biology: Microorganisms", "Biology: Evolution", "Biology: Biotechnology", "Biology: Hard Biology", "Biology: Biology Final", "Chemistry: Atomic Structure", "Chemistry: Periodic Table", "Chemistry: Chemical Bonds", "Chemistry: Acids and Bases", "Chemistry: Reactions", "Chemistry: Moles", "Chemistry: Organic Chemistry", "Chemistry: Electrochemistry", "Chemistry: Hard Chemistry", "Chemistry: Chemistry Final", "Math: Algebra", "Math: Equations", "Math: Functions", "Math: Geometry", "Math: Statistics", "Math: Probability", "Math: Trigonometry", "Math: Word Problems", "Math: Hard Algebra", "Math: Math Final", "Physics: Forces and Motion", "Physics: Energy", "Physics: Electricity", "Physics: Waves and Light", "Physics: Heat", "Physics: Magnetism", "Physics: Optics", "Physics: Modern Physics", "Physics: Hard Physics", "Physics: Physics Final"],
+saat:['Scholastic','Scholastic Achievement','Math, Biology, Chemistry and Physics. No English.'],
 step:['STEP','STEP English','English grammar, vocabulary and usage.'],
 all:['All Tests','Mixed Practice','Questions mixed from every test.']};
 const CATS={all:'All sections',quant:'Quantitative / Math',verbal:'Verbal / English',science:'Science'};
-const TEST_CATS={gat:['all','quant','verbal'],saat:["Math: Algebra", "Math: Equations", "Math: Functions", "Math: Geometry", "Math: Statistics", "Math: Probability", "Math: Trigonometry", "Math: Word Problems", "Math: Hard Algebra", "Math: Math Final", "Biology: Cell Biology", "Biology: Human Body", "Biology: Genetics", "Biology: Ecology", "Biology: Plants", "Biology: Microorganisms", "Biology: Evolution", "Biology: Biotechnology", "Biology: Hard Biology", "Biology: Biology Final", "Chemistry: Atomic Structure", "Chemistry: Periodic Table", "Chemistry: Chemical Bonds", "Chemistry: Acids and Bases", "Chemistry: Reactions", "Chemistry: Moles", "Chemistry: Organic Chemistry", "Chemistry: Electrochemistry", "Chemistry: Hard Chemistry", "Chemistry: Chemistry Final", "Physics: Forces and Motion", "Physics: Energy", "Physics: Electricity", "Physics: Waves and Light", "Physics: Heat", "Physics: Magnetism", "Physics: Optics", "Physics: Modern Physics", "Physics: Hard Physics", "Physics: Physics Final"],
-step:['Grammar Basics','Present Tenses','Past Tenses','Future Forms','Articles','Prepositions','Comparatives','Conditionals','Passive Voice','Reported Speech','Vocabulary in Context','Synonyms and Antonyms','Sentence Completion','Reading Comprehension','Listening Skills','Writing Skills','Phrasal Verbs','Idioms','Error Correction','Paragraph Order','Advanced Grammar','Academic Vocabulary','Reading Speed','Inference Questions','Main Idea','Detail Questions','Exam Strategy','Hard Grammar','Final STEP Mix','STEP Champion']};
+const TEST_CATS={gat:['all','quant','verbal'],saat:['all','quant','science'],step:['all','verbal']};
+const TEST_TOPICS={gat:["Number Reasoning", "Sequences", "Percentages", "Ratio and Proportion", "Algebra Reasoning", "Geometry Reasoning", "Averages and Data", "Analogy", "Sentence Completion", "Odd One Out", "Reading Comprehension", "Vocabulary", "Logic", "Workers and Time", "Probability", "Hard Sequences", "Hard Algebra", "Data Charts", "Mixed Verbal", "Mixed Quantitative", "Exam Strategy", "Speed and Distance", "Angles", "Fractions", "Discounts", "Equations", "Reading Skills", "Advanced Analogy", "Final GAT Mix", "GAT Champion"],saat:["Biology: Cell Biology", "Biology: Human Body", "Biology: Genetics", "Biology: Ecology", "Biology: Plants", "Biology: Microorganisms", "Biology: Evolution", "Biology: Biotechnology", "Biology: Hard Biology", "Biology: Biology Final", "Chemistry: Atomic Structure", "Chemistry: Periodic Table", "Chemistry: Chemical Bonds", "Chemistry: Acids and Bases", "Chemistry: Reactions", "Chemistry: Moles", "Chemistry: Organic Chemistry", "Chemistry: Electrochemistry", "Chemistry: Hard Chemistry", "Chemistry: Chemistry Final", "Math: Algebra", "Math: Equations", "Math: Functions", "Math: Geometry", "Math: Statistics", "Math: Probability", "Math: Trigonometry", "Math: Word Problems", "Math: Hard Algebra", "Math: Math Final", "Physics: Forces and Motion", "Physics: Energy", "Physics: Electricity", "Physics: Waves and Light", "Physics: Heat", "Physics: Magnetism", "Physics: Optics", "Physics: Modern Physics", "Physics: Hard Physics", "Physics: Physics Final"],step:["Grammar Basics", "Present Tenses", "Past Tenses", "Future Forms", "Articles", "Prepositions", "Comparatives", "Conditionals", "Passive Voice", "Reported Speech", "Vocabulary in Context", "Synonyms and Antonyms", "Sentence Completion", "Reading Comprehension", "Listening Skills", "Writing Skills", "Phrasal Verbs", "Idioms", "Error Correction", "Paragraph Order", "Advanced Grammar", "Academic Vocabulary", "Reading Speed", "Inference Questions", "Main Idea", "Detail Questions", "Exam Strategy", "Hard Grammar", "Final STEP Mix", "STEP Champion"]};
 function makeLevels(forTest){return TEST_TOPICS[forTest].map((topic,i)=>{const n=i+1;const t=[topic,topic,''];
  const diff=forTest==='saat'?(((n-1)%10)<3?'easy':((n-1)%10)<7?'medium':'hard'):(n<=6?'medium':'hard');
  const pass=n<=3?70:n<=6?75:n<=10?80:n<=15?85:n<=22?90:95;
@@ -322,6 +322,368 @@ function topicGuide(t){const g={
 'Vocabulary in Context':'Use surrounding words to guess meaning, check if your guess fits the sentence grammar and sense.'};
  for(const k in g)if(t.includes(k))return g[k];
  return 'In '+t+', start by defining every key word in your own words, then learn the rule that connects them, then practise recognising '+t+' questions in exam wording. Examiners hide '+t+' inside word problems and diagrams, so translate words into symbols or a sketch first. Check units, signs and whether the answer size is sensible.'}
+const TOPIC_EXAMPLES={
+'Biology: Cell Biology':[
+"<p><b>Example 1.</b> A muscle cell contains many mitochondria. Why is this useful during exercise?</p><p>Solution: Muscle contraction needs much ATP. Mitochondria carry out aerobic respiration and release ATP from glucose using oxygen. More mitochondria allow faster ATP production. Answer: <b>They supply large amounts of ATP for contraction</b>. Trap/note: Mitochondria do not make glucose; they release energy from it.</p>",
+"<p><b>Example 2.</b> A red blood cell is placed in a very dilute salt solution. What happens to the cell?</p><p>Solution: The solution outside has a higher water concentration than the cell. Water moves into the cell by osmosis across the partially permeable membrane. The cell swells and may burst. Answer: <b>Water enters and the cell swells or bursts</b>. Trap/note: Animal cells have no cell wall to prevent bursting.</p>",
+"<p><b>Example 3.</b> Which structure controls which substances enter and leave an animal cell?</p><p>Solution: The cell membrane surrounds the cytoplasm. It is partially permeable, allowing some substances to pass while controlling others. Answer: <b>The cell membrane</b>. Trap/note: The nucleus controls cell activities, but the membrane controls movement in and out.</p>",
+"<p><b>Example 4.</b> A cell makes large amounts of a protein hormone. Which organelle is likely to be very active?</p><p>Solution: Proteins are assembled from amino acids at ribosomes. A cell producing much protein needs many active ribosomes. Answer: <b>Ribosomes</b>. Trap/note: The Golgi apparatus packages proteins, but ribosomes build them.</p>",
+"<p><b>Example 5.</b> Oxygen moves from the lungs into blood without using ATP. What process is this?</p><p>Solution: Oxygen moves from a higher concentration in the alveoli to a lower concentration in blood. Movement down a concentration gradient without energy is diffusion. Answer: <b>Diffusion</b>. Trap/note: Active transport moves substances against a gradient and needs ATP.</p>",
+"<p><b>Example 6.</b> A plant leaf cell and a root hair cell are compared. Which organelle is present in the leaf cell but usually absent in the root hair cell?</p><p>Solution: Leaf cells carry out photosynthesis, so they contain chloroplasts with chlorophyll. Root hair cells are underground and do not photosynthesize. Answer: <b>Chloroplasts</b>. Trap/note: Both cells have mitochondria because both need ATP.</p>",
+"<p><b>Example 7.</b> A damaged cell part is broken down by digestive enzymes inside the cell. Which organelle is responsible?</p><p>Solution: Lysosomes contain digestive enzymes. They break down worn-out organelles, food particles, and some pathogens. Answer: <b>Lysosomes</b>. Trap/note: Ribosomes make proteins; lysosomes digest materials.</p>"
+],
+'Biology: Human Body':[
+"<p><b>Example 1.</b> Blood leaving the right side of the heart travels to which organ?</p><p>Solution: The right ventricle pumps deoxygenated blood through the pulmonary artery to the lungs. There it picks up oxygen and releases carbon dioxide. Answer: <b>The lungs</b>. Trap/note: The pulmonary artery carries deoxygenated blood, unlike most arteries.</p>",
+"<p><b>Example 2.</b> Why do alveoli have thin walls and a large total surface area?</p><p>Solution: Oxygen and carbon dioxide must diffuse quickly between air and blood. Thin walls shorten the diffusion distance, and many alveoli provide a large area for gas exchange. Answer: <b>To make gas exchange fast and efficient</b>. Trap/note: Thick walls would slow diffusion.</p>",
+"<p><b>Example 3.</b> After a meal, blood glucose rises. Which hormone lowers it, and where is it made?</p><p>Solution: The pancreas detects high blood glucose and releases insulin. Insulin helps body cells take up glucose and promotes glycogen storage in the liver. Answer: <b>Insulin from the pancreas</b>. Trap/note: Glucagon has the opposite effect and raises blood glucose.</p>",
+"<p><b>Example 4.</b> In the nephron, useful glucose is normally returned to the blood. What is this process called?</p><p>Solution: Blood is filtered in the glomerulus, then useful substances such as glucose, water, and salts are taken back into blood in the tubule. Answer: <b>Selective reabsorption</b>. Trap/note: Filtration separates substances; reabsorption recovers useful ones.</p>",
+"<p><b>Example 5.</b> A nerve impulse reaches the end of a neuron. How does the signal cross to the next neuron?</p><p>Solution: The impulse triggers release of neurotransmitter chemicals into the synapse. They diffuse across the gap and bind to receptors on the next neuron. Answer: <b>By neurotransmitters diffusing across the synapse</b>. Trap/note: The electrical impulse does not jump directly across most synapses.</p>",
+"<p><b>Example 6.</b> Starch digestion begins in the mouth but protein digestion mainly begins in the stomach. Which enzymes are involved?</p><p>Solution: Salivary amylase breaks starch into smaller sugars in the mouth. Pepsin in the stomach begins breaking proteins into polypeptides. Answer: <b>Amylase for starch and pepsin for protein</b>. Trap/note: Lipase digests fats, mainly in the small intestine.</p>",
+"<p><b>Example 7.</b> A person is infected by the same virus a second time and recovers faster. Why?</p><p>Solution: Memory cells remain after the first infection. On second exposure they quickly produce large amounts of specific antibodies. Answer: <b>Memory cells give a faster secondary immune response</b>. Trap/note: Antibodies are specific to particular antigens.</p>"
+],
+'Biology: Genetics':[
+"<p><b>Example 1.</b> In peas, tall T is dominant to short t. A heterozygous tall plant is crossed with a short plant. What proportion of offspring are expected to be short?</p><p>Solution: The cross is Tt x tt. Offspring genotypes are Tt, Tt, tt, and tt. Two of four are tt and short. Answer: <b>50 percent</b>. Trap/note: Heterozygous tall plants still carry the recessive allele.</p>",
+"<p><b>Example 2.</b> A DNA strand has the base sequence A T G C T. What is the complementary strand sequence?</p><p>Solution: In DNA, A pairs with T and G pairs with C. So A pairs T, T pairs A, G pairs C, C pairs G, and T pairs A. Answer: <b>T A C G A</b>. Trap/note: Uracil replaces thymine in RNA, not in DNA.</p>",
+"<p><b>Example 3.</b> A mother has blood group O and a father has blood group AB. What blood groups can their children have?</p><p>Solution: The mother gives allele i. The father gives either IA or IB. Children are IAi or IBi, giving groups A or B. Answer: <b>A or B only</b>. Trap/note: Children cannot be O or AB in this cross.</p>",
+"<p><b>Example 4.</b> Red-green colour blindness is recessive and X-linked. Why is it more common in males?</p><p>Solution: Males have one X chromosome, so one recessive allele causes the condition. Females have two X chromosomes and usually need two recessive alleles. Answer: <b>Males need only one recessive allele</b>. Trap/note: A female with one allele is usually a carrier with normal vision.</p>",
+"<p><b>Example 5.</b> An mRNA codon is AUG. Which amino acid does it code for, and what other role does it have?</p><p>Solution: AUG codes for methionine. It is also the usual start codon where translation begins. Answer: <b>Methionine, the start amino acid</b>. Trap/note: Stop codons do not code for an amino acid.</p>",
+"<p><b>Example 6.</b> Two parents with normal pigmentation have a child with albinism. What does this show about the allele?</p><p>Solution: Both parents must carry a hidden allele that they passed to the child. The condition appears only when two copies are present. Answer: <b>Albinism is recessive and both parents are carriers</b>. Trap/note: A dominant condition would usually appear in a parent who carries it.</p>",
+"<p><b>Example 7.</b> A mutation changes one DNA base but the amino acid sequence stays the same. How is this possible?</p><p>Solution: The genetic code is degenerate, meaning several codons can code for the same amino acid. The changed codon may still specify that amino acid. Answer: <b>Different codons can code for the same amino acid</b>. Trap/note: Not every mutation changes the protein.</p>"
+],
+'Biology: Ecology':[
+"<p><b>Example 1.</b> Grass contains 10000 kJ of energy. About how much is available to herbivores that eat it, using the 10 percent rule?</p><p>Solution: Only about 10 percent of energy is transferred to the next trophic level. Ten percent of 10000 kJ is 1000 kJ. Answer: <b>About 1000 kJ</b>. Trap/note: Most energy is lost in respiration, movement, heat, and waste.</p>",
+"<p><b>Example 2.</b> In a food chain, algae are eaten by small fish, which are eaten by larger fish. What trophic level are the small fish?</p><p>Solution: Algae are producers at level one. Small fish eat producers, so they are primary consumers at level two. Answer: <b>Primary consumers, second trophic level</b>. Trap/note: Larger fish eating them are secondary consumers.</p>",
+"<p><b>Example 3.</b> Bees obtain nectar from flowers and carry pollen between flowers. What type of relationship is this?</p><p>Solution: Both species benefit: bees gain food and flowers achieve pollination. A relationship benefiting both is mutualism. Answer: <b>Mutualism</b>. Trap/note: Parasitism benefits one species and harms the other.</p>",
+"<p><b>Example 4.</b> A population grows quickly then levels off because food and space become limited. What is the maximum population the environment can support called?</p><p>Solution: As resources become limiting, growth slows and the population stabilises near a limit. Answer: <b>Carrying capacity</b>. Trap/note: Carrying capacity can change if resources or conditions change.</p>",
+"<p><b>Example 5.</b> Which organisms return nitrogen from dead plants and animals to the soil as ammonium compounds?</p><p>Solution: Decomposers such as bacteria and fungi break down proteins and urea in dead matter. This releases ammonium compounds into soil. Answer: <b>Decomposers</b>. Trap/note: Nitrifying bacteria then convert ammonium to nitrates plants can absorb.</p>",
+"<p><b>Example 6.</b> After a fire clears land, grasses grow first, then shrubs, then trees. What is this process called?</p><p>Solution: Communities replace one another over time after disturbance until a stable community develops. Answer: <b>Secondary succession</b>. Trap/note: It is secondary because soil and some organisms remain after the fire.</p>",
+"<p><b>Example 7.</b> Burning fossil fuels increases atmospheric carbon dioxide. How does this warm Earth?</p><p>Solution: Carbon dioxide is a greenhouse gas. It absorbs infrared radiation emitted by Earth and re-radiates heat, reducing heat loss to space. Answer: <b>It enhances the greenhouse effect</b>. Trap/note: Photosynthesis removes carbon dioxide, while combustion adds it.</p>"
+],
+'Biology: Plants':[
+"<p><b>Example 1.</b> Write the word equation for photosynthesis.</p><p>Solution: Green plants use light energy to convert carbon dioxide and water into glucose, releasing oxygen. Answer: <b>Carbon dioxide + water, using light, gives glucose + oxygen</b>. Trap/note: Respiration is the reverse overall process.</p>",
+"<p><b>Example 2.</b> Which tissue transports water and mineral ions from roots to leaves?</p><p>Solution: Xylem vessels are hollow tubes that carry water upward from roots to stems and leaves. Answer: <b>Xylem</b>. Trap/note: Phloem transports sugars from leaves to other parts.</p>",
+"<p><b>Example 3.</b> On a hot, dry day, stomata close. What is the benefit and the cost to the plant?</p><p>Solution: Closing stomata reduces water loss by transpiration. However, less carbon dioxide enters, so photosynthesis slows. Answer: <b>It saves water but reduces photosynthesis</b>. Trap/note: Guard cells control stomatal opening and closing.</p>",
+"<p><b>Example 4.</b> A shoot bends toward light. Which hormone causes this, and how?</p><p>Solution: Auxin moves to the shaded side of the shoot. Cells there elongate more, causing the shoot to bend toward light. Answer: <b>Auxin causes greater growth on the shaded side</b>. Trap/note: In roots, high auxin inhibits growth, giving the opposite response.</p>",
+"<p><b>Example 5.</b> Pollen lands on a stigma. What must happen before seeds can form?</p><p>Solution: A pollen tube grows down to the ovule. A male nucleus travels through it and fuses with the female nucleus in fertilisation. Answer: <b>Fertilisation of the ovule must occur</b>. Trap/note: Pollination is pollen transfer; fertilisation is fusion of nuclei.</p>",
+"<p><b>Example 6.</b> Increasing light intensity raises photosynthesis rate at first, then the rate levels off. Why?</p><p>Solution: At low light, light is limiting. At higher light, another factor such as carbon dioxide concentration or temperature becomes limiting. Answer: <b>Another factor becomes limiting</b>. Trap/note: A plateau does not mean light is no longer needed.</p>",
+"<p><b>Example 7.</b> A seed germinates in darkness underground. Where does its energy come from before leaves emerge?</p><p>Solution: The seed stores starch, oils, or proteins in cotyledons or endosperm. Enzymes break these down for respiration and growth. Answer: <b>From stored food in the seed</b>. Trap/note: Photosynthesis begins only after green leaves reach light.</p>"
+],
+'Biology: Microorganisms':[
+"<p><b>Example 1.</b> How do bacteria reproduce when conditions are favourable?</p><p>Solution: A bacterial cell copies its DNA and divides into two genetically identical cells. This asexual process is binary fission. Answer: <b>By binary fission</b>. Trap/note: Bacteria do not reproduce by mitosis because they have no nucleus.</p>",
+"<p><b>Example 2.</b> Why are antibiotics effective against bacteria but not against viruses?</p><p>Solution: Antibiotics target bacterial structures or processes such as cell wall formation and protein synthesis. Viruses lack these targets and reproduce inside host cells. Answer: <b>Viruses do not have the bacterial targets antibiotics attack</b>. Trap/note: Antiviral drugs are different from antibiotics.</p>",
+"<p><b>Example 3.</b> Yeast is added to dough and the dough rises. What gas is produced, and by what process?</p><p>Solution: Yeast respires anaerobically, converting glucose to ethanol and carbon dioxide. Carbon dioxide bubbles make dough rise. Answer: <b>Carbon dioxide from anaerobic respiration, fermentation</b>. Trap/note: In bread making the ethanol mostly evaporates during baking.</p>",
+"<p><b>Example 4.</b> Some bacteria survive antibiotic treatment and multiply. What has developed in the population?</p><p>Solution: Resistant bacteria are selected because susceptible ones die. Their offspring inherit resistance, so the population becomes harder to treat. Answer: <b>Antibiotic resistance</b>. Trap/note: The antibiotic does not create resistance in each bacterium; it selects resistant ones.</p>",
+"<p><b>Example 5.</b> A vaccine contains a weakened form of a pathogen. How does it protect a person later?</p><p>Solution: The immune system responds and makes antibodies and memory cells without serious illness. Later exposure triggers a fast, strong response. Answer: <b>It creates immunological memory</b>. Trap/note: Vaccines prevent disease; antibiotics treat bacterial infections.</p>",
+"<p><b>Example 6.</b> How is malaria transmitted to humans?</p><p>Solution: The Plasmodium parasite is carried by female Anopheles mosquitoes. When the mosquito bites, the parasite enters human blood. Answer: <b>By the bite of an infected female Anopheles mosquito</b>. Trap/note: The mosquito is the vector, not the original cause.</p>",
+"<p><b>Example 7.</b> Why do decomposer fungi and bacteria help plant growth?</p><p>Solution: They break down dead organisms and waste, releasing mineral ions such as nitrates and phosphates into soil for plants to absorb. Answer: <b>They recycle nutrients into the soil</b>. Trap/note: Plants absorb mineral ions, not whole dead organisms.</p>"
+],
+'Biology: Evolution':[
+"<p><b>Example 1.</b> Giraffes with longer necks reached more leaves and reproduced more. Over generations neck length increased. What process explains this?</p><p>Solution: Variation existed, and giraffes with advantageous traits survived and passed on their alleles more often. Answer: <b>Natural selection</b>. Trap/note: Individual giraffes did not evolve during their lifetimes; the population changed.</p>",
+"<p><b>Example 2.</b> Human arm bones and bat wing bones have the same basic structure but different functions. What evidence for evolution is this?</p><p>Solution: Similar structures inherited from a common ancestor are homologous structures. They were modified for different uses. Answer: <b>Homologous structures from a common ancestor</b>. Trap/note: Analogous structures have similar function but different origin.</p>",
+"<p><b>Example 3.</b> Fossils in deeper rock layers are generally older than fossils in upper layers. Why does this support evolution?</p><p>Solution: Older layers contain simpler or extinct forms, while newer layers show changed forms. This shows life changed over time. Answer: <b>It shows species changed over geological time</b>. Trap/note: The fossil record is incomplete, but its order is informative.</p>",
+"<p><b>Example 4.</b> A population is split by a river for many generations and the two groups can no longer interbreed. What has occurred?</p><p>Solution: Geographic isolation prevented gene flow. Different mutations and selection pressures accumulated until reproductive isolation evolved. Answer: <b>Speciation</b>. Trap/note: Isolation is key because it stops alleles mixing.</p>",
+"<p><b>Example 5.</b> Dark peppered moths became common in polluted areas with dark trees. Why?</p><p>Solution: Dark moths were better camouflaged on soot-darkened bark, so birds ate fewer of them. They survived and reproduced more. Answer: <b>Selection favoured camouflage</b>. Trap/note: When pollution decreased, pale moths became favoured again.</p>",
+"<p><b>Example 6.</b> The human appendix is reduced and has little digestive function compared with similar organs in herbivores. What is it an example of?</p><p>Solution: A structure reduced from an ancestral form with little present function is vestigial. Answer: <b>A vestigial structure</b>. Trap/note: Vestigial does not always mean completely useless.</p>",
+"<p><b>Example 7.</b> Where does new genetic variation in a population mainly come from?</p><p>Solution: Mutations create new alleles. Sexual reproduction also reshuffles alleles through meiosis and fertilisation. Answer: <b>Mutation and sexual reproduction</b>. Trap/note: Natural selection acts on variation; it does not create the needed mutation on demand.</p>"
+],
+'Biology: Biotechnology':[
+"<p><b>Example 1.</b> A tiny DNA sample from a crime scene must be copied many times for testing. Which technique is used?</p><p>Solution: PCR repeatedly copies a chosen DNA region using cycles of heating and cooling with DNA polymerase. Answer: <b>Polymerase chain reaction, PCR</b>. Trap/note: PCR copies DNA; gel electrophoresis separates DNA fragments.</p>",
+"<p><b>Example 2.</b> In gel electrophoresis, why do smaller DNA fragments move farther?</p><p>Solution: DNA is negatively charged and moves toward the positive electrode through a gel. Smaller fragments pass through pores more easily and travel farther. Answer: <b>They move more easily through the gel</b>. Trap/note: Larger fragments stay closer to the starting wells.</p>",
+"<p><b>Example 3.</b> Human insulin is produced by bacteria. How was this made possible?</p><p>Solution: The human insulin gene was inserted into a bacterial plasmid. Bacteria carrying it transcribe and translate the gene to make human insulin. Answer: <b>By recombinant DNA technology</b>. Trap/note: The bacteria are genetically modified organisms.</p>",
+"<p><b>Example 4.</b> A crop is engineered to resist insect pests. What is one benefit and one possible concern?</p><p>Solution: Pest resistance can raise yield and reduce insecticide use. A concern is effects on non-target insects or spread of the gene to wild relatives. Answer: <b>Higher yield with less spraying, but possible ecological effects</b>. Trap/note: Benefits and risks must both be evaluated with evidence.</p>",
+"<p><b>Example 5.</b> DNA fingerprinting is used to identify a person. Which parts of DNA are compared?</p><p>Solution: Short repeated sequences that vary greatly between individuals are amplified and their lengths compared. Answer: <b>Variable short tandem repeats</b>. Trap/note: Identical twins have essentially identical DNA fingerprints.</p>",
+"<p><b>Example 6.</b> Dolly the sheep was cloned by inserting a body cell nucleus into an egg cell without a nucleus. What was the resulting lamb genetically?</p><p>Solution: The nucleus contained the donor DNA, so Dolly was genetically almost identical to the nucleus donor. Answer: <b>A genetic copy of the nucleus donor</b>. Trap/note: Mitochondrial DNA came mainly from the egg donor.</p>",
+"<p><b>Example 7.</b> A small piece of plant tissue is grown on sterile nutrient medium to produce many identical plants. What technique is this?</p><p>Solution: Plant cells can divide and differentiate into whole plants under controlled conditions. Answer: <b>Tissue culture, micropropagation</b>. Trap/note: The plants are clones, so they share the same strengths and weaknesses.</p>"
+],
+'Biology: Hard Biology':[
+"<p><b>Example 1.</b> An enzyme works fastest at 37 degrees Celsius and much slower at 60 degrees Celsius. Explain the decrease.</p><p>Solution: High temperature breaks bonds maintaining the enzyme shape. The active site changes shape, so substrate no longer fits well. Answer: <b>The enzyme is denatured</b>. Trap/note: Denaturation is a shape change, not usually breaking the amino acid chain.</p>",
+"<p><b>Example 2.</b> In a population, allele frequency of a recessive allele q is 0.3. Assuming Hardy-Weinberg equilibrium, what percentage are carriers?</p><p>Solution: p equals 1 minus 0.3, so p is 0.7. Carrier frequency is 2pq, which is 2 x 0.7 x 0.3 = 0.42. Answer: <b>42 percent</b>. Trap/note: Recessive phenotype frequency is q squared, 9 percent, not 30 percent.</p>",
+"<p><b>Example 3.</b> Why does aerobic respiration release far more ATP than anaerobic respiration in muscle?</p><p>Solution: Aerobic respiration fully oxidises glucose to carbon dioxide and water. Anaerobic respiration only partly breaks glucose down to lactate, leaving much energy in lactate. Answer: <b>Glucose is fully oxidised in aerobic respiration</b>. Trap/note: Lactate buildup is linked to muscle fatigue during intense exercise.</p>",
+"<p><b>Example 4.</b> A plant cell is placed in a concentrated sugar solution and the cytoplasm pulls away from the cell wall. What has happened?</p><p>Solution: Water left the cell by osmosis because outside water concentration was lower. The vacuole shrank and membrane pulled from the wall. Answer: <b>The cell became plasmolysed</b>. Trap/note: The cell wall keeps the overall shape even when plasmolysed.</p>",
+"<p><b>Example 5.</b> During an action potential, sodium ions rush into a neuron. What happens to the inside charge?</p><p>Solution: At rest the inside is negative. Sodium entry makes the inside temporarily positive, which is depolarisation. Answer: <b>It becomes positive, depolarisation occurs</b>. Trap/note: Potassium leaving afterward helps restore the resting potential.</p>",
+"<p><b>Example 6.</b> Blood glucose falls during fasting. How does the body respond hormonally?</p><p>Solution: The pancreas releases glucagon. Glucagon stimulates the liver to break glycogen into glucose and release it into blood. Answer: <b>Glucagon raises blood glucose</b>. Trap/note: This is negative feedback restoring glucose toward normal.</p>",
+"<p><b>Example 7.</b> A test cross of a heterozygous plant with a homozygous recessive gives 96 tall and 104 short offspring. What ratio is this close to?</p><p>Solution: Total offspring are 200. Tall are about half and short about half, close to 1 to 1 as expected for Aa x aa. Answer: <b>Approximately 1:1</b>. Trap/note: Small deviations from expected ratios occur by chance.</p>"
+],
+'Biology: Biology Final':[
+"<p><b>Example 1.</b> Which process in mitochondria releases energy for cell activities, and what gas is required?</p><p>Solution: Mitochondria carry out aerobic respiration, breaking down glucose to release ATP. Oxygen is required as the final acceptor. Answer: <b>Aerobic respiration, requiring oxygen</b>. Trap/note: Photosynthesis stores energy; respiration releases it.</p>",
+"<p><b>Example 2.</b> Two heterozygous parents Aa x Aa have a child. What is the probability the child is aa?</p><p>Solution: Each parent gives a with probability one half. One half multiplied by one half equals one quarter. Answer: <b>25 percent</b>. Trap/note: The phenotype ratio expected is 3 dominant to 1 recessive.</p>",
+"<p><b>Example 3.</b> Producers capture 50000 kJ. Using the 10 percent rule, about how much reaches secondary consumers?</p><p>Solution: Primary consumers receive about 5000 kJ. Secondary consumers receive about 10 percent of that, 500 kJ. Answer: <b>About 500 kJ</b>. Trap/note: Apply the 10 percent loss at each trophic transfer.</p>",
+"<p><b>Example 4.</b> Why is the small intestine well adapted for absorption?</p><p>Solution: Villi and microvilli give a huge surface area. Walls are thin and blood supply is rich, maintaining a concentration gradient. Answer: <b>Large surface area, thin walls, and rich blood supply</b>. Trap/note: Most absorption occurs in the small intestine, not the stomach.</p>",
+"<p><b>Example 5.</b> Water moves up a plant mainly because of which process at the leaves?</p><p>Solution: Water evaporates from leaf surfaces through stomata in transpiration. This pulls a continuous column of water up the xylem. Answer: <b>Transpiration pull</b>. Trap/note: Root pressure helps but is not the main force in tall plants.</p>",
+"<p><b>Example 6.</b> A patient has a bacterial infection. Why should the full antibiotic course be completed?</p><p>Solution: Stopping early may leave surviving bacteria, including more resistant ones, to multiply. Completing treatment reduces relapse and resistance spread. Answer: <b>To kill remaining bacteria and reduce resistance</b>. Trap/note: Antibiotics do not treat viral infections such as the common cold.</p>",
+"<p><b>Example 7.</b> A pesticide kills most insects, but a few survive and their offspring are harder to kill. Explain this using selection.</p><p>Solution: Some insects already had resistance alleles. They survived, reproduced, and passed resistance to offspring, increasing its frequency. Answer: <b>Natural selection increased pesticide resistance</b>. Trap/note: The pesticide selected resistant insects; it did not teach them resistance.</p>"
+],
+'Chemistry: Atomic Structure':[
+"<p><b>Example 1.</b> How many protons, neutrons and electrons are in a neutral carbon-14 atom?</p><p>Solution: Carbon has atomic number 6, so protons = 6 and electrons = 6. Neutrons = 14 - 6 = 8. Answer: <b>6 protons, 8 neutrons and 6 electrons</b>. Trap/note: Mass number is protons + neutrons.</p>",
+"<p><b>Example 2.</b> Write the electron arrangement of magnesium, atomic number 12, and state its valence electrons.</p><p>Solution: 12 = 2 + 8 + 2. The outer shell has 2 electrons. Answer: <b>2,8,2 with 2 valence electrons</b>. Trap/note: Valence electrons are only in the outermost shell.</p>",
+"<p><b>Example 3.</b> Chlorine has isotopes Cl-35 at 75% and Cl-37 at 25%. Calculate its relative atomic mass.</p><p>Solution: (35 x 75 + 37 x 25) / 100 = (2625 + 925) / 100 = 35.5. Answer: <b>35.5</b>. Trap/note: Use a weighted average.</p>",
+"<p><b>Example 4.</b> Sodium has atomic number 11. Which group and period is it in?</p><p>Solution: Arrangement 2,8,1. Three shells means period 3, 1 valence electron means group 1. Answer: <b>Group 1, period 3</b>. Trap/note: Period comes from number of shells.</p>",
+"<p><b>Example 5.</b> How many electrons are in a Ca2+ ion? Calcium atomic number is 20.</p><p>Solution: Neutral calcium has 20 electrons. The 2+ charge means 2 lost: 20 - 2 = 18. Answer: <b>18 electrons</b>. Trap/note: Proton number does not change.</p>",
+"<p><b>Example 6.</b> An atom has 13 protons and 14 neutrons. Identify the element and mass number.</p><p>Solution: Atomic number 13 is aluminium. Mass number = 13 + 14 = 27. Answer: <b>Aluminium-27</b>. Trap/note: Element is fixed by protons.</p>",
+"<p><b>Example 7.</b> What is the maximum number of electrons in the second shell, n = 2?</p><p>Solution: Maximum = 2n^2 = 2 x 4 = 8. Answer: <b>8 electrons</b>. Trap/note: This is shell capacity.</p>"
+],
+'Chemistry: Periodic Table':[
+"<p><b>Example 1.</b> Sulfur has atomic number 16. State its group and period.</p><p>Solution: Arrangement 2,8,6. Three shells = period 3, 6 valence electrons = group 16 (6A). Answer: <b>Group 16, period 3</b>. Trap/note: Use valence electrons for group.</p>",
+"<p><b>Example 2.</b> Which atom is largest: Na, Mg or Al, in the same period?</p><p>Solution: Across a period nuclear charge increases and pulls electrons closer, so radius decreases. Answer: <b>Na is largest</b>. Trap/note: More protons, same shells, smaller atom.</p>",
+"<p><b>Example 3.</b> Arrange F, O and N in order of increasing electronegativity.</p><p>Solution: Electronegativity increases across a period left to right. Answer: <b>N &lt; O &lt; F</b>. Trap/note: Fluorine is most electronegative.</p>",
+"<p><b>Example 4.</b> Silicon is next to the metal and non-metal boundary. How is it classified?</p><p>Solution: Silicon has some metal and some non-metal properties and is a semiconductor. Answer: <b>Silicon is a metalloid</b>. Trap/note: Metalloids sit on the staircase line.</p>",
+"<p><b>Example 5.</b> Which has the higher first ionisation energy, Na or Mg?</p><p>Solution: Mg has one more proton in the same period, holding outer electrons more strongly. Answer: <b>Mg</b>. Trap/note: Ionisation energy generally increases across a period.</p>",
+"<p><b>Example 6.</b> Chlorine gas is bubbled through potassium bromide solution. Write the equation.</p><p>Solution: Chlorine is more reactive and displaces bromine: Cl2 + 2KBr gives 2KCl + Br2. Brown bromine forms. Answer: <b>Cl2 + 2KBr to 2KCl + Br2</b>. Trap/note: A more reactive halogen displaces a less reactive halide.</p>",
+"<p><b>Example 7.</b> Classify Na2O and CO2 as acidic or basic oxides.</p><p>Solution: Metal oxides are usually basic; non-metal oxides are usually acidic. Answer: <b>Na2O is basic and CO2 is acidic</b>. Trap/note: A few oxides are amphoteric.</p>"
+],
+'Chemistry: Chemical Bonds':[
+"<p><b>Example 1.</b> Explain how sodium chloride forms from sodium and chlorine atoms.</p><p>Solution: Sodium 2,8,1 loses 1 electron to form Na+. Chlorine 2,8,7 gains 1 to form Cl-. Opposite charges attract in an ionic lattice. Answer: <b>Electron transfer forms Na+ and Cl- ions held by ionic bonds</b>. Trap/note: Ionic bonding is attraction between ions, not a shared pair.</p>",
+"<p><b>Example 2.</b> Why is the O-H bond in water polar covalent?</p><p>Solution: Oxygen and hydrogen share electrons, but oxygen is more electronegative and pulls the pair closer, becoming slightly negative. Answer: <b>Covalent with unequal sharing, O partial negative</b>. Trap/note: Polar does not mean fully ionic.</p>",
+"<p><b>Example 3.</b> How many shared pairs are around carbon in CO2, O=C=O?</p><p>Solution: Two double bonds, each 2 shared pairs, total 4 pairs = 8 electrons. Answer: <b>4 shared pairs, carbon has an octet</b>. Trap/note: A double bond counts as two shared pairs.</p>",
+"<p><b>Example 4.</b> Electronegativities: Na 0.9, H 2.1, Cl 3.0. Classify Na-Cl and H-Cl bonds.</p><p>Solution: Na-Cl difference 2.1, ionic. H-Cl difference 0.9, polar covalent. Answer: <b>Na-Cl ionic, H-Cl polar covalent</b>. Trap/note: Difference near or above about 1.7 indicates ionic character.</p>",
+"<p><b>Example 5.</b> Why do metals conduct electricity when solid?</p><p>Solution: Positive metal ions sit in a sea of delocalised electrons that can move and carry charge. Answer: <b>Delocalised electrons move and carry charge</b>. Trap/note: Ionic solids do not conduct because ions are fixed.</p>",
+"<p><b>Example 6.</b> State the shape and bond angle of methane, CH4.</p><p>Solution: Carbon has 4 bonding pairs, no lone pairs; they repel to tetrahedron corners. Answer: <b>Tetrahedral, 109.5 degrees</b>. Trap/note: Count lone pairs too when predicting shape.</p>",
+"<p><b>Example 7.</b> Why does water boil at a much higher temperature than H2S?</p><p>Solution: Water forms strong hydrogen bonds because H is bonded to very electronegative O. H2S has weaker intermolecular forces. Answer: <b>Hydrogen bonding in water raises its boiling point</b>. Trap/note: Boiling breaks intermolecular forces, not covalent bonds.</p>"
+],
+'Chemistry: Acids and Bases':[
+"<p><b>Example 1.</b> Calculate the pH of 0.01 mol/L hydrochloric acid.</p><p>Solution: HCl is strong, [H+] = 0.01 = 10^-2. pH = -log(10^-2) = 2. Answer: <b>pH = 2</b>. Trap/note: For strong monoprotic acid, [H+] equals concentration.</p>",
+"<p><b>Example 2.</b> Calculate the pH of 0.001 mol/L sodium hydroxide.</p><p>Solution: [OH-] = 10^-3, pOH = 3. pH = 14 - 3 = 11. Answer: <b>pH = 11</b>. Trap/note: Do not use -log[OH-] directly as pH.</p>",
+"<p><b>Example 3.</b> What volume of 0.10 mol/L NaOH neutralises 25.0 mL of 0.10 mol/L HCl?</p><p>Solution: Moles HCl = 0.10 x 0.0250 = 0.00250 mol. Ratio 1:1, volume NaOH = 0.00250 / 0.10 = 25.0 mL. Answer: <b>25.0 mL</b>. Trap/note: Convert mL to L.</p>",
+"<p><b>Example 4.</b> Why is ethanoic acid weak while hydrochloric acid is strong?</p><p>Solution: HCl ionises almost completely. Ethanoic acid ionises only partially. Answer: <b>Ethanoic acid only partially ionises</b>. Trap/note: Weak does not mean dilute.</p>",
+"<p><b>Example 5.</b> What is the conjugate acid of ammonia, NH3?</p><p>Solution: A conjugate acid forms when a base gains H+: NH3 + H+ gives NH4+. Answer: <b>NH4+</b>. Trap/note: Add H+ for conjugate acid.</p>",
+"<p><b>Example 6.</b> A strong acid changes from pH 1 to pH 2 after dilution. How many times lower is [H+]?</p><p>Solution: Each pH unit is a factor of 10. One unit means 10 times lower. Answer: <b>10 times lower</b>. Trap/note: pH scale is logarithmic.</p>",
+"<p><b>Example 7.</b> Is ammonium chloride solution acidic, neutral or basic?</p><p>Solution: NH4+ donates H+ to water, forming extra H3O+. Answer: <b>Acidic</b>. Trap/note: Salts of strong acid and weak base are acidic.</p>"
+],
+'Chemistry: Reactions':[
+"<p><b>Example 1.</b> Balance combustion of methane: CH4 + O2 to CO2 + H2O.</p><p>Solution: Hydrogen needs 2H2O. Products then have 4 O atoms, so 2O2. Answer: <b>CH4 + 2O2 to CO2 + 2H2O</b>. Trap/note: Balance oxygen last.</p>",
+"<p><b>Example 2.</b> Silver nitrate mixed with sodium chloride. Name reaction type and precipitate.</p><p>Solution: AgNO3 + NaCl gives AgCl + NaNO3. Silver chloride is insoluble white precipitate. Answer: <b>Precipitation, forming AgCl</b>. Trap/note: Most chlorides are soluble but AgCl is not.</p>",
+"<p><b>Example 3.</b> For H2 + Cl2 to 2HCl, 2 mol H2 reacts with 1 mol Cl2. Find limiting reactant and moles HCl.</p><p>Solution: Ratio 1:1, 1 mol Cl2 needs 1 mol H2, so Cl2 limits and makes 2 mol HCl. Answer: <b>Cl2 limiting, 2 mol HCl</b>. Trap/note: Check the ratio, not just fewer moles.</p>",
+"<p><b>Example 4.</b> Theoretical yield 10.0 g, actual yield 8.0 g. Calculate percentage yield.</p><p>Solution: 8.0 / 10.0 x 100 = 80%. Answer: <b>80%</b>. Trap/note: Actual is normally less than theoretical.</p>",
+"<p><b>Example 5.</b> In Zn + CuSO4 to ZnSO4 + Cu, which substance is oxidised?</p><p>Solution: Zn goes from 0 to +2, losing electrons. Answer: <b>Zinc is oxidised</b>. Trap/note: Oxidation is loss of electrons.</p>",
+"<p><b>Example 6.</b> A reaction has delta H = -120 kJ/mol. Exothermic or endothermic?</p><p>Solution: Negative delta H means heat released, temperature rises. Answer: <b>Exothermic, temperature rises</b>. Trap/note: Endothermic has positive delta H.</p>",
+"<p><b>Example 7.</b> Give three ways to increase rate of reaction between zinc and dilute acid.</p><p>Solution: Increase concentration, increase temperature, use powdered zinc for surface area. Answer: <b>Higher concentration, higher temperature, larger surface area</b>. Trap/note: More frequent, more energetic collisions increase rate.</p>"
+],
+'Chemistry: Moles':[
+"<p><b>Example 1.</b> Calculate molar mass of H2SO4. H=1, S=32, O=16.</p><p>Solution: 2(1) + 32 + 4(16) = 98 g/mol. Answer: <b>98 g/mol</b>. Trap/note: Multiply oxygen by 4.</p>",
+"<p><b>Example 2.</b> How many molecules are in 18 g of water? Molar mass 18 g/mol.</p><p>Solution: Moles = 18/18 = 1 mol. Molecules = 6.02 x 10^23. Answer: <b>6.02 x 10^23 molecules</b>. Trap/note: Avogadro number counts particles in one mole.</p>",
+"<p><b>Example 3.</b> Find mass of 0.50 mol of CO2. C=12, O=16.</p><p>Solution: Molar mass = 44 g/mol. Mass = 0.50 x 44 = 22 g. Answer: <b>22 g</b>. Trap/note: Mass = moles x molar mass.</p>",
+"<p><b>Example 4.</b> What volume do 2.0 mol of gas occupy at STP? Molar volume 22.4 L/mol.</p><p>Solution: Volume = 2.0 x 22.4 = 44.8 L. Answer: <b>44.8 L</b>. Trap/note: 22.4 L/mol applies at STP only.</p>",
+"<p><b>Example 5.</b> Calculate molarity when 0.50 mol solute is dissolved in 250 mL solution.</p><p>Solution: Volume 0.250 L. Molarity = 0.50 / 0.250 = 2.0 mol/L. Answer: <b>2.0 mol/L</b>. Trap/note: Use litres of solution.</p>",
+"<p><b>Example 6.</b> A compound is 40.0% C, 6.7% H, 53.3% O. Find empirical formula.</p><p>Solution: In 100 g: C 3.33 mol, H 6.7 mol, O 3.33 mol. Divide by 3.33 gives CH2O. Answer: <b>CH2O</b>. Trap/note: Empirical formula is simplest ratio.</p>",
+"<p><b>Example 7.</b> How many oxygen atoms are in 1 mol of O2 molecules?</p><p>Solution: Each molecule has 2 atoms: 2 x 6.02 x 10^23 = 1.204 x 10^24. Answer: <b>1.204 x 10^24 oxygen atoms</b>. Trap/note: Distinguish molecules from atoms.</p>"
+],
+'Chemistry: Organic Chemistry':[
+"<p><b>Example 1.</b> Use alkane general formula to find molecular formula of hexane.</p><p>Solution: CnH2n+2, n=6, H=14. Answer: <b>C6H14</b>. Trap/note: Alkenes follow CnH2n.</p>",
+"<p><b>Example 2.</b> Identify functional groups in ethanol and ethanoic acid.</p><p>Solution: Ethanol has -OH alcohol group. Ethanoic acid has -COOH carboxylic acid group. Answer: <b>Ethanol alcohol, ethanoic acid carboxylic acid</b>. Trap/note: -COOH includes C=O and -OH.</p>",
+"<p><b>Example 3.</b> Butane and methylpropane both have formula C4H10. What is their relationship?</p><p>Solution: Same molecular formula, different structures: straight chain vs branched. Answer: <b>Structural isomers</b>. Trap/note: Isomers have same formula, different arrangement.</p>",
+"<p><b>Example 4.</b> Ethene is shaken with bromine water. State observation and product.</p><p>Solution: C=C undergoes addition: C2H4 + Br2 gives C2H4Br2. Orange bromine water becomes colourless. Answer: <b>Decolourises, forming dibromoethane</b>. Trap/note: This tests for unsaturation.</p>",
+"<p><b>Example 5.</b> Name the alkane CH3-CH2-CH2-CH2-CH3.</p><p>Solution: Five carbons, saturated, suffix -ane. Answer: <b>Pentane</b>. Trap/note: Count carbons in main chain first.</p>",
+"<p><b>Example 6.</b> Ethanoic acid reacts with ethanol with acid catalyst. Name product.</p><p>Solution: Acid + alcohol gives ester + water: ethyl ethanoate. Answer: <b>Ethyl ethanoate, an ester</b>. Trap/note: Alcohol part gives ethyl, acid part ethanoate.</p>",
+"<p><b>Example 7.</b> Explain how poly(ethene) forms from ethene.</p><p>Solution: Many ethene molecules join by addition polymerisation; C=C bonds open and link into a long chain, no small molecule lost. Answer: <b>Addition polymerisation</b>. Trap/note: Condensation polymerisation releases a small molecule.</p>"
+],
+'Chemistry: Electrochemistry':[
+"<p><b>Example 1.</b> In a galvanic cell, where do oxidation and reduction occur?</p><p>Solution: Oxidation at anode, reduction at cathode. Answer: <b>Oxidation at anode, reduction at cathode</b>. Trap/note: An Ox, Red Cat.</p>",
+"<p><b>Example 2.</b> Zn-Cu cell: Zn2+/Zn = -0.76 V, Cu2+/Cu = +0.34 V. Calculate cell voltage.</p><p>Solution: E cell = 0.34 - (-0.76) = 1.10 V. Answer: <b>1.10 V</b>. Trap/note: Subtracting a negative increases voltage.</p>",
+"<p><b>Example 3.</b> Find oxidation number of Mn in KMnO4.</p><p>Solution: +1 + Mn + 4(-2) = 0, so Mn = +7. Answer: <b>+7</b>. Trap/note: Sum of oxidation numbers equals overall charge.</p>",
+"<p><b>Example 4.</b> Molten sodium chloride is electrolysed. What forms at each electrode?</p><p>Solution: Na+ to cathode gains electrons forming sodium. Cl- to anode loses electrons forming chlorine. Answer: <b>Sodium at cathode, chlorine at anode</b>. Trap/note: Positive ions go to cathode.</p>",
+"<p><b>Example 5.</b> How many moles of electrons deposit 1 mol of copper from Cu2+?</p><p>Solution: Cu2+ + 2e- gives Cu, so 2 mol electrons. Answer: <b>2 mol of electrons</b>. Trap/note: Match electrons to ion charge.</p>",
+"<p><b>Example 6.</b> What is the purpose of a salt bridge?</p><p>Solution: Ions move to balance charge in half-cells and complete the circuit. Answer: <b>Balances charge and completes circuit</b>. Trap/note: Ions travel through salt bridge, not electrons.</p>",
+"<p><b>Example 7.</b> Why does galvanising iron with zinc protect it from rusting?</p><p>Solution: Zinc is more reactive and is oxidised first, even if coating is scratched. Answer: <b>Zinc acts as sacrificial metal</b>. Trap/note: Painting only blocks air and water.</p>"
+],
+'Chemistry: Hard Chemistry':[
+"<p><b>Example 1.</b> For A + B in equilibrium with C, concentrations [A]=0.20, [B]=0.20, [C]=0.40. Calculate Kc.</p><p>Solution: Kc = 0.40 / (0.20 x 0.20) = 10. Answer: <b>Kc = 10</b>. Trap/note: Products on top, reactants underneath.</p>",
+"<p><b>Example 2.</b> Step 1 delta H = -100, step 2 delta H = -50 kJ/mol. Find combined delta H.</p><p>Solution: Hess law: -100 + (-50) = -150 kJ/mol. Answer: <b>-150 kJ/mol</b>. Trap/note: Reversing a step reverses sign.</p>",
+"<p><b>Example 3.</b> Estimate pH of 0.10 mol/L ethanoic acid, Ka = 1.8 x 10^-5.</p><p>Solution: [H+] approx sqrt(Ka x C) = sqrt(1.8 x 10^-6) = 1.34 x 10^-3. pH approx 2.87. Answer: <b>pH approx 2.87</b>. Trap/note: Approximation works when ionisation is small.</p>",
+"<p><b>Example 4.</b> What volume of 0.10 mol/L NaOH neutralises 25.0 mL of 0.10 mol/L H2SO4?</p><p>Solution: Moles acid 0.00250, diprotic so NaOH needed 0.00500 mol, volume 50.0 mL. Answer: <b>50.0 mL</b>. Trap/note: Do not forget 1:2 ratio.</p>",
+"<p><b>Example 5.</b> Delta H = -100 kJ/mol, delta S = -0.200 kJ/mol K at 298 K. Calculate delta G.</p><p>Solution: Delta G = -100 - 298(-0.200) = -40.4 kJ/mol, spontaneous. Answer: <b>-40.4 kJ/mol, spontaneous</b>. Trap/note: Convert delta S to kJ.</p>",
+"<p><b>Example 6.</b> Rate = k[A]^2[B]. If [A] doubles, how does rate change? Overall order?</p><p>Solution: Rate multiplies by 2^2 = 4. Overall order 2+1=3. Answer: <b>4 times faster, order 3</b>. Trap/note: Orders come from rate equation.</p>",
+"<p><b>Example 7.</b> Ksp for AgCl is 1.8 x 10^-10. Calculate molar solubility.</p><p>Solution: Ksp = s^2, s = sqrt(1.8 x 10^-10) = 1.34 x 10^-5 mol/L. Answer: <b>1.34 x 10^-5 mol/L</b>. Trap/note: For 1:1 salt, Ksp = s^2.</p>"
+],
+'Chemistry: Chemistry Final':[
+"<p><b>Example 1.</b> CaCO3 decomposes to CaO + CO2. Mass of CO2 from 50 g CaCO3? Molar masses 100 and 44.</p><p>Solution: Moles CaCO3 = 0.50, CO2 = 0.50 mol, mass = 22 g. Answer: <b>22 g CO2</b>. Trap/note: Convert to moles first.</p>",
+"<p><b>Example 2.</b> Solution contains 0.020 mol HCl in 2.0 L. Calculate pH.</p><p>Solution: Concentration 0.010 mol/L = 10^-2, pH = 2. Answer: <b>pH = 2</b>. Trap/note: Find concentration first.</p>",
+"<p><b>Example 3.</b> Magnesium reacts with oxygen. Write formula and bond type of product.</p><p>Solution: Mg2+ and O2- balance 1:1 giving MgO, ionic. Answer: <b>MgO, ionic</b>. Trap/note: Charges 2+ and 2- cancel.</p>",
+"<p><b>Example 4.</b> Organic liquid decolourises bromine water, formula C3H6. Identify family.</p><p>Solution: C3H6 fits CnH2n and decolourising shows C=C, so propene, an alkene. Answer: <b>Propene, an alkene</b>. Trap/note: Alkanes do not decolourise bromine water quickly.</p>",
+"<p><b>Example 5.</b> Calculate volume of 0.50 mol gas at 300 K and 1.0 atm. R = 0.0821.</p><p>Solution: V = nRT/P = 0.50 x 0.0821 x 300 = 12.3 L. Answer: <b>12.3 L</b>. Trap/note: Temperature in kelvin.</p>",
+"<p><b>Example 6.</b> Find oxidation number of Cr in Cr2O7^2-.</p><p>Solution: 2x + 7(-2) = -2, 2x = 12, x = +6. Answer: <b>+6</b>. Trap/note: Sum equals ion charge -2.</p>",
+"<p><b>Example 7.</b> 100 mL of 2.0 mol/L solution diluted to 500 mL. New concentration?</p><p>Solution: M2 = 2.0 x 100 / 500 = 0.40 mol/L. Answer: <b>0.40 mol/L</b>. Trap/note: Moles of solute stay same.</p>"
+],
+'Math: Algebra':[
+"<p><b>Example 1.</b> Simplify 3(x - 2) + 5x - 4.</p><p>Solution: 3x - 6 + 5x - 4 = 8x - 10. Answer: <b>8x - 10</b>. Trap/note: Multiply 3 by both terms in brackets.</p>",
+"<p><b>Example 2.</b> Factor x^2 + 5x + 6.</p><p>Solution: Two numbers product 6 sum 5 are 2 and 3, so (x + 2)(x + 3). Answer: <b>(x + 2)(x + 3)</b>. Trap/note: Check by expanding.</p>",
+"<p><b>Example 3.</b> If a = 3 and b = -2, find a^2 - 2ab.</p><p>Solution: 9 - 2(3)(-2) = 9 + 12 = 21. Answer: <b>21</b>. Trap/note: Negative times negative is positive.</p>",
+"<p><b>Example 4.</b> Simplify (2x^3y) / (6xy^2).</p><p>Solution: 2/6=1/3, x^3/x=x^2, y/y^2=1/y, giving x^2/(3y). Answer: <b>x^2/(3y)</b>. Trap/note: Subtract exponents when dividing powers.</p>",
+"<p><b>Example 5.</b> Expand (x + 4)^2.</p><p>Solution: (x+4)(x+4) = x^2 + 8x + 16. Answer: <b>x^2 + 8x + 16</b>. Trap/note: Do not forget middle term 8x.</p>",
+"<p><b>Example 6.</b> Solve 2^(x + 1) = 32.</p><p>Solution: 32 = 2^5, so x + 1 = 5, x = 4. Answer: <b>x = 4</b>. Trap/note: Make bases equal.</p>",
+"<p><b>Example 7.</b> Simplify sqrt(50) - sqrt(18).</p><p>Solution: sqrt(50)=5sqrt(2), sqrt(18)=3sqrt(2), difference 2sqrt(2). Answer: <b>2sqrt(2)</b>. Trap/note: Simplify each root first.</p>"
+],
+'Math: Equations':[
+"<p><b>Example 1.</b> Solve 3x + 7 = 22.</p><p>Solution: 3x = 15, x = 5. Answer: <b>x = 5</b>. Trap/note: Undo addition before multiplication.</p>",
+"<p><b>Example 2.</b> Solve 2(x - 3) = x + 4.</p><p>Solution: 2x - 6 = x + 4, x = 10. Answer: <b>x = 10</b>. Trap/note: Expand brackets first.</p>",
+"<p><b>Example 3.</b> Solve x^2 - 5x + 6 = 0.</p><p>Solution: (x - 2)(x - 3) = 0, so x = 2 or 3. Answer: <b>x = 2 or x = 3</b>. Trap/note: Quadratic can have two solutions.</p>",
+"<p><b>Example 4.</b> Solve x + y = 10 and x - y = 4.</p><p>Solution: Add: 2x = 14, x = 7, then y = 3. Answer: <b>x = 7, y = 3</b>. Trap/note: Check both equations.</p>",
+"<p><b>Example 5.</b> Solve |x - 3| = 5.</p><p>Solution: x - 3 = 5 or -5, so x = 8 or -2. Answer: <b>x = 8 or x = -2</b>. Trap/note: Absolute value gives two cases.</p>",
+"<p><b>Example 6.</b> Solve x/4 + x/2 = 9.</p><p>Solution: Multiply by 4: x + 2x = 36, x = 12. Answer: <b>x = 12</b>. Trap/note: Multiply every term.</p>",
+"<p><b>Example 7.</b> Solve 2x^2 = 18.</p><p>Solution: x^2 = 9, x = 3 or -3. Answer: <b>x = 3 or x = -3</b>. Trap/note: Square root gives positive and negative.</p>"
+],
+'Math: Functions':[
+"<p><b>Example 1.</b> If f(x) = 2x^2 - 3, find f(3).</p><p>Solution: 2(9) - 3 = 15. Answer: <b>15</b>. Trap/note: Square 3 before multiplying.</p>",
+"<p><b>Example 2.</b> If g(x) = x + 5 and h(x) = x^2, find h(g(1)).</p><p>Solution: g(1)=6, h(6)=36. Answer: <b>36</b>. Trap/note: Work inside out.</p>",
+"<p><b>Example 3.</b> Find domain of f(x) = 1/(x - 4).</p><p>Solution: Denominator cannot be zero, x not equal 4. Answer: <b>All real x except x = 4</b>. Trap/note: Division by zero undefined.</p>",
+"<p><b>Example 4.</b> Find inverse of f(x) = 3x - 6.</p><p>Solution: Swap x and y: x = 3y - 6, y = (x + 6)/3. Answer: <b>f^-1(x) = (x + 6)/3</b>. Trap/note: Swap then solve for y.</p>",
+"<p><b>Example 5.</b> If f(x) = |x - 2|, find f(-1).</p><p>Solution: |-3| = 3. Answer: <b>3</b>. Trap/note: Absolute value is nonnegative.</p>",
+"<p><b>Example 6.</b> A line has slope 3 and y-intercept 2. Write as function.</p><p>Solution: f(x) = mx + b. Answer: <b>f(x) = 3x + 2</b>. Trap/note: Slope is coefficient of x.</p>",
+"<p><b>Example 7.</b> Find minimum value of f(x) = x^2 - 4x.</p><p>Solution: Vertex x = 2, f(2) = -4. Answer: <b>-4</b>. Trap/note: Minimum value is f(2), not x=2.</p>"
+],
+'Math: Geometry':[
+"<p><b>Example 1.</b> Two angles of a triangle are 50 and 60 degrees. Find third.</p><p>Solution: 180 - 50 - 60 = 70. Answer: <b>70 degrees</b>. Trap/note: Triangle angles sum to 180.</p>",
+"<p><b>Example 2.</b> Area of circle radius 7, pi = 22/7.</p><p>Solution: (22/7)(49) = 154. Answer: <b>154 square units</b>. Trap/note: Use radius not diameter.</p>",
+"<p><b>Example 3.</b> Rectangle perimeter 36, length 10. Find area.</p><p>Solution: Width = 8, area = 80. Answer: <b>80 square units</b>. Trap/note: Perimeter includes both lengths and widths.</p>",
+"<p><b>Example 4.</b> Right triangle legs 6 and 8. Find hypotenuse.</p><p>Solution: sqrt(36+64)=10. Answer: <b>10</b>. Trap/note: Hypotenuse opposite right angle.</p>",
+"<p><b>Example 5.</b> Diagonal of square side 5.</p><p>Solution: sqrt(25+25)=5sqrt(2). Answer: <b>5sqrt(2)</b>. Trap/note: Diagonal forms right triangle.</p>",
+"<p><b>Example 6.</b> Volume of cylinder radius 3 height 10.</p><p>Solution: pi(9)(10)=90pi. Answer: <b>90pi cubic units</b>. Trap/note: Square radius first.</p>",
+"<p><b>Example 7.</b> Similar triangles side ratio 1:2. Area ratio?</p><p>Solution: Square ratio: 1:4. Answer: <b>1:4</b>. Trap/note: Do not use 1:2 for areas.</p>"
+],
+'Math: Statistics':[
+"<p><b>Example 1.</b> Mean of 4, 6, 8, 10.</p><p>Solution: Sum 28, 28/4=7. Answer: <b>7</b>. Trap/note: Divide by number of values.</p>",
+"<p><b>Example 2.</b> Median of 2, 4, 6, 8.</p><p>Solution: Middle values 4 and 6, average 5. Answer: <b>5</b>. Trap/note: Even count, average two middle.</p>",
+"<p><b>Example 3.</b> Mode of 2, 3, 3, 5, 3, 7.</p><p>Solution: 3 appears three times. Answer: <b>3</b>. Trap/note: Mode is most frequent.</p>",
+"<p><b>Example 4.</b> Range of 12, 5, 20, 8.</p><p>Solution: 20 - 5 = 15. Answer: <b>15</b>. Trap/note: Range is a single number.</p>",
+"<p><b>Example 5.</b> Mean of 5 numbers is 20. Sixth number 26 added. New mean?</p><p>Solution: Sum was 100, new sum 126, 126/6=21. Answer: <b>21</b>. Trap/note: Find total first.</p>",
+"<p><b>Example 6.</b> Variance of 2, 4, 6.</p><p>Solution: Mean 4, squared differences 4,0,4, mean 8/3. Answer: <b>8/3</b>. Trap/note: Variance uses squared differences.</p>",
+"<p><b>Example 7.</b> In class of 40, 10 earned A. Percentage?</p><p>Solution: 10/40 = 25%. Answer: <b>25%</b>. Trap/note: Part divided by whole.</p>"
+],
+'Math: Probability':[
+"<p><b>Example 1.</b> Fair die rolled. Probability of even number?</p><p>Solution: 3 even outcomes out of 6 = 1/2. Answer: <b>1/2</b>. Trap/note: Simplify fraction.</p>",
+"<p><b>Example 2.</b> Bag has 3 red and 5 blue balls. Probability of red?</p><p>Solution: 3 out of 8 total. Answer: <b>3/8</b>. Trap/note: Denominator is total balls.</p>",
+"<p><b>Example 3.</b> Two fair coins tossed. Probability of two heads?</p><p>Solution: (1/2)(1/2)=1/4. Answer: <b>1/4</b>. Trap/note: Multiply for independent events.</p>",
+"<p><b>Example 4.</b> Bag 4 red 6 blue, two chosen without replacement. Probability both red?</p><p>Solution: (4/10)(3/9)=2/15. Answer: <b>2/15</b>. Trap/note: Counts decrease after first draw.</p>",
+"<p><b>Example 5.</b> Spinner 8 equal sections, 2 green. Probability not green?</p><p>Solution: 6/8 = 3/4. Answer: <b>3/4</b>. Trap/note: Not green includes all except green.</p>",
+"<p><b>Example 6.</b> Independent events probabilities 0.3 and 0.5. Probability both happen?</p><p>Solution: 0.3 x 0.5 = 0.15. Answer: <b>0.15</b>. Trap/note: Multiply for both, add for either-or exclusive.</p>",
+"<p><b>Example 7.</b> Two fair coins, probability at least one head?</p><p>Solution: No heads probability 1/4, so 1 - 1/4 = 3/4. Answer: <b>3/4</b>. Trap/note: Use complement for at least one.</p>"
+],
+'Math: Trigonometry':[
+"<p><b>Example 1.</b> Find sin 30 degrees.</p><p>Solution: Standard triangle gives 1/2. Answer: <b>1/2</b>. Trap/note: sin 30 equals cos 60.</p>",
+"<p><b>Example 2.</b> Opposite side 3, adjacent 4. Find tan theta.</p><p>Solution: tan = opposite/adjacent = 3/4. Answer: <b>3/4</b>. Trap/note: Tangent does not use hypotenuse.</p>",
+"<p><b>Example 3.</b> Acute theta, sin theta = 5/13. Find cos theta.</p><p>Solution: Adjacent = sqrt(169-25)=12, cos=12/13. Answer: <b>12/13</b>. Trap/note: 5-12-13 triangle.</p>",
+"<p><b>Example 4.</b> Pole shadow 10, sun angle 45 degrees. Height?</p><p>Solution: tan45 = height/10 = 1, height 10. Answer: <b>10</b>. Trap/note: At 45 degrees height equals shadow.</p>",
+"<p><b>Example 5.</b> Acute theta, sin theta = 0.6. Find cos theta.</p><p>Solution: cos^2 = 1 - 0.36 = 0.64, cos = 0.8. Answer: <b>0.8</b>. Trap/note: Positive root for acute angle.</p>",
+"<p><b>Example 6.</b> Point 10 units from tower base, elevation 30 degrees. Height?</p><p>Solution: tan30 = height/10, height = 10/sqrt(3) = 10sqrt(3)/3. Answer: <b>10sqrt(3)/3</b>. Trap/note: Rationalize denominator.</p>",
+"<p><b>Example 7.</b> Convert 60 degrees to radians.</p><p>Solution: 60 x pi/180 = pi/3. Answer: <b>pi/3 radians</b>. Trap/note: 180 degrees equals pi radians.</p>"
+],
+'Math: Word Problems':[
+"<p><b>Example 1.</b> Item costs 200 riyals, discounted 20%. Sale price?</p><p>Solution: Discount 40, price 160. Answer: <b>160 riyals</b>. Trap/note: Subtract discount from original.</p>",
+"<p><b>Example 2.</b> Car travels 240 km in 3 hours. Speed?</p><p>Solution: 240/3 = 80 km/h. Answer: <b>80 km/h</b>. Trap/note: Keep units.</p>",
+"<p><b>Example 3.</b> Five identical pens cost 35 riyals. Cost of one?</p><p>Solution: 35/5 = 7. Answer: <b>7 riyals</b>. Trap/note: Divide total by number.</p>",
+"<p><b>Example 4.</b> Worker A finishes job in 6 hours, B in 3 hours. Together?</p><p>Solution: Rate 1/6+1/3=1/2 per hour, time 2 hours. Answer: <b>2 hours</b>. Trap/note: Add rates not times.</p>",
+"<p><b>Example 5.</b> Simple interest on 1000 riyals at 5% for 2 years.</p><p>Solution: 1000 x 0.05 x 2 = 100. Answer: <b>100 riyals</b>. Trap/note: Total amount would be 1100.</p>",
+"<p><b>Example 6.</b> Boys to girls ratio 3:2, 30 students. How many boys?</p><p>Solution: 5 parts, each 6, boys 18. Answer: <b>18 boys</b>. Trap/note: Add ratio parts first.</p>",
+"<p><b>Example 7.</b> Three consecutive integers sum to 51. Find them.</p><p>Solution: x + x+1 + x+2 = 51, x=16. Answer: <b>16, 17, 18</b>. Trap/note: Check sum.</p>"
+],
+'Math: Hard Algebra':[
+"<p><b>Example 1.</b> Solve x^2 - 6x + 4 = 0.</p><p>Solution: x = [6 +/- sqrt(20)]/2 = 3 +/- sqrt(5). Answer: <b>x = 3 + sqrt(5) or 3 - sqrt(5)</b>. Trap/note: Simplify sqrt(20) first.</p>",
+"<p><b>Example 2.</b> Solve log base 3 of (x + 2) = 2.</p><p>Solution: x + 2 = 9, x = 7. Answer: <b>x = 7</b>. Trap/note: Base becomes base of power.</p>",
+"<p><b>Example 3.</b> Solve x^2 - 4 &lt; 0.</p><p>Solution: x^2 &lt; 4, so between -2 and 2. Answer: <b>-2 &lt; x &lt; 2</b>. Trap/note: Negative values matter.</p>",
+"<p><b>Example 4.</b> Simplify (x^2 - 4)/(x - 2).</p><p>Solution: Factor (x-2)(x+2), cancel, x+2 for x not 2. Answer: <b>x + 2, x not equal 2</b>. Trap/note: State excluded value.</p>",
+"<p><b>Example 5.</b> Arithmetic sequence first term 3, difference 4. 10th term?</p><p>Solution: 3 + 9x4 = 39. Answer: <b>39</b>. Trap/note: Use n-1 differences.</p>",
+"<p><b>Example 6.</b> 5th term of geometric sequence 2, 6, 18, ...</p><p>Solution: Ratio 3, a5 = 2 x 3^4 = 162. Answer: <b>162</b>. Trap/note: Exponent is n-1.</p>",
+"<p><b>Example 7.</b> If x + 1/x = 3, find x^2 + 1/x^2.</p><p>Solution: Square: x^2 + 2 + 1/x^2 = 9, so result 7. Answer: <b>7</b>. Trap/note: Middle term is 2.</p>"
+],
+'Math: Math Final':[
+"<p><b>Example 1.</b> Minimum value of f(x) = x^2 - 2x + 5.</p><p>Solution: Vertex x=1, f(1)=4. Answer: <b>4</b>. Trap/note: Give value not x-coordinate.</p>",
+"<p><b>Example 2.</b> Centre and radius of (x-2)^2 + (y+3)^2 = 25.</p><p>Solution: Centre (2,-3), radius 5. Answer: <b>Centre (2, -3), radius 5</b>. Trap/note: y-coordinate is -3.</p>",
+"<p><b>Example 3.</b> Ways to choose 2 students from 5?</p><p>Solution: C(5,2)=10. Answer: <b>10 ways</b>. Trap/note: Order does not matter.</p>",
+"<p><b>Example 4.</b> Simplify (1 - cos^2 theta)/sin theta.</p><p>Solution: Numerator sin^2 theta, divide gives sin theta. Answer: <b>sin theta</b>. Trap/note: Use sin^2+cos^2=1.</p>",
+"<p><b>Example 5.</b> Two numbers sum 5 product 6. Find them.</p><p>Solution: Roots of t^2-5t+6=0 are 2 and 3. Answer: <b>2 and 3</b>. Trap/note: Check sum and product.</p>",
+"<p><b>Example 6.</b> Data 3,5,5,9 mean and median?</p><p>Solution: Mean 22/4=5.5, median 5. Answer: <b>Mean 5.5, median 5</b>. Trap/note: Mean and median not always equal.</p>",
+"<p><b>Example 7.</b> Quantity starts 500 doubles every year. Value after 3 years?</p><p>Solution: 500 x 2^3 = 4000. Answer: <b>4000</b>. Trap/note: Doubling three times multiplies by 8.</p>"
+],
+'Physics: Forces and Motion':[
+"<p><b>Example 1.</b> Cyclist travels 120 m in 20 s at constant speed. Find speed.</p><p>Solution: speed = 120/20 = 6. Answer: <b>6 m/s</b>. Trap/note: Metres and seconds.</p>",
+"<p><b>Example 2.</b> Car velocity increases 5 to 20 m/s in 3 s. Acceleration?</p><p>Solution: a = (20-5)/3 = 5. Answer: <b>5 m/s^2</b>. Trap/note: Subtract starting velocity.</p>",
+"<p><b>Example 3.</b> Net force on 4 kg box giving acceleration 3 m/s^2.</p><p>Solution: F = ma = 12. Answer: <b>12 N</b>. Trap/note: Use net force.</p>",
+"<p><b>Example 4.</b> Weight of 50 kg student, g = 10.</p><p>Solution: W = mg = 500. Answer: <b>500 N</b>. Trap/note: Weight is force in newtons.</p>",
+"<p><b>Example 5.</b> Normal force 200 N, friction coefficient 0.3. Friction force?</p><p>Solution: f = 0.3 x 200 = 60. Answer: <b>60 N</b>. Trap/note: Coefficient has no unit.</p>",
+"<p><b>Example 6.</b> 2 kg ball moves at 15 m/s. Momentum?</p><p>Solution: p = mv = 30. Answer: <b>30 kg m/s</b>. Trap/note: Momentum is vector.</p>",
+"<p><b>Example 7.</b> Trolley from rest accelerates 2 m/s^2 for 5 s. Distance?</p><p>Solution: s = 0.5 x 2 x 25 = 25. Answer: <b>25 m</b>. Trap/note: Square the time.</p>"
+],
+'Physics: Energy':[
+"<p><b>Example 1.</b> 2 kg object at 10 m/s. Kinetic energy?</p><p>Solution: KE = 0.5 x 2 x 100 = 100. Answer: <b>100 J</b>. Trap/note: Square speed.</p>",
+"<p><b>Example 2.</b> 3 kg book lifted 4 m, g=10. Potential energy gain?</p><p>Solution: PE = mgh = 120. Answer: <b>120 J</b>. Trap/note: Vertical height.</p>",
+"<p><b>Example 3.</b> Force 20 N pushes box 5 m. Work done?</p><p>Solution: W = Fd = 100. Answer: <b>100 J</b>. Trap/note: Object must move.</p>",
+"<p><b>Example 4.</b> Motor does 600 J work in 3 s. Power?</p><p>Solution: P = 600/3 = 200. Answer: <b>200 W</b>. Trap/note: Watt is joule per second.</p>",
+"<p><b>Example 5.</b> Machine input 200 J, useful output 80 J. Efficiency?</p><p>Solution: 80/200 x 100 = 40%. Answer: <b>40%</b>. Trap/note: Useful output on top.</p>",
+"<p><b>Example 6.</b> Spring constant 200 N/m stretched 0.1 m. Elastic PE?</p><p>Solution: 0.5 x 200 x 0.01 = 1. Answer: <b>1 J</b>. Trap/note: Extension in metres squared.</p>",
+"<p><b>Example 7.</b> Ball falls from rest height 5 m, g=10. Speed at ground?</p><p>Solution: v = sqrt(2gh) = sqrt(100) = 10. Answer: <b>10 m/s</b>. Trap/note: Mass cancels.</p>"
+],
+'Physics: Electricity':[
+"<p><b>Example 1.</b> Charge 60 C flows in 20 s. Current?</p><p>Solution: I = Q/t = 3. Answer: <b>3 A</b>. Trap/note: Charge per second.</p>",
+"<p><b>Example 2.</b> Current 2 A through 6 ohm resistor. Voltage?</p><p>Solution: V = IR = 12. Answer: <b>12 V</b>. Trap/note: Ohm law.</p>",
+"<p><b>Example 3.</b> Resistors 4 and 6 ohm in series on 20 V. Total resistance and current?</p><p>Solution: R=10 ohm, I=20/10=2 A. Answer: <b>10 ohm and 2 A</b>. Trap/note: Same current in series.</p>",
+"<p><b>Example 4.</b> Resistors 6 and 3 ohm in parallel. Total resistance?</p><p>Solution: 1/R = 1/6+1/3 = 1/2, R=2. Answer: <b>2 ohm</b>. Trap/note: Parallel resistance smaller than smallest.</p>",
+"<p><b>Example 5.</b> Lamp at 12 V draws 2 A. Power?</p><p>Solution: P = VI = 24. Answer: <b>24 W</b>. Trap/note: Watts vs joules.</p>",
+"<p><b>Example 6.</b> 100 W heater runs 60 s. Energy used?</p><p>Solution: E = Pt = 6000. Answer: <b>6000 J</b>. Trap/note: Seconds for joules.</p>",
+"<p><b>Example 7.</b> 2 kW air conditioner runs 3 hours. Energy in kWh?</p><p>Solution: E = 2 x 3 = 6. Answer: <b>6 kWh</b>. Trap/note: Kilowatts and hours.</p>"
+],
+'Physics: Waves and Light':[
+"<p><b>Example 1.</b> Wave frequency 50 Hz wavelength 0.4 m. Speed?</p><p>Solution: v = 50 x 0.4 = 20. Answer: <b>20 m/s</b>. Trap/note: Wavelength in metres.</p>",
+"<p><b>Example 2.</b> Wave period 0.25 s. Frequency?</p><p>Solution: f = 1/0.25 = 4. Answer: <b>4 Hz</b>. Trap/note: Reciprocals.</p>",
+"<p><b>Example 3.</b> Sound speed 340 m/s frequency 170 Hz. Wavelength?</p><p>Solution: 340/170 = 2. Answer: <b>2 m</b>. Trap/note: Rearrange v = f wavelength.</p>",
+"<p><b>Example 4.</b> Pendulum 20 oscillations in 10 s. Period and frequency?</p><p>Solution: T=0.5 s, f=2 Hz. Answer: <b>0.5 s and 2 Hz</b>. Trap/note: Period is one oscillation.</p>",
+"<p><b>Example 5.</b> Echo returns 2 s after sound, speed 340 m/s. Distance to wall?</p><p>Solution: Total 680 m, half is 340. Answer: <b>340 m</b>. Trap/note: Sound travels there and back.</p>",
+"<p><b>Example 6.</b> Light frequency 6 x 10^14 Hz wavelength 5 x 10^-7 m. Speed?</p><p>Solution: 6x10^14 x 5x10^-7 = 3x10^8. Answer: <b>3 x 10^8 m/s</b>. Trap/note: Add powers of ten.</p>",
+"<p><b>Example 7.</b> Light intensity 80 W/m^2 at a distance. Intensity at twice distance?</p><p>Solution: Inverse square: 80/4 = 20. Answer: <b>20 W/m^2</b>. Trap/note: Twice distance, quarter intensity.</p>"
+],
+'Physics: Heat':[
+"<p><b>Example 1.</b> Heat to raise 2 kg water by 10 degrees C, c=4200.</p><p>Solution: Q = 2 x 4200 x 10 = 84000. Answer: <b>84000 J</b>. Trap/note: Use temperature change.</p>",
+"<p><b>Example 2.</b> Heat to melt 0.5 kg ice, latent heat 334000 J/kg.</p><p>Solution: Q = 0.5 x 334000 = 167000. Answer: <b>167000 J</b>. Trap/note: Temperature constant during melting.</p>",
+"<p><b>Example 3.</b> Convert 27 degrees C to kelvin.</p><p>Solution: 27 + 273 = 300. Answer: <b>300 K</b>. Trap/note: Gas laws need kelvin.</p>",
+"<p><b>Example 4.</b> Rod 2 m, coefficient 12 x 10^-6 per degree, heated 50 degrees. Expansion?</p><p>Solution: 12x10^-6 x 2 x 50 = 1.2 x 10^-3 m. Answer: <b>1.2 mm</b>. Trap/note: Convert metres to mm.</p>",
+"<p><b>Example 5.</b> 1000 W heater heats 1 kg water by 20 degrees, c=4200. Time?</p><p>Solution: Q=84000 J, t=84000/1000=84 s. Answer: <b>84 s</b>. Trap/note: Assumes no heat loss.</p>",
+"<p><b>Example 6.</b> 0.5 kg metal absorbs 9000 J, temperature rise 20 degrees. Specific heat?</p><p>Solution: c = 9000/(0.5x20)=900. Answer: <b>900 J/kg degrees C</b>. Trap/note: Rearrange Q=mc delta T.</p>",
+"<p><b>Example 7.</b> Gas volume 2 L at 300 K heated to 600 K at constant pressure. New volume?</p><p>Solution: V2 = 2 x 600/300 = 4. Answer: <b>4 L</b>. Trap/note: Kelvin temperatures.</p>"
+],
+'Physics: Magnetism':[
+"<p><b>Example 1.</b> Wire length 0.4 m current 2 A perpendicular to field 0.5 T. Force?</p><p>Solution: F = BIL = 0.4. Answer: <b>0.4 N</b>. Trap/note: Perpendicular wire.</p>",
+"<p><b>Example 2.</b> Proton charge 1.6x10^-19 C speed 1x10^6 m/s field 0.5 T. Force?</p><p>Solution: F = qvB = 8x10^-14. Answer: <b>8 x 10^-14 N</b>. Trap/note: Stationary charge feels no magnetic force.</p>",
+"<p><b>Example 3.</b> Field 0.3 T through area 0.02 m^2 perpendicular. Flux?</p><p>Solution: Flux = BA = 0.006. Answer: <b>0.006 Wb</b>. Trap/note: Area in square metres.</p>",
+"<p><b>Example 4.</b> Coil 100 turns, flux change 0.02 Wb in 0.5 s. Induced emf?</p><p>Solution: emf = 100 x 0.02/0.5 = 4. Answer: <b>4 V</b>. Trap/note: Faster change, larger emf.</p>",
+"<p><b>Example 5.</b> Transformer 1000 primary turns 100 secondary, primary 220 V. Secondary voltage?</p><p>Solution: Vs = 220 x 100/1000 = 22. Answer: <b>22 V</b>. Trap/note: Step-down transformer.</p>",
+"<p><b>Example 6.</b> Ideal transformer secondary 11 V 2 A, primary 220 V. Primary current?</p><p>Solution: Power 22 W, Ip = 22/220 = 0.1. Answer: <b>0.1 A</b>. Trap/note: Ideal transformer conserves power.</p>",
+"<p><b>Example 7.</b> Solenoid 500 turns length 0.5 m current 2 A. Field inside?</p><p>Solution: B = mu0 N I / L approx 2.5x10^-3 T. Answer: <b>about 2.5 x 10^-3 T</b>. Trap/note: More turns per metre, stronger field.</p>"
+],
+'Physics: Optics':[
+"<p><b>Example 1.</b> Object 3 cm image 6 cm. Magnification?</p><p>Solution: 6/3 = 2. Answer: <b>2</b>. Trap/note: No unit.</p>",
+"<p><b>Example 2.</b> Converging lens focal length 0.25 m. Power?</p><p>Solution: P = 1/0.25 = 4. Answer: <b>4 D</b>. Trap/note: Focal length in metres.</p>",
+"<p><b>Example 3.</b> Light speed in glass 2x10^8, vacuum 3x10^8. Refractive index?</p><p>Solution: n = 3/2 = 1.5. Answer: <b>1.5</b>. Trap/note: No unit, greater than 1.</p>",
+"<p><b>Example 4.</b> Light enters glass n=1.5 from air incidence 30 degrees. Refraction angle?</p><p>Solution: sin r = sin30/1.5 = 0.333, r approx 19.5 degrees. Answer: <b>about 19.5 degrees</b>. Trap/note: Angles from normal.</p>",
+"<p><b>Example 5.</b> Material refractive index 2. Critical angle with air?</p><p>Solution: sin c = 1/2, c = 30 degrees. Answer: <b>30 degrees</b>. Trap/note: Total internal reflection above critical angle.</p>",
+"<p><b>Example 6.</b> Concave mirror focal length 10 cm object 15 cm. Image distance?</p><p>Solution: 1/v = 1/10 - 1/15 = 1/30, v=30. Answer: <b>30 cm in front of mirror</b>. Trap/note: Same units.</p>",
+"<p><b>Example 7.</b> Converging lens focal length 20 cm object 30 cm. Image distance and magnification?</p><p>Solution: 1/v = 1/20 - 1/30 = 1/60, v=60 cm, magnification 2. Answer: <b>60 cm and magnification 2</b>. Trap/note: Real inverted enlarged image.</p>"
+],
+'Physics: Modern Physics':[
+"<p><b>Example 1.</b> Photon frequency 5x10^14 Hz, h=6.63x10^-34. Energy?</p><p>Solution: E = hf approx 3.32x10^-19. Answer: <b>about 3.32 x 10^-19 J</b>. Trap/note: Higher frequency, higher energy.</p>",
+"<p><b>Example 2.</b> Photon wavelength 620 nm, E eV = 1240/wavelength nm.</p><p>Solution: 1240/620 = 2. Answer: <b>2 eV</b>. Trap/note: Longer wavelength, lower energy.</p>",
+"<p><b>Example 3.</b> Electron mass 9.1x10^-31 kg speed 1x10^6 m/s. de Broglie wavelength?</p><p>Solution: h/(mv) approx 7.3x10^-10 m. Answer: <b>about 7.3 x 10^-10 m</b>. Trap/note: Faster particle, shorter wavelength.</p>",
+"<p><b>Example 4.</b> Radioactive sample 80 g after 3 half-lives?</p><p>Solution: 80 to 40 to 20 to 10. Answer: <b>10 g</b>. Trap/note: Divide by 8.</p>",
+"<p><b>Example 5.</b> Energy equivalent to mass 0.001 kg, c=3x10^8.</p><p>Solution: E = mc^2 = 9x10^13. Answer: <b>9 x 10^13 J</b>. Trap/note: Square speed of light first.</p>",
+"<p><b>Example 6.</b> Photons 5 eV hit metal work function 2 eV. Max electron KE?</p><p>Solution: 5 - 2 = 3. Answer: <b>3 eV</b>. Trap/note: No emission below work function.</p>",
+"<p><b>Example 7.</b> Uranium-238 alpha decay, atomic number 92. New mass and atomic numbers?</p><p>Solution: Mass 238-4=234, atomic 92-2=90. Answer: <b>mass number 234 and atomic number 90</b>. Trap/note: Alpha reduces both.</p>"
+],
+'Physics: Hard Physics':[
+"<p><b>Example 1.</b> Projectile launched 20 m/s at 30 degrees, g=10. Range?</p><p>Solution: Range = u^2 sin60/g approx 34.6. Answer: <b>about 34.6 m</b>. Trap/note: Use twice launch angle.</p>",
+"<p><b>Example 2.</b> 2 kg object circle radius 5 m speed 10 m/s. Centripetal force?</p><p>Solution: F = mv^2/r = 40. Answer: <b>40 N</b>. Trap/note: Toward centre.</p>",
+"<p><b>Example 3.</b> Force 20 N perpendicular at 0.5 m from bolt. Torque?</p><p>Solution: 20 x 0.5 = 10. Answer: <b>10 N m</b>. Trap/note: Longer spanner, more torque.</p>",
+"<p><b>Example 4.</b> Force 500 N on area 0.25 m^2. Pressure?</p><p>Solution: P = 500/0.25 = 2000. Answer: <b>2000 Pa</b>. Trap/note: Smaller area, larger pressure.</p>",
+"<p><b>Example 5.</b> Object displaces 0.002 m^3 water, density 1000, g=10. Upthrust?</p><p>Solution: 1000 x 0.002 x 10 = 20. Answer: <b>20 N</b>. Trap/note: Displaced fluid volume.</p>",
+"<p><b>Example 6.</b> 1000 kg car at 20 m/s stopped by friction 4000 N. Stopping distance?</p><p>Solution: KE 200000 J, distance 200000/4000 = 50. Answer: <b>50 m</b>. Trap/note: Double speed, four times distance.</p>",
+"<p><b>Example 7.</b> 2 kg trolley at 6 m/s hits stationary 2 kg trolley, stick together. Final speed?</p><p>Solution: Momentum 12, total mass 4, speed 3. Answer: <b>3 m/s</b>. Trap/note: Momentum conserved, KE not.</p>"
+],
+'Physics: Physics Final':[
+"<p><b>Example 1.</b> 100 kg crate pushed 500 N, friction 100 N. Acceleration?</p><p>Solution: Net force 400, a=4. Answer: <b>4 m/s^2</b>. Trap/note: Net force first.</p>",
+"<p><b>Example 2.</b> Stone falls from rest height 20 m, g=10. Speed at ground?</p><p>Solution: v = sqrt(2gh) = 20. Answer: <b>20 m/s</b>. Trap/note: Mass not needed.</p>",
+"<p><b>Example 3.</b> 12 V across parallel resistors 4 and 6 ohm. Total current?</p><p>Solution: Currents 3 A and 2 A, total 5. Answer: <b>5 A</b>. Trap/note: Each resistor has full 12 V.</p>",
+"<p><b>Example 4.</b> Sound frequency 200 Hz wavelength 1.7 m. Speed?</p><p>Solution: v = 200 x 1.7 = 340. Answer: <b>340 m/s</b>. Trap/note: Matches speed of sound in air.</p>",
+"<p><b>Example 5.</b> Heat to raise 2 kg aluminium by 30 degrees, c=900.</p><p>Solution: Q = 2 x 900 x 30 = 54000. Answer: <b>54000 J</b>. Trap/note: Less than same mass of water.</p>",
+"<p><b>Example 6.</b> Converging lens focal length 50 cm. Power?</p><p>Solution: f=0.5 m, P=2. Answer: <b>2 D</b>. Trap/note: Convert cm to m.</p>",
+"<p><b>Example 7.</b> Radioactive source activity 1600 Bq after 2 half-lives?</p><p>Solution: 1600 to 800 to 400. Answer: <b>400 Bq</b>. Trap/note: Divide by 4.</p>"
+]
+};
 function longLesson(L){
  const T=L.topic;
  const intro='<p>Welcome to this lesson. Today we study <b>'+T+'</b> properly, step by step, the way a teacher teaches in class. Do not rush. Read every example, cover the answer, try it yourself, then check. That is how marks are earned in GAT, SAAT and STEP.</p>'
@@ -334,13 +696,13 @@ function longLesson(L){
  if(L.test==='saat')basics=basics.replace(/<p><b>Verbal and English basics:<\/b>[^<]*<\/p>/,'');
  if(L.test==='step')basics=basics.replace(/<p><b>Math basics[^<]*<\/p>/,'').replace(/<p><b>Science basics[^<]*<\/p>/,'');
  if(L.test==='gat')basics=basics.replace(/<p><b>Science basics[^<]*<\/p>/,'');
- const ex1='<p><b>Example 1 - Percentage (GAT and SAAT style).</b> A phone costs 1,200 riyals. It is discounted by 25%. What is the new price?</p>'
+ let ex1='<p><b>Example 1 - Percentage (GAT and SAAT style).</b> A phone costs 1,200 riyals. It is discounted by 25%. What is the new price?</p>'
  +'<p>Solution: Step 1 - Discount amount = 1,200 x 25 / 100 = 300 riyals. Step 2 - New price = 1,200 - 300 = <b>900 riyals</b>. Faster method: paying 75% means 1,200 x 0.75 = 900. Check: 900 is three quarters of 1,200, correct. Trap: students who answer 300 forgot the question asks for the new price, not the discount.</p>'
  +'<p><b>Example 2 - Algebra.</b> If 5x - 15 = 40, find x.</p>'
  +'<p>Solution: Add 15 to both sides: 5x = 55. Divide both sides by 5: x = <b>11</b>. Check by substitution: 5 x 11 - 15 = 55 - 15 = 40. Correct. Always check algebra by putting your answer back into the original equation.</p>'
  +'<p><b>Example 3 - Average.</b> A student scores 70, 80 and 90 in three tests. What must he score in the fourth test to have an average of 85?</p>'
  +'<p>Solution: Total needed = 85 x 4 = 340. Total so far = 70 + 80 + 90 = 240. Fourth score = 340 - 240 = <b>100</b>. Trap: averaging the three scores first and guessing. The total method always works.</p>';
- const ex2='<p><b>Example 4 - Geometry.</b> A right triangle has sides 9 and 12. Find the hypotenuse.</p>'
+ let ex2='<p><b>Example 4 - Geometry.</b> A right triangle has sides 9 and 12. Find the hypotenuse.</p>'
  +'<p>Solution: By Pythagoras, hypotenuse squared = 9 squared + 12 squared = 81 + 144 = 225. Square root of 225 = <b>15</b>. Remember the famous triples: 3-4-5, 6-8-10, 9-12-15, 5-12-13. Recognising them saves a full minute in the exam.</p>'
  +'<p><b>Example 5 - Analogy (GAT verbal).</b> Doctor is to hospital as teacher is to ___ . Options: book, school, student, lesson.</p>'
  +'<p>Solution: Name the relationship first: a doctor works in a hospital. So a teacher works in a <b>school</b>. Book and lesson are things a teacher uses; student is a person. The relationship must match exactly, not just be related to the word.</p>'
@@ -348,6 +710,7 @@ function longLesson(L){
  +'<p>Solution: After the blank comes a noun phrase, "the heavy rain", not a full sentence. "Because" needs a sentence after it. "Because of" takes a noun. Answer: <b>because of</b>. Although and despite show contrast, which does not fit the meaning.</p>'
  +'<p><b>Example 7 - Science (SAAT).</b> A car of mass 1,000 kg accelerates at 3 m/s squared. What force acts on it?</p>'
  +'<p>Solution: Force = mass x acceleration = 1,000 x 3 = <b>3,000 newtons</b>. Write the formula first, then substitute, then check units. Half of science marks are lost by skipping the formula line.</p>';
+ if(TOPIC_EXAMPLES[L.title]){ex1=TOPIC_EXAMPLES[L.title].slice(0,4).join('');ex2=TOPIC_EXAMPLES[L.title].slice(4).join('')}
  const mistakes='<p><b>Mistake 1 - Not reading the question.</b> Words like NOT, except, least, and at most change everything. Circle them.</p>'
  +'<p><b>Mistake 2 - Calculation slips.</b> Write each step on its own line. Mental maths with big numbers is where good students lose easy marks.</p>'
  +'<p><b>Mistake 3 - The familiar option.</b> One option often uses numbers from the question in a wrong way. It feels right because it looks familiar. Solve first, then look at options.</p>'
