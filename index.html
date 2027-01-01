@@ -86,7 +86,8 @@ body.dark .qbox{background:#1e293b;color:#e2e8f0}
 <header><div class="nav"><div class="mark">E</div><div><div class="brand">ETEC <span>Practice</span></div><div class="by">Built by Ayynan</div></div><div class="spacer"></div>
 <button class="btn" id="accountBtn">Sign in</button><button class="iconbtn" id="themeBtn" title="Theme">◐</button><button class="iconbtn" id="settingsBtn" title="Settings">⚙</button></div></header>
 <main style="padding-top:86px">
-<section id="home">
+<section id="home"><div class="card" id="dailyCard"><div class="row"><h2 style="margin:0">Daily Challenges</h2><span class="pill" id="dailyXpPill">Today: 0 XP</span></div>
+<p class="small">Earn <b>50 XP today</b> to gain today's streak. Challenges reset every day.</p><div id="dailyList"></div></div>
 <div class="hero"><div><span class="pill">Free • GAT • Scholastic • STEP</span><h1>Practice smart.<br><em>Pass with confidence.</em></h1>
 <p class="sub">Choose your test, set your time, answer real-style questions, review every mistake, and watch your progress grow — all free, on phone and laptop.</p>
 <div class="row"><button class="btn primary" onclick="document.getElementById('setup').scrollIntoView({behavior:'smooth'})">Start practice</button>
@@ -98,8 +99,7 @@ body.dark .qbox{background:#1e293b;color:#e2e8f0}
 
 
 
-<div class="card" id="dailyCard"><div class="row"><h2 style="margin:0">Daily Challenges</h2><span class="pill" id="dailyXpPill">Today: 0 XP</span></div>
-<p class="small">Earn <b>50 XP today</b> to gain today's streak. Challenges reset every day.</p><div id="dailyList"></div></div><div class="row" style="margin:18px 0;gap:12px">
+<div class="row" style="margin:18px 0;gap:12px">
 <button class="btn primary" id="catTests" style="flex:1;padding:18px;font-size:17px">Practice Tests</button>
 <button class="btn" id="catLevels" style="flex:1;padding:18px;font-size:17px">Adventure Levels</button></div>
 <div id="testsWrap"><div id="setup" class="card"><h2>1. Choose your test</h2><div class="grid" id="tests"></div>
@@ -200,6 +200,14 @@ const SUBQ=[
  ['saat','science','Biology','medium','Which part of the cell makes energy?',['Nucleus','Mitochondria','Ribosome','Wall'],1,'Mitochondria make energy.'],
  ['saat','science','Chemistry','medium','pH of a neutral solution is:',['0','7','14','1'],1,'Neutral pH = 7.'],
  ['saat','science','Physics','hard','Force = mass × ___',['speed','acceleration','distance','energy'],1,'F = m × a.'],
+['step','verbal','Grammar','medium','Choose correct: She has lived here ___ 2019.',['for','since','from','at'],1,'Since + point in time.'],
+['step','verbal','Grammar','hard','Choose correct: Hardly had he arrived ___ the meeting started.',['than','when','then','that'],1,'Hardly...when.'],
+['step','verbal','Vocabulary','hard','Synonym of "inevitable"?',['avoidable','certain to happen','rare','uncertain'],1,'Inevitable = certain to happen.'],
+['step','verbal','Grammar','medium','Choose correct: The students ___ their homework yesterday.',['do','did','does','doing'],1,'Past simple: did.'],
+['step','verbal','Reading','hard','Passage: "Prices rose, so demand fell." Why did demand fall?',['Prices rose','Weather','Advertising','Season'],0,'Cause stated in passage.'],
+['step','verbal','Grammar','hard','Choose correct: Neither the teacher nor the students ___ aware.',['was','were','is','be'],1,'Nearer subject students = were.'],
+['step','verbal','Vocabulary','medium','Antonym of "ancient"?',['old','modern','large','weak'],1,'Ancient opposite modern.'],
+['step','verbal','Grammar','medium','Choose correct: If I ___ rich, I would travel.',['am','was','were','be'],2,'Hypothetical: were.'],
 ];
 SUBQ.forEach((x,i)=>Q.push({test:x[0],cat:x[1],sub:x[2],diff:x[3],q:x[4],o:x[5],a:x[6],e:x[7],id:'sub'+i}));
 
@@ -263,7 +271,7 @@ return banks[diff].map((x,i)=>({test:'saat',cat:'science',diff,q:x[0],o:x[1],a:x
 function allQuestions(){let extra=[];['easy','medium','hard'].forEach(d=>{extra.push(...genMath(d,60,'gat'),...genMath(d,60,'saat'),...genVerbal(d),...genScience(d))});return [...Q,...extra]}
 
 const TESTS={gat:['GAT','General Aptitude Test','Quantitative and verbal reasoning for university admission.'],
-saat:['Scholastic','Scholastic Achievement','Math, science and English achievement questions.'],
+saat:['Scholastic','Scholastic Achievement','Math, Biology, Chemistry and Physics. No English.'],
 step:['STEP','STEP English','English grammar, vocabulary and usage.'],
 all:['All Tests','Mixed Practice','Questions mixed from every test.']};
 const CATS={all:'All sections',quant:'Quantitative / Math',verbal:'Verbal / English',science:'Science'};
@@ -421,10 +429,14 @@ const LEVEL_TOPICS=[
 ['ETEC Champion','Final mixed challenge','Final level. Calm students score higher than fast students. You earned this.']];
 let levelTest='gat';
 const LEVEL_TEST_NAMES={gat:'GAT Qudrat',saat:'Scholastic SAAT',step:'STEP English'};
-function makeLevels(forTest){return LEVEL_TOPICS.map((t,i)=>{const n=i+1;
+const TEST_TOPICS={
+gat:['Number Reasoning','Sequences','Percentages','Ratio and Proportion','Algebra Reasoning','Geometry Reasoning','Averages and Data','Analogy','Sentence Completion','Odd One Out','Reading Comprehension','Vocabulary','Logic','Workers and Time','Probability','Hard Sequences','Hard Algebra','Data Charts','Mixed Verbal','Mixed Quantitative','Exam Strategy','Speed and Distance','Angles','Fractions','Discounts','Equations','Reading Skills','Advanced Analogy','Final GAT Mix','GAT Champion'],
+saat:['Algebra','Equations','Functions','Geometry','Trigonometry Basics','Statistics','Probability','Cell Biology','Human Body','Genetics Basics','Ecology','Atomic Structure','Chemical Bonds','Acids and Bases','Periodic Table','Forces and Motion','Energy','Electricity','Waves and Light','Heat','Math Word Problems','Biology Review','Chemistry Review','Physics Review','Mixed Math','Mixed Science','Exam Strategy','Hard Algebra','Final SAAT Mix','SAAT Champion'],
+step:['Grammar Basics','Present Tenses','Past Tenses','Future Forms','Articles','Prepositions','Comparatives','Conditionals','Passive Voice','Reported Speech','Vocabulary in Context','Synonyms and Antonyms','Sentence Completion','Reading Comprehension','Listening Skills','Writing Skills','Phrasal Verbs','Idioms','Error Correction','Paragraph Order','Advanced Grammar','Academic Vocabulary','Reading Speed','Inference Questions','Main Idea','Detail Questions','Exam Strategy','Hard Grammar','Final STEP Mix','STEP Champion']};
+function makeLevels(forTest){return TEST_TOPICS[forTest].map((topic,i)=>{const n=i+1;const t=[topic,topic,''];
  const diff=n<=6?'medium':'hard';
  const pass=n<=3?70:n<=6?75:n<=10?80:n<=15?85:n<=22?90:95;
- return{n,test:forTest,title:t[0],topic:(forTest==='gat'?'GAT: ':forTest==='saat'?'SAAT: ':'STEP English: ')+t[1],diff,pass,lesson:t[2]}})}
+ return{n,test:forTest,title:topic,topic:(forTest==='gat'?'GAT: ':forTest==='saat'?'SAAT: ':'STEP English: ')+topic,diff,pass,lesson:''}})}
 let currentLevel=null;
 function account(){try{return JSON.parse(localStorage.getItem('etec_account')||'null')}catch(e){return null}}
 function userKey(){const a=account();return a?a.email:'guest'}
@@ -447,10 +459,13 @@ function longLesson(L){
  const intro='<p>Welcome to this lesson. Today we study <b>'+T+'</b> properly, step by step, the way a teacher teaches in class. Do not rush. Read every example, cover the answer, try it yourself, then check. That is how marks are earned in GAT, SAAT and STEP.</p>'
  +'<p>First, understand what the exam is really testing. It is not testing memory alone. It tests whether you can read carefully, choose the right rule, and apply it without mistakes under time pressure. Every question in this topic can be solved with the basics in this lesson if you stay calm and work in order.</p>'
  +'<p><b>How to use this lesson:</b> 1) Read the basics. 2) Study each worked example. 3) Redo each example without looking. 4) Read the common mistakes. 5) Then start the level test. If you score below the pass mark, come back to the examples you missed, not the whole lesson.</p>';
- const basics='<p><b>The golden method for every question:</b> Step 1 - Read the question twice. Step 2 - Underline what is given and what is asked. Step 3 - Name the rule. Step 4 - Solve in small steps, writing each line. Step 5 - Check: does the answer make sense? Is the size reasonable? Did you answer what was asked, not something else?</p>'
+ let basics='<p><b>The golden method for every question:</b> Step 1 - Read the question twice. Step 2 - Underline what is given and what is asked. Step 3 - Name the rule. Step 4 - Solve in small steps, writing each line. Step 5 - Check: does the answer make sense? Is the size reasonable? Did you answer what was asked, not something else?</p>'
  +'<p><b>Math basics you must own:</b> percentages (percent of a number = number x percent / 100; percentage change = change / original x 100), ratios (divide both sides by the same number to simplify), averages (sum divided by count; if average and count are known, sum = average x count), speed (distance = speed x time), area (rectangle length x width, triangle base x height / 2, circle pi x r squared), and algebra (do the same operation to both sides; collect x terms first, then isolate x).</p>'
  +'<p><b>Science basics for SAAT:</b> Biology - mitochondria make energy, nucleus controls the cell, photosynthesis makes glucose and oxygen from carbon dioxide, water and sunlight. Chemistry - pH 7 is neutral, below 7 acid, above 7 base; atoms gain or lose electrons to become ions. Physics - force = mass x acceleration, speed = distance / time, energy cannot be created or destroyed, only changed in form.</p>'
  +'<p><b>Verbal and English basics:</b> Analogy questions test relationships: part to whole, tool to use, cause to effect, degree. Sentence completion tests logic words: however shows contrast, therefore shows result, moreover adds information. Grammar: subject and verb must agree, tense must stay consistent, passive voice uses be + past participle. Reading: read the questions first, then hunt for answers in the passage; the answer is in the text, not in your opinion.</p>';
+ if(L.test==='saat')basics=basics.replace(/<p><b>Verbal and English basics:<\/b>[^<]*<\/p>/,'');
+ if(L.test==='step')basics=basics.replace(/<p><b>Math basics[^<]*<\/p>/,'').replace(/<p><b>Science basics[^<]*<\/p>/,'');
+ if(L.test==='gat')basics=basics.replace(/<p><b>Science basics[^<]*<\/p>/,'');
  const ex1='<p><b>Example 1 - Percentage (GAT and SAAT style).</b> A phone costs 1,200 riyals. It is discounted by 25%. What is the new price?</p>'
  +'<p>Solution: Step 1 - Discount amount = 1,200 x 25 / 100 = 300 riyals. Step 2 - New price = 1,200 - 300 = <b>900 riyals</b>. Faster method: paying 75% means 1,200 x 0.75 = 900. Check: 900 is three quarters of 1,200, correct. Trap: students who answer 300 forgot the question asks for the new price, not the discount.</p>'
  +'<p><b>Example 2 - Algebra.</b> If 5x - 15 = 40, find x.</p>'
@@ -501,7 +516,7 @@ function showLesson(n,play){const L=makeLevels(levelTest)[n-1];currentLevel=L;co
  <p class="small">Pass mark: <b>${L.pass}%</b> • 10 questions • ${L.diff==='easy'?'Simple':L.diff} difficulty • Certificate when you clear it</p>
  <div class="row"><button class="btn primary" id="startLevel" style="width:auto">Start level test</button><button class="btn" onclick="document.getElementById('lessonCard').classList.add('hidden')">Close lesson</button></div>`;
  c.scrollIntoView({behavior:'smooth'});
- $('startLevel').onclick=()=>{test=L.test;cat=L.test==='step'?'verbal':'all';diff=L.diff;count=10;mode='level';refresh();start()};}
+ $('startLevel').onclick=()=>{test=L.test;cat=L.test==='step'?'verbal':(L.test==='saat'?(L.n%2?'science':'quant'):(L.n%2?'quant':'verbal'));diff=L.diff;count=10;mode='level';refresh();start()};}
 
 let certData=null;
 function certHTML(d){const themes={teal:['#0f766e','#f5c542','#f7f3e8'],navy:['#123a6d','#d4af37','#f4f6fb'],maroon:['#7f1d2d','#e8c476','#faf3ec']};
@@ -526,9 +541,18 @@ function renderCert(){if(!certData)return;const cert=$('certCard');cert.classLis
  $('certName').oninput=e=>{certData.name=e.target.value||'Student';const keep=document.activeElement;
    cert.firstChild.outerHTML=certHTML(certData)}}
 window.setCertTheme=t=>{certData.theme=t;renderCert()};
-window.downloadCert=()=>{const w=window.open('','_blank');
- w.document.write('<html><head><title>Certificate</title><style>@page{size:A4 landscape;margin:12mm}body{margin:0}</style></head><body>'+certHTML(certData)+'</body></html>');
- w.document.close();setTimeout(()=>w.print(),400)};
+window.downloadCert=async()=>{if(!window.jspdf){await new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
+ const {jsPDF}=window.jspdf;const doc=new jsPDF({unit:'mm',format:'a4',orientation:'landscape'});const d=certData;
+ doc.setDrawColor(212,175,55);doc.setLineWidth(1.6);doc.rect(10,10,277,190);
+ doc.setDrawColor(15,118,110);doc.setLineWidth(.6);doc.rect(15,15,267,180);
+ doc.setTextColor(15,118,110);doc.setFont('helvetica','bold');doc.setFontSize(13);doc.text('ETEC PRACTICE',148,42,{align:'center'});
+ doc.setFont('times','bold');doc.setFontSize(30);doc.text('Certificate of Achievement',148,62,{align:'center'});
+ doc.setTextColor(28,43,38);doc.setFont('times','normal');doc.setFontSize(15);doc.text('This certificate is proudly presented to',148,84,{align:'center'});
+ doc.setFont('times','bold');doc.setFontSize(34);doc.text(d.name,148,106,{align:'center'});
+ doc.setFontSize(16);doc.text('for clearing '+d.testName+' Level '+d.level+' - '+d.title,148,126,{align:'center'});
+ doc.text('with a score of '+d.pct+'%',148,138,{align:'center'});
+ doc.setFontSize(12);doc.text(d.date,24,182);doc.text('Built by Ayynan',250,182);
+ doc.save('ETEC-Certificate-Level-'+d.level+'.pdf')};
 
 // certificate + level result hook: wrap finish
 const _finish=finish;
