@@ -86,8 +86,7 @@ body.dark .qbox{background:#1e293b;color:#e2e8f0}
 <header><div class="nav"><div class="mark">E</div><div><div class="brand">ETEC <span>Practice</span></div><div class="by">Built by Ayynan</div></div><div class="spacer"></div>
 <button class="btn" id="accountBtn">Sign in</button><button class="iconbtn" id="themeBtn" title="Theme">◐</button><button class="iconbtn" id="settingsBtn" title="Settings">⚙</button></div></header>
 <main style="padding-top:86px">
-<section id="home"><div class="card" id="dailyCard"><div class="row"><h2 style="margin:0">Daily Challenges</h2><span class="pill" id="dailyXpPill">Today: 0 XP</span></div>
-<p class="small">Earn <b>50 XP today</b> to gain today's streak. Challenges reset every day.</p><div id="dailyList"></div></div>
+<section id="home">
 <div class="hero"><div><span class="pill">Free • GAT • Scholastic • STEP</span><h1>Practice smart.<br><em>Pass with confidence.</em></h1>
 <p class="sub">Choose your test, set your time, answer real-style questions, review every mistake, and watch your progress grow — all free, on phone and laptop.</p>
 <div class="row"><button class="btn primary" onclick="document.getElementById('setup').scrollIntoView({behavior:'smooth'})">Start practice</button>
@@ -99,7 +98,8 @@ body.dark .qbox{background:#1e293b;color:#e2e8f0}
 
 
 
-<div class="row" style="margin:18px 0;gap:12px">
+<div class="card" id="dailyCard"><div class="row"><h2 style="margin:0">Daily Challenges</h2><span class="pill" id="dailyXpPill">Today: 0 XP</span></div>
+<p class="small">Earn <b>50 XP today</b> to gain today's streak. Challenges reset every day.</p><div id="dailyList"></div></div><div class="row" style="margin:18px 0;gap:12px">
 <button class="btn primary" id="catTests" style="flex:1;padding:18px;font-size:17px">Practice Tests</button>
 <button class="btn" id="catLevels" style="flex:1;padding:18px;font-size:17px">Adventure Levels</button></div>
 <div id="testsWrap"><div id="setup" class="card"><h2>1. Choose your test</h2><div class="grid" id="tests"></div>
