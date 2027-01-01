@@ -273,7 +273,7 @@ saat:['Scholastic','Scholastic Achievement','Math, science and English achieveme
 step:['STEP','STEP English','English grammar, vocabulary and usage.'],
 all:['All Tests','Mixed Practice','Questions mixed from every test.']};
 const CATS={all:'All sections',quant:'Quantitative / Math',verbal:'Verbal / English',science:'Science'};
-const TEST_CATS={gat:['all','quant','verbal'],saat:['all','quant','verbal','science'],step:['all','verbal'],all:['all','quant','verbal','science']};
+const TEST_CATS={gat:['all','quant','verbal'],saat:['all','quant','science'],step:['all','verbal'],all:['all','quant','verbal','science']};
 let S=JSON.parse(localStorage.getItem('etec_settings')||'{}');
 S={dark:false,timer:true,exp:true,sound:false,font:16,goal:10,count:10,...S};
 let test='gat',cat='all',diff='all',count=S.count,mode='practice';
@@ -318,8 +318,8 @@ function renderBoxes(){const el=$('qBoxes');if(!el)return;const pb=$('prevBtn');
   if(flags.has(i))b.classList.add('flag');else if(answers[i]!==undefined)b.classList.add('done');
   if(i===idx)b.classList.add('current');b.textContent=i+1;b.title='Question '+(i+1);
   b.onclick=()=>{idx=i;render()};el.appendChild(b)})}
-function render(){answered=false;const q=list[idx];$('qnum').textContent=`Question ${idx+1} of ${list.length}`;$('score').textContent=mode==='exam'?'Exam mode':'Score '+score;
- $('fill').style.width=(idx/list.length*100)+'%';$('qtag').textContent=TESTS[q.test][0]+' • '+(q.sub||CATS[q.cat]);$('qdiff').textContent=q.diff;
+function render(){answered=false;if(typeof renderBoxes==='function')renderBoxes();const q=list[idx];$('qnum').textContent=`Question ${idx+1} of ${list.length}`;$('score').textContent=mode==='exam'?'Exam mode':'Score '+score;
+ $('fill').style.width=(idx/list.length*100)+'%';$('qtag').textContent=TESTS[q.test][0]+' • '+(q.sub||(q.cat==='quant'?'Math':q.cat==='science'?'Science':q.test==='step'?'English Grammar':'Verbal'));$('qdiff').textContent=q.diff;
  $('flagBtn').textContent=flags.has(idx)?'Flagged':'Flag';$('qtext').textContent=q.q;$('exp').classList.add('hidden');$('next').classList.add('hidden');$('opts').innerHTML='';
  q.o.forEach((t,i)=>{const b=document.createElement('button');b.className='btn opt';b.innerHTML=`<span class="letter">${'ABCD'[i]}</span><span></span>`;b.lastChild.textContent=t;
  b.onclick=()=>choose(i,b);$('opts').appendChild(b)})}
@@ -447,8 +447,26 @@ function renderLevels(){const g=gameState();$('xpPill').textContent=g.xp+' XP';
   $('levelGrid').appendChild(d)});
  document.querySelectorAll('[data-lesson]').forEach(b=>b.onclick=()=>showLesson(+b.dataset.lesson));
  document.querySelectorAll('[data-play]').forEach(b=>b.onclick=()=>{showLesson(+b.dataset.play,true)});}
+
+function longLesson(L){
+ const subj=L.test==='saat'?'Scholastic SAAT (Math, Biology, Chemistry, Physics - no English)':L.test==='gat'?'GAT Qudrat (Math and Verbal)':'STEP (English only)';
+ const pages=[
+  ['Page 1 - What this lesson is about','This lesson is for '+subj+'. Topic: '+L.topic+'. '+L.lesson+' In the exam, questions on this topic test the basics first. If your basics are clear, the hard questions become only longer, not impossible. Read slowly, understand every line, and do not memorise answers - understand the method.'],
+  ['Page 2 - The core basics','Write the main rule in your own words before you start. Break every question into small parts: What is given? What is asked? Which rule connects them? Most mistakes happen because students jump to options before understanding the question. Underline numbers and key words. If a word is new, use the rest of the sentence to guess its meaning.'],
+  ['Page 3 - Worked examples (similar to exam, not the same)','Example 1: A simple version of this topic with small numbers or short sentences. Solve it step by step and say each step out loud. Example 2: The same idea, but one step harder - this is the level the exam loves. Example 3: A trap version, where one option looks right but breaks the rule. In the real test, always check the trap option last.'],
+  ['Page 4 - Common mistakes','1) Rushing and missing a word like NOT, except, or at least. 2) Using a formula from memory without checking units. 3) Choosing the first option that looks familiar. 4) Spending too long on one question - flag it, move on, come back. 5) Not checking your answer by estimating: does the size of the answer make sense?'],
+  ['Page 5 - Exam strategy and practice plan','Pass mark for this level is '+L.pass+'%. Strategy: answer easy questions first, flag hard ones, use the question boxes (green done, yellow flagged, white not done) to see what is left. Before the test, revise this lesson once, sleep well, and in the test keep about one minute per question. After the test, read every explanation for questions you got wrong - that is where real learning happens.']
+ ];
+ return pages.map(pg=>'<h3 style="margin:20px 0 6px">'+pg[0]+'</h3><p>'+pg[1]+'</p>').join('');
+}
+function printLesson(){const w=window.open('','_blank');const L=currentLevel;
+ w.document.write('<html><head><title>Lesson PDF</title><style>body{font-family:Georgia,serif;max-width:760px;margin:40px auto;padding:0 24px;line-height:1.85;color:#1c2b26}h1{font-size:26px}h3{margin-top:28px}</style></head><body>'+
+ '<h1>'+LEVEL_TEST_NAMES[L.test]+' - Level '+L.n+': '+L.title+'</h1><p><b>'+L.topic+'</b> | Pass mark '+L.pass+'% | Built by Ayynan - ETEC Practice</p>'+longLesson(L)+'</body></html>');
+ w.document.close();setTimeout(()=>w.print(),400)}
+
 function showLesson(n,play){const L=makeLevels(levelTest)[n-1];currentLevel=L;const c=$('lessonCard');c.classList.remove('hidden');
- c.innerHTML=`<div class="tag">LEVEL ${L.n} LESSON</div><h2>${L.title} — ${L.topic}</h2><p style="line-height:1.8">${L.lesson}</p>
+ c.innerHTML=`<div class="tag">LEVEL ${L.n} LESSON</div><h2>${L.title} — ${L.topic}</h2><div style="line-height:1.85;text-align:left">${longLesson(L)}</div>
+ <div class="row"><button class="btn" onclick="printLesson()">Download lesson PDF</button></div>
  <p class="small">Pass mark: <b>${L.pass}%</b> • 10 questions • ${L.diff==='easy'?'Simple':L.diff} difficulty • Certificate when you clear it</p>
  <div class="row"><button class="btn primary" id="startLevel" style="width:auto">Start level test</button><button class="btn" onclick="document.getElementById('lessonCard').classList.add('hidden')">Close lesson</button></div>`;
  c.scrollIntoView({behavior:'smooth'});
