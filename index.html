@@ -298,12 +298,36 @@ function renderLevels(){const g=gameState();$('xpPill').textContent=g.xp+' XP';
  document.querySelectorAll('[data-lesson]').forEach(b=>b.onclick=()=>showLesson(+b.dataset.lesson));
  document.querySelectorAll('[data-play]').forEach(b=>b.onclick=()=>{showLesson(+b.dataset.play,true)});}
 
+
+function topicGuide(t){const g={
+'Cell Biology':'Cells are the smallest living unit. Mitochondria release energy, nucleus controls activities with DNA, ribosomes make proteins, cell membrane controls entry. Plant cells also have chloroplasts and a cell wall.',
+'Human Body':'Systems work together: digestive breaks food, circulatory carries oxygen and nutrients, respiratory exchanges gases, nervous sends signals fast, endocrine uses hormones slowly.',
+'Genetics':'DNA carries instructions in genes. Dominant traits show with one copy, recessive need two. Use a Punnett square to predict offspring ratios.',
+'Ecology':'Producers make food, consumers eat, decomposers recycle. Energy decreases at each food-chain level, so top predators are fewest.',
+'Atomic Structure':'Protons decide the element, neutrons add mass, electrons decide reactions. Atomic number = protons; mass number = protons + neutrons.',
+'Periodic Table':'Groups (columns) share properties, periods (rows) add electron shells. Metals left, non-metals right, noble gases far right and unreactive.',
+'Chemical Bonds':'Ionic bonds transfer electrons (metal + non-metal), covalent share electrons (non-metal + non-metal), metallic bonds are a sea of electrons.',
+'Acids and Bases':'Acids pH below 7, bases above 7, neutral 7. Acid + base gives salt + water (neutralisation). Indicators change colour with pH.',
+'Algebra':'Letters stand for unknown numbers. Collect like terms, expand brackets carefully, keep both sides balanced when solving.',
+'Equations':'Undo operations in reverse order: addition/subtraction first, then multiplication/division. Always substitute back to check.',
+'Geometry':'Draw the shape, label known sides and angles. Triangle angles sum 180, straight line 180, around a point 360.',
+'Statistics':'Mean = sum/count, median = middle value, mode = most frequent, range = largest - smallest. Outliers pull the mean most.',
+'Forces and Motion':'Force = mass x acceleration. Balanced forces mean no change in motion; unbalanced force causes acceleration in its direction.',
+'Energy':'Energy is transferred, never created or destroyed. Kinetic depends on mass and speed squared; potential depends on height.',
+'Electricity':'Voltage pushes current, resistance opposes it: V = I x R. Series circuits share current; parallel share voltage.',
+'Waves and Light':'Wave speed = frequency x wavelength. Light reflects angle in = angle out, refracts when changing medium.',
+'Analogy':'Name the relationship in the first pair, then find the same relationship. Types: tool-use, part-whole, cause-effect, worker-place.',
+'Grammar Basics':'Subject + verb must agree. Find the real subject, ignore words between subject and verb.',
+'Reading Comprehension':'Read questions first, locate keywords in passage, answer from text not opinion. Main idea is what whole passage is about.',
+'Vocabulary in Context':'Use surrounding words to guess meaning, check if your guess fits the sentence grammar and sense.'};
+ for(const k in g)if(t.includes(k))return g[k];
+ return 'This lesson teaches '+t+' step by step: first the core idea, then the method, then worked examples similar to exam questions, then common traps and a practice plan. Master the method, not memorised answers.'}
 function longLesson(L){
  const T=L.topic;
  const intro='<p>Welcome to this lesson. Today we study <b>'+T+'</b> properly, step by step, the way a teacher teaches in class. Do not rush. Read every example, cover the answer, try it yourself, then check. That is how marks are earned in GAT, SAAT and STEP.</p>'
  +'<p>First, understand what the exam is really testing. It is not testing memory alone. It tests whether you can read carefully, choose the right rule, and apply it without mistakes under time pressure. Every question in this topic can be solved with the basics in this lesson if you stay calm and work in order.</p>'
  +'<p><b>How to use this lesson:</b> 1) Read the basics. 2) Study each worked example. 3) Redo each example without looking. 4) Read the common mistakes. 5) Then start the level test. If you score below the pass mark, come back to the examples you missed, not the whole lesson.</p>';
- let basics='<p><b>The golden method for every question:</b> Step 1 - Read the question twice. Step 2 - Underline what is given and what is asked. Step 3 - Name the rule. Step 4 - Solve in small steps, writing each line. Step 5 - Check: does the answer make sense? Is the size reasonable? Did you answer what was asked, not something else?</p>'
+ let basics=`<p><b>About this topic - ${L.title}:</b> ${topicGuide(L.title)}</p>`+'<p><b>The golden method for every question:</b> Step 1 - Read the question twice. Step 2 - Underline what is given and what is asked. Step 3 - Name the rule. Step 4 - Solve in small steps, writing each line. Step 5 - Check: does the answer make sense? Is the size reasonable? Did you answer what was asked, not something else?</p>'
  +'<p><b>Math basics you must own:</b> percentages (percent of a number = number x percent / 100; percentage change = change / original x 100), ratios (divide both sides by the same number to simplify), averages (sum divided by count; if average and count are known, sum = average x count), speed (distance = speed x time), area (rectangle length x width, triangle base x height / 2, circle pi x r squared), and algebra (do the same operation to both sides; collect x terms first, then isolate x).</p>'
  +'<p><b>Science basics for SAAT:</b> Biology - mitochondria make energy, nucleus controls the cell, photosynthesis makes glucose and oxygen from carbon dioxide, water and sunlight. Chemistry - pH 7 is neutral, below 7 acid, above 7 base; atoms gain or lose electrons to become ions. Physics - force = mass x acceleration, speed = distance / time, energy cannot be created or destroyed, only changed in form.</p>'
  +'<p><b>Verbal and English basics:</b> Analogy questions test relationships: part to whole, tool to use, cause to effect, degree. Sentence completion tests logic words: however shows contrast, therefore shows result, moreover adds information. Grammar: subject and verb must agree, tense must stay consistent, passive voice uses be + past participle. Reading: read the questions first, then hunt for answers in the passage; the answer is in the text, not in your opinion.</p>';
