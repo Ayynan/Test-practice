@@ -30,7 +30,7 @@ label{font-weight:750;display:block;margin:18px 0 9px}select,input[type=range]{w
 .opt .letter{width:34px;height:34px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-weight:900;flex:none}
 .opt.correct{border-color:var(--good);background:color-mix(in srgb,var(--good) 12%,var(--surface))}.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--surface))}
 .exp{background:var(--soft);border-radius:16px;padding:16px;line-height:1.65}
-.drawer{position:fixed;inset:0;background:rgba(10,25,21,.45);z-index:40}.panel{position:absolute;right:0;top:0;height:100%;width:min(380px,92vw);background:var(--surface);padding:96px 24px 24px;overflow:auto}
+.drawer{position:fixed;inset:0;background:rgba(10,25,21,.45);z-index:40}.panel{position:absolute;right:0;top:0;height:100%;width:min(380px,92vw);background:var(--surface);padding:96px 26px 26px;overflow:auto;box-shadow:-18px 0 40px rgba(0,0,0,.18);border-radius:24px 0 0 24px}
 .switch{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
 .switch input[type=checkbox]{appearance:none;-webkit-appearance:none;width:52px;height:30px;border-radius:999px;background:#cbd5d1;position:relative;cursor:pointer;transition:.25s;flex:none;margin:0}
 .switch input[type=checkbox]::after{content:'';position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.25);transition:.25s}
@@ -162,9 +162,9 @@ body.dark .qbox{background:#1e293b;color:#e2e8f0}
 <label>Email</label><input id="authEmail" type="email" style="width:100%;padding:13px;border-radius:14px;border:1px solid var(--line)" placeholder="you@example.com">
 <label>Password</label><input id="authPass" type="password" style="width:100%;padding:13px;border-radius:14px;border:1px solid var(--line)" placeholder="Password">
 <p class="small" id="authMsg"></p>
-<button class="btn" id="authGoogle" style="width:100%;background:#fff;color:#17332e;font-weight:800">Continue with Google</button>
+<button class="btn" id="authGoogle" style="width:100%;background:#fff;color:#17332e;font-weight:800;border:1.5px solid var(--line)"><span style="display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#fff;border:1px solid #ddd;font-weight:900;color:#4285f4;margin-right:8px">G</span>Continue with Google</button><p class="small" style="text-align:center;margin:12px 0">or sign in with email</p>
 <button class="btn primary" id="authGo" style="width:100%;margin-top:10px">Sign in</button>
-<div class="row" style="margin-top:12px"><button class="btn" id="authGuest">Continue as Guest</button><button class="btn" id="authForgot">Forgot password?</button></div>
+<button id="authForgot" style="background:none;border:0;color:var(--teal);font-weight:700;cursor:pointer;padding:10px 0;text-align:left">Forgot password?</button><button class="btn" id="authGuest" style="width:100%;margin-top:6px">Continue as Guest</button>
 <div class="row" style="margin-top:12px"><button class="btn" id="authToggle">Create account</button></div></div><div id="authSigned" class="hidden"><p class="small" id="authWho"></p><button class="btn primary" id="authOut" style="width:100%">Sign out</button></div>
 </div></div>
 <script>
