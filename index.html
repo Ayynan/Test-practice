@@ -253,7 +253,7 @@ for(let i=0;i<n;i++){let q,ans,exp;const name=names[rnd(0,names.length-1)],item=
   else if(type===6){let a=rnd(5,20),b=rnd(5,20);ans=2*(a+b);q=`Perimeter of rectangle ${a} by ${b} is?`;exp=`2 × (${a} + ${b}) = ${ans}.`}
   else if(type===7){let x=rnd(4,20);ans=x*x-1;q=`If x = ${x}, what is x² − 1?`;exp=`${x}² = ${x*x}. − 1 = ${ans}.`}
   else if(type===8){let p=rnd(5,40)*5;ans=p*120/100;q=`Price ${p} riyals increases by 20%. New price?`;exp=`20% of ${p} = ${p/5}. New = ${ans}.`}
-  else if(type===9){let a=rnd(3,12),b=rnd(3,12),c=rnd(3,12);ans=a+b+c;q=`Average of three numbers is ${Math.round((a+b+c)/3)} approx. Their sum if numbers are ${a*3}, ${b*3}, ${c*3} divided by 3 is?`;exp=`(${a*3}+${b*3}+${c*3}) ÷ 3 = ${ans}.`}
+  else if(type===9){let a=rnd(24,96),b=rnd(24,96),c=rnd(24,96);while((a+b+c)%3)a++;ans=(a+b+c)/3;q=`Average of ${a}, ${b} and ${c} is?`;exp=`Sum = ${a+b+c}. ${a+b+c} ÷ 3 = ${ans}.`}
   else if(type===10){let t=rnd(2,6),ans=rnd(20,90),s=ans*t;q=`Travel ${s} km in ${t} hours. Speed km/h?`;exp=`${s} ÷ ${t} = ${ans}.`}
   else{let a=rnd(7,25),b=rnd(7,25);ans=(a+b)*(a-b);q=`What is (${a} + ${b}) × (${a} − ${b})?`;exp=`${a+b} × ${a-b} = ${ans}.`}}
  let oo=opts(ans,diff==='hard'?24:12);out.push({test:forTest||'gat',cat:'quant',diff,q,o:oo.o,a:oo.a,e:exp,id:'g'+(forTest||'gat')+diff+q})}
