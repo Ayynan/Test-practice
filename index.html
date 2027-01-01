@@ -587,7 +587,7 @@ async function syncDown(uid){if(!fbDb)return;try{const s=await fbDb.doc('users/'
  else await syncUp();}catch(e){}
  renderLevels();progress()}
 const _saveGame=saveGame;saveGame=function(g){_saveGame(g);syncUp()};
-$('accountBtn').onclick=()=>$('authDrawer').classList.toggle('hidden');
+$('accountBtn').onclick=()=>{const d=$('authDrawer');d.classList.toggle('hidden');document.body.style.overflow=d.classList.contains('hidden')?'':'hidden'};
 $('closeAuth').onclick=()=>$('authDrawer').classList.add('hidden');$('authDrawer').addEventListener('click',e=>{if(e.target.id==='authDrawer')$('authDrawer').classList.add('hidden')});document.addEventListener('keydown',e=>{if(e.key==='Escape')$('authDrawer').classList.add('hidden')});
 $('authToggle').onclick=()=>{authMode=authMode==='in'?'up':'in';$('authTitle').textContent=authMode==='in'?'Sign in':'Create account';$('authGo').textContent=authMode==='in'?'Sign in':'Create account';$('authToggle').textContent=authMode==='in'?'Create account':'I have an account';$('authName').classList.toggle('hidden',authMode==='in');$('authNameLabel').classList.toggle('hidden',authMode==='in');$('authForgot').classList.toggle('hidden',authMode!=='in');$('authMsg').textContent=''};
 function authErr(e){$('authMsg').textContent=({'auth/invalid-credential':'Wrong email or password.','auth/email-already-in-use':'Account already exists. Sign in instead.','auth/weak-password':'Password should be at least 6 characters.','auth/invalid-email':'Enter a correct email.','auth/popup-closed-by-user':'Google sign-in was closed.'}[e.code])||e.message}
