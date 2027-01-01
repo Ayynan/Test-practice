@@ -216,14 +216,14 @@ function genMath(diff,n,forTest){let out=[];const names=['Ali','Sara','Omar','No
 const items=['notebooks','pens','books','apples','tickets','chairs','phones','bottles'];
 for(let i=0;i<n;i++){let q,ans,exp;const name=names[rnd(0,names.length-1)],item=items[rnd(0,items.length-1)];const typeSet=forTest==='saat'?[2,3,5,7,8,11]:[0,1,4,6,9,10];const type=typeSet[i%typeSet.length];
  if(diff==='easy'){
-  if(type===0){let a=rnd(7,89),b=rnd(6,67);ans=a+b;q=`What is ${a} + ${b}?`;exp=`${a} + ${b} = ${ans}.`}
-  else if(type===1){let a=rnd(20,99),b=rnd(3,19);ans=a-b;q=`What is ${a} − ${b}?`;exp=`${a} − ${b} = ${ans}.`}
-  else if(type===2){let a=rnd(3,12),b=rnd(3,12);ans=a*b;q=`What is ${a} × ${b}?`;exp=`${a} × ${b} = ${ans}.`}
+  if(type===0){let a=rnd(137,989),b=rnd(86,767);ans=a+b;q=`What is ${a} + ${b}?`;exp=`${a} + ${b} = ${ans}.`}
+  else if(type===1){let a=rnd(320,999),b=rnd(87,289);ans=a-b;q=`What is ${a} − ${b}?`;exp=`${a} − ${b} = ${ans}.`}
+  else if(type===2){let a=rnd(13,48),b=rnd(7,29);ans=a*b;q=`What is ${a} × ${b}?`;exp=`${a} × ${b} = ${ans}.`}
   else if(type===3){let b=rnd(3,12);ans=rnd(3,15);q=`What is ${b*ans} ÷ ${b}?`;exp=`${b} × ${ans} = ${b*ans}, so answer is ${ans}.`}
   else if(type===4){let a=rnd(2,9),s=rnd(2,7);ans=a+4*s;q=`Next number? ${a}, ${a+s}, ${a+2*s}, ${a+3*s}, ?`;exp=`Add ${s} each time. Next is ${ans}.`}
   else if(type===5){let a=rnd(3,15),b=rnd(2,9);ans=a*b;q=`${name} buys ${b} ${item} for ${a} riyals each. Total cost?`;exp=`${a} × ${b} = ${ans} riyals.`}
-  else if(type===6){let a=rnd(4,30);ans=a*2;q=`Double of ${a} is?`;exp=`${a} × 2 = ${ans}.`}
-  else if(type===7){let a=rnd(3,20)*2;ans=a/2;q=`Half of ${a} is?`;exp=`${a} ÷ 2 = ${ans}.`}
+  else if(type===6){let a=rnd(17,95),b=rnd(6,28);ans=a*b-a;q=`What is ${a} × ${b} − ${a}?`;exp=`${a} × (${b} − 1) = ${ans}.`}
+  else if(type===7){let a=rnd(12,60),b=rnd(3,15);ans=a*b/2;q=`Area of a triangle with base ${a} and height ${b}?`;exp=`(${a} × ${b}) ÷ 2 = ${ans}.`}
   else if(type===8){let a=rnd(3,15);ans=a*a;q=`What is ${a} squared (${a}²)?`;exp=`${a} × ${a} = ${ans}.`}
   else if(type===9){let a=rnd(10,60),b=rnd(5,40);ans=a+b;q=`${name} has ${a} riyals and earns ${b} more. How much now?`;exp=`${a} + ${b} = ${ans}.`}
   else if(type===10){let a=rnd(5,25);ans=a*10;q=`What is ${a} × 10?`;exp=`${a} × 10 = ${ans}.`}
@@ -428,7 +428,7 @@ const LEVEL_TOPICS=[
 let levelTest='gat';
 const LEVEL_TEST_NAMES={gat:'GAT Qudrat',saat:'Scholastic SAAT',step:'STEP English'};
 function makeLevels(forTest){return LEVEL_TOPICS.map((t,i)=>{const n=i+1;
- const diff=n<=8?'easy':n<=18?'medium':'hard';
+ const diff=n<=6?'medium':'hard';
  const pass=n<=3?70:n<=6?75:n<=10?80:n<=15?85:n<=22?90:95;
  return{n,test:forTest,title:t[0],topic:(forTest==='gat'?'GAT: ':forTest==='saat'?'SAAT: ':'STEP English: ')+t[1],diff,pass,lesson:t[2]}})}
 let currentLevel=null;
@@ -451,16 +451,16 @@ function renderLevels(){const g=gameState();$('xpPill').textContent=g.xp+' XP';
 function longLesson(L){
  const subj=L.test==='saat'?'Scholastic SAAT (Math, Biology, Chemistry, Physics - no English)':L.test==='gat'?'GAT Qudrat (Math and Verbal)':'STEP (English only)';
  const pages=[
-  ['Page 1 - What this lesson is about','This lesson is for '+subj+'. Topic: '+L.topic+'. '+L.lesson+' In the exam, questions on this topic test the basics first. If your basics are clear, the hard questions become only longer, not impossible. Read slowly, understand every line, and do not memorise answers - understand the method.'],
-  ['Page 2 - The core basics','Write the main rule in your own words before you start. Break every question into small parts: What is given? What is asked? Which rule connects them? Most mistakes happen because students jump to options before understanding the question. Underline numbers and key words. If a word is new, use the rest of the sentence to guess its meaning.'],
-  ['Page 3 - Worked examples (similar to exam, not the same)','Example 1: A simple version of this topic with small numbers or short sentences. Solve it step by step and say each step out loud. Example 2: The same idea, but one step harder - this is the level the exam loves. Example 3: A trap version, where one option looks right but breaks the rule. In the real test, always check the trap option last.'],
-  ['Page 4 - Common mistakes','1) Rushing and missing a word like NOT, except, or at least. 2) Using a formula from memory without checking units. 3) Choosing the first option that looks familiar. 4) Spending too long on one question - flag it, move on, come back. 5) Not checking your answer by estimating: does the size of the answer make sense?'],
-  ['Page 5 - Exam strategy and practice plan','Pass mark for this level is '+L.pass+'%. Strategy: answer easy questions first, flag hard ones, use the question boxes (green done, yellow flagged, white not done) to see what is left. Before the test, revise this lesson once, sleep well, and in the test keep about one minute per question. After the test, read every explanation for questions you got wrong - that is where real learning happens.']
+  ['Introduction','This lesson is for '+subj+'. Topic: '+L.topic+'. '+L.lesson+' In the exam, questions on this topic test the basics first. If your basics are clear, the hard questions become only longer, not impossible. Read slowly, understand every line, and do not memorise answers - understand the method.'],
+  ['The Core Basics','Write the main rule in your own words before you start. Break every question into small parts: What is given? What is asked? Which rule connects them? Most mistakes happen because students jump to options before understanding the question. Underline numbers and key words. If a word is new, use the rest of the sentence to guess its meaning.'],
+  ['Worked Examples','Work through each example slowly, step by step, and say every step out loud. Then try the same method with bigger numbers and longer sentences, the way the exam asks. Watch for the trap option: one choice often looks right but breaks the rule. Always check that option last before you decide.'],
+  ['Common Mistakes','1) Rushing and missing a word like NOT, except, or at least. 2) Using a formula from memory without checking units. 3) Choosing the first option that looks familiar. 4) Spending too long on one question - flag it, move on, come back. 5) Not checking your answer by estimating: does the size of the answer make sense?'],
+  ['Exam Strategy and Practice Plan','Pass mark for this level is '+L.pass+'%. Strategy: answer easy questions first, flag hard ones, use the question boxes (green done, yellow flagged, white not done) to see what is left. Before the test, revise this lesson once, sleep well, and in the test keep about one minute per question. After the test, read every explanation for questions you got wrong - that is where real learning happens.']
  ];
- return pages.map(pg=>'<h3 style="margin:20px 0 6px">'+pg[0]+'</h3><p>'+pg[1]+'</p>').join('');
+ return pages.map(pg=>'<section class="lessonPage"><h3 style="margin:20px 0 6px">'+pg[0]+'</h3><p>'+pg[1]+'</p></section>').join('');
 }
 function printLesson(){const w=window.open('','_blank');const L=currentLevel;
- w.document.write('<html><head><title>Lesson PDF</title><style>body{font-family:Georgia,serif;max-width:760px;margin:40px auto;padding:0 24px;line-height:1.85;color:#1c2b26}h1{font-size:26px}h3{margin-top:28px}</style></head><body>'+
+ w.document.write('<html><head><title>Lesson PDF</title><style>@page{size:A4;margin:18mm}body{font-family:Georgia,serif;line-height:1.9;color:#1c2b26;font-size:13pt}h1{font-size:24pt}h3{font-size:16pt;margin-top:0}.lessonPage{page-break-after:always;min-height:235mm}.lessonPage:last-child{page-break-after:auto}</style></head><body>'+
  '<h1>'+LEVEL_TEST_NAMES[L.test]+' - Level '+L.n+': '+L.title+'</h1><p><b>'+L.topic+'</b> | Pass mark '+L.pass+'% | Built by Ayynan - ETEC Practice</p>'+longLesson(L)+'</body></html>');
  w.document.close();setTimeout(()=>w.print(),400)}
 
