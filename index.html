@@ -5,7 +5,7 @@
 :root{--bg:#f6f1e7;--surface:#fffdf8;--ink:#17332e;--muted:#6b7a72;--line:#e5dcc8;--brand:#0f766e;--brand2:#14b8a6;--gold:#d9a441;--soft:#e6f2ee;--bad:#dc2626;--good:#15803d;--fs:16px}
 body.dark{--bg:#0c1714;--surface:#13211d;--ink:#eef7f2;--muted:#9db3a8;--line:#244239;--soft:#17332c}
 *{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(900px 500px at 85% -10%,rgba(20,184,166,.22),transparent),radial-gradient(700px 420px at -10% 10%,rgba(217,164,65,.20),transparent),var(--bg);color:var(--ink);font-size:var(--fs)}
-header{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 86%,transparent);border-bottom:1px solid var(--line)}
+header{position:fixed;top:0;left:0;right:0;z-index:50;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 86%,transparent);border-bottom:1px solid var(--line)}
 .nav{max-width:1080px;margin:auto;padding:14px 18px;display:flex;align-items:center;gap:14px}
 .mark{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;display:grid;place-items:center;font-weight:900;font-size:22px;box-shadow:0 10px 24px rgba(15,118,110,.28)}
 .brand{font-weight:900;letter-spacing:-.02em;font-size:20px}.brand span{color:var(--brand)}.by{color:var(--muted);font-size:12px}
@@ -85,7 +85,7 @@ body.dark .qbox{background:#1e293b;color:#e2e8f0}
 </style></head><body>
 <header><div class="nav"><div class="mark">E</div><div><div class="brand">ETEC <span>Practice</span></div><div class="by">Built by Ayynan</div></div><div class="spacer"></div>
 <button class="btn" id="accountBtn">Sign in</button><button class="iconbtn" id="themeBtn" title="Theme">◐</button><button class="iconbtn" id="settingsBtn" title="Settings">⚙</button></div></header>
-<main>
+<main style="padding-top:86px">
 <section id="home">
 <div class="hero"><div><span class="pill">Free • GAT • Scholastic • STEP</span><h1>Practice smart.<br><em>Pass with confidence.</em></h1>
 <p class="sub">Choose your test, set your time, answer real-style questions, review every mistake, and watch your progress grow — all free, on phone and laptop.</p>
@@ -96,20 +96,23 @@ body.dark .qbox{background:#1e293b;color:#e2e8f0}
 <p class="small" id="goalText"></p><div class="bar"><i id="goalBar"></i></div></div></div>
 
 
-<div class="card" id="levelsCard"><div class="row"><h2 style="margin:0">Adventure Levels</h2><span class="pill" id="xpPill">0 XP</span><span class="pill" id="streakPill">Streak 0 days</span></div>
-<p class="small">Read the lesson first, then take the level test. Clear a level to unlock the next one and earn a certificate with your name. Lower levels are fun and easy to start; upper levels need 90–95% to clear.</p>
-<div class="row" id="levelTestBtns" style="margin:14px 0"></div><div class="grid" id="levelGrid"></div></div>
+
+
 <div class="card" id="dailyCard"><div class="row"><h2 style="margin:0">Daily Challenges</h2><span class="pill" id="dailyXpPill">Today: 0 XP</span></div>
-<p class="small">Earn <b>50 XP today</b> to gain today's streak. Challenges reset every day.</p><div id="dailyList"></div></div>
-<div class="card hidden" id="lessonCard"></div>
-<div id="setup" class="card"><h2>1. Choose your test</h2><div class="grid" id="tests"></div>
+<p class="small">Earn <b>50 XP today</b> to gain today's streak. Challenges reset every day.</p><div id="dailyList"></div></div><div class="row" style="margin:18px 0;gap:12px">
+<button class="btn primary" id="catTests" style="flex:1;padding:18px;font-size:17px">Practice Tests</button>
+<button class="btn" id="catLevels" style="flex:1;padding:18px;font-size:17px">Adventure Levels</button></div>
+<div id="testsWrap"><div id="setup" class="card"><h2>1. Choose your test</h2><div class="grid" id="tests"></div>
 <h2 style="margin-top:28px">2. Set up your practice</h2>
 <label>Section</label><div class="row" id="cats"></div>
 <label>Difficulty</label><div class="row" id="diffs"></div>
 <label>Number of questions</label><div class="row" id="counts"></div>
 <label>Mode</label><div class="row" id="modes"></div>
 <p class="small" id="setupInfo"></p>
-<button class="btn primary" id="start">Start now</button></div>
+<button class="btn primary" id="start">Start now</button></div></div><div id="levelsWrap" class="hidden"><div class="card" id="levelsCard"><div class="row"><h2 style="margin:0">Adventure Levels</h2><span class="pill" id="xpPill">0 XP</span><span class="pill" id="streakPill">Streak 0 days</span></div>
+<p class="small">Read the lesson first, then take the level test. Clear a level to unlock the next one and earn a certificate with your name. Lower levels are fun and easy to start; upper levels need 90–95% to clear.</p>
+<div class="row" id="levelTestBtns" style="margin:14px 0"></div><div class="grid" id="levelGrid"></div></div></div><div class="card hidden" id="lessonCard"></div>
+
 
 <div class="grid">
 <div class="card"><div class="tag">LEARN</div><h3>Explanations</h3><p class="small">Every answer explained in simple English, so mistakes become lessons.</p></div>
@@ -603,4 +606,8 @@ progress=function(){_progress();const days=JSON.parse(localStorage.getItem('etec
 renderDaily();
 
 applyS();refresh();renderLevels();renderDaily();
+$('catTests').onclick=()=>{$('testsWrap').classList.remove('hidden');$('levelsWrap').classList.add('hidden');
+ $('catTests').classList.add('primary');$('catLevels').classList.remove('primary')};
+$('catLevels').onclick=()=>{$('levelsWrap').classList.remove('hidden');$('testsWrap').classList.add('hidden');
+ $('catLevels').classList.add('primary');$('catTests').classList.remove('primary');renderLevels()};
 </script><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js")</script></body></html>
