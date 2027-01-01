@@ -474,10 +474,26 @@ function longLesson(L){
  const pages=[['Introduction',intro],['The Core Basics',basics],['Worked Examples - Part One',ex1],['Worked Examples - Part Two',ex2],['Common Mistakes and Practice Plan',mistakes]];
  return pages.map(pg=>'<section class="lessonPage"><h3 style="margin:20px 0 6px">'+pg[0]+'</h3>'+pg[1]+'</section>').join('');
 }
-function printLesson(){const w=window.open('','_blank');const L=currentLevel;
- w.document.write('<html><head><title>Lesson PDF</title><style>@page{size:A4;margin:18mm}body{font-family:Georgia,serif;line-height:1.9;color:#1c2b26;font-size:13pt}h1{font-size:24pt}h3{font-size:16pt;margin-top:0}.lessonPage{page-break-after:always;min-height:235mm}.lessonPage:last-child{page-break-after:auto}</style></head><body>'+
- '<h1>'+LEVEL_TEST_NAMES[L.test]+' - Level '+L.n+': '+L.title+'</h1><p><b>'+L.topic+'</b> | Pass mark '+L.pass+'% | Built by Ayynan - ETEC Practice</p>'+longLesson(L)+'</body></html>');
- w.document.close();setTimeout(()=>w.print(),400)}
+async function printLesson(){const L=currentLevel;
+ if(!window.jspdf){await new Promise((res,rej)=>{const s=document.createElement('script');
+  s.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
+ const {jsPDF}=window.jspdf;const doc=new jsPDF({unit:'mm',format:'a4'});
+ const tmp=document.createElement('div');tmp.innerHTML=longLesson(L);
+ const sections=[...tmp.querySelectorAll('.lessonPage')];
+ sections.forEach((sec,i)=>{if(i>0)doc.addPage();
+  doc.setFillColor(15,118,110);doc.rect(0,0,210,22,'F');
+  doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(13);
+  doc.text('ETEC Practice - '+LEVEL_TEST_NAMES[L.test]+' Level '+L.n,14,14);
+  doc.setTextColor(28,43,38);doc.setFontSize(17);
+  doc.text(sec.querySelector('h3').textContent,14,34);
+  doc.setFont('times','normal');doc.setFontSize(12.5);
+  let y=46;sec.querySelectorAll('p').forEach(par=>{
+   const lines=doc.splitTextToSize(par.textContent,182);
+   lines.forEach(line=>{if(y>278){doc.addPage();y=20}doc.text(line,14,y);y+=7});y+=4});
+  doc.setFontSize(10);doc.setTextColor(120,120,120);
+  doc.text('Built by Ayynan - ETEC Practice',14,290)});
+ doc.save(LEVEL_TEST_NAMES[L.test]+'-Level-'+L.n+'-Lesson.pdf')}
+
 
 function showLesson(n,play){const L=makeLevels(levelTest)[n-1];currentLevel=L;const c=$('lessonCard');c.classList.remove('hidden');
  c.innerHTML=`<div class="tag">LEVEL ${L.n} LESSON</div><h2>${L.title} — ${L.topic}</h2><div style="line-height:1.85;text-align:left">${longLesson(L)}</div>
