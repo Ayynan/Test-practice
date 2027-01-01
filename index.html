@@ -102,7 +102,6 @@ body.dark .qbox{background:#1e293b;color:#e2e8f0}
 <div class="card" id="dailyCard"><div class="row"><h2 style="margin:0">Daily Challenges</h2><span class="pill" id="dailyXpPill">Today: 0 XP</span></div>
 <p class="small">Earn <b>50 XP today</b> to gain today's streak. Challenges reset every day.</p><div id="dailyList"></div></div>
 <div class="card hidden" id="lessonCard"></div>
-<div class="card hidden" id="certCard" style="text-align:center;border:3px solid var(--gold)"></div>
 <div id="setup" class="card"><h2>1. Choose your test</h2><div class="grid" id="tests"></div>
 <h2 style="margin-top:28px">2. Set up your practice</h2>
 <label>Section</label><div class="row" id="cats"></div>
@@ -145,7 +144,7 @@ body.dark .qbox{background:#1e293b;color:#e2e8f0}
 <div class="scorebig" id="final"></div><p class="sub" style="margin:auto" id="msg"></p><p class="small" id="detail"></p>
 <div class="row" style="justify-content:center;margin-top:18px"><button class="btn primary" id="again">Practice again</button>
 <button class="btn" id="reviewBtn">Review answers</button><button class="btn" id="shareBtn">Copy result</button><button class="btn" id="homeBtn">Home</button></div></div>
-<div id="review" class="hidden"></div></section>
+<div id="certCard" class="hidden" style="margin-top:18px"></div><div id="review" class="hidden"></div></section>
 
 <section id="listView" class="hidden"><div class="card"><div class="row"><h2 id="listTitle" style="margin:0"></h2><div class="spacer"></div><button class="btn" id="listHome">Home</button></div><div id="listBody"></div></div></section>
 </main><footer>ETEC Practice • Free for every student • Built by Ayynan</footer>
@@ -471,6 +470,34 @@ function showLesson(n,play){const L=makeLevels(levelTest)[n-1];currentLevel=L;co
  <div class="row"><button class="btn primary" id="startLevel" style="width:auto">Start level test</button><button class="btn" onclick="document.getElementById('lessonCard').classList.add('hidden')">Close lesson</button></div>`;
  c.scrollIntoView({behavior:'smooth'});
  $('startLevel').onclick=()=>{test=L.test;cat=L.test==='step'?'verbal':'all';diff=L.diff;count=10;mode='level';refresh();start()};}
+
+let certData=null;
+function certHTML(d){const themes={teal:['#0f766e','#f5c542','#f7f3e8'],navy:['#123a6d','#d4af37','#f4f6fb'],maroon:['#7f1d2d','#e8c476','#faf3ec']};
+ const th=themes[d.theme]||themes.teal;
+ return '<div style="background:'+th[2]+';border:6px double '+th[1]+';outline:2px solid '+th[0]+';outline-offset:-16px;border-radius:14px;padding:44px 30px;text-align:center;color:#1c2b26;font-family:Georgia,serif">'
+ +'<div style="letter-spacing:4px;font-size:12px;color:'+th[0]+';font-weight:700">ETEC PRACTICE</div>'
+ +'<h1 style="font-size:34px;margin:14px 0 4px;color:'+th[0]+'">Certificate of Achievement</h1>'
+ +'<div style="width:90px;height:3px;background:'+th[1]+';margin:14px auto"></div>'
+ +'<p style="margin:0">This certificate is proudly presented to</p>'
+ +'<div style="font-size:40px;font-weight:700;margin:12px 0;color:#111">'+d.name+'</div>'
+ +'<p>for clearing <b>'+d.testName+' Level '+d.level+' - '+d.title+'</b><br>with a score of <b>'+d.pct+'%</b></p>'
+ +'<div style="display:flex;justify-content:space-between;margin-top:34px;font-size:13px"><span>'+d.date+'</span><span>Built by Ayynan</span></div></div>'}
+function renderCert(){if(!certData)return;const cert=$('certCard');cert.classList.remove('hidden');
+ cert.innerHTML=certHTML(certData)
+ +'<div class="card" style="margin-top:14px;text-align:left"><h3 style="margin-top:0">Customise your certificate</h3>'
+ +'<label class="small">Your name</label><input id="certName" value="'+certData.name+'" style="width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);margin:6px 0 12px;font-size:16px">'
+ +'<label class="small">Colour theme</label><div class="row" style="margin:8px 0">'
+ +'<button class="btn" onclick="setCertTheme(\'teal\')">Teal and Gold</button>'
+ +'<button class="btn" onclick="setCertTheme(\'navy\')">Navy and Gold</button>'
+ +'<button class="btn" onclick="setCertTheme(\'maroon\')">Maroon and Gold</button></div>'
+ +'<button class="btn primary" onclick="downloadCert()">Download certificate PDF</button></div>';
+ $('certName').oninput=e=>{certData.name=e.target.value||'Student';const keep=document.activeElement;
+   cert.firstChild.outerHTML=certHTML(certData)}}
+window.setCertTheme=t=>{certData.theme=t;renderCert()};
+window.downloadCert=()=>{const w=window.open('','_blank');
+ w.document.write('<html><head><title>Certificate</title><style>@page{size:A4 landscape;margin:12mm}body{margin:0}</style></head><body>'+certHTML(certData)+'</body></html>');
+ w.document.close();setTimeout(()=>w.print(),400)};
+
 // certificate + level result hook: wrap finish
 const _finish=finish;
 finish=function(){const wasLevel=mode==='level'&&currentLevel;const pct=list.length?Math.round(score/list.length*100):0;dailyProgress('bestPct',pct,true);_finish();
@@ -479,13 +506,8 @@ finish=function(){const wasLevel=mode==='level'&&currentLevel;const pct=list.len
    const name=(account()&&account().name)||'Student';
    if(!g.certs.some(c=>c.level===L.n))g.certs.push({level:L.n,name,pct,date:new Date().toLocaleDateString()});
    saveGame(g);
-   const cert=$('certCard');cert.classList.remove('hidden');
-   cert.innerHTML=`<div class="tag">CERTIFICATE OF ACHIEVEMENT</div><h1 style="font-size:38px">ETEC Practice</h1>
-   <p class="small">This certificate is proudly presented to</p><div class="scorebig" style="font-size:42px">${name}</div>
-   <p>for clearing <b>${LEVEL_TEST_NAMES[L.test]} Level ${L.n} — ${L.title}</b> with <b>${pct}%</b></p>
-   <p class="small">${new Date().toLocaleDateString()} • Built by Ayynan</p>
-   <div class="row" style="justify-content:center"><button class="btn primary" style="width:auto" onclick="window.print()">Print / save certificate</button></div>`;
-   cert.scrollIntoView({behavior:'smooth'});}
+   certData={name,theme:'teal',testName:LEVEL_TEST_NAMES[L.test],level:L.n,title:L.title,pct,date:new Date().toLocaleDateString()};
+   renderCert();}
   else{$('msg').textContent=`Level ${L.n} needs ${L.pass}% to clear. You got ${pct}%. Read the lesson and try again — you can do it.`}
   mode='practice';renderLevels();}};
 // Account (local, on this device)
