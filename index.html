@@ -232,7 +232,7 @@ for(let i=0;i<n;i++){let q,ans,exp;const name=names[rnd(0,names.length-1)],item=
   else if(type===1){let x=rnd(4,35),a=rnd(2,9),b=rnd(3,30);ans=x;q=`If ${a}x + ${b} = ${a*x+b}, what is x?`;exp=`${a}x = ${a*x}, so x = ${x}.`}
   else if(type===2){let a=rnd(3,15),b=rnd(3,15),c=rnd(3,15);ans=Math.round((a+b+c)/3);q=`Average of ${a*3}, ${b*3} and ${c*3} is?`;ans=a+b+c;q=`Average of ${a*3}, ${b*3} and ${c*3} is?`;exp=`Sum = ${(a+b+c)*3}. ÷ 3 = ${ans}.`}
   else if(type===3){let s=rnd(3,12)*10,t=rnd(2,7);ans=s*t;q=`A car travels ${s} km/h for ${t} hours. Distance?`;exp=`${s} × ${t} = ${ans} km.`}
-  else if(type===4){let a=rnd(2,8),s=rnd(2,6);ans=a+5*s*s;q=`Next number? ${a}, ${a+s}, ${a+4*s}, ${a+9*s}, ${a+16*s}, ?`;exp=`Pattern adds growing squares. Next is ${ans}.`}
+  else if(type===4){let a=rnd(2,8),s=rnd(2,6);ans=a+25*s;q=`Next number? ${a}, ${a+s}, ${a+4*s}, ${a+9*s}, ${a+16*s}, ?`;exp=`Differences grow: +${s}, +${3*s}, +${5*s}, +${7*s}, next +${9*s}. ${a+16*s} + ${9*s} = ${ans}.`}
   else if(type===5){let w=rnd(4,20),l=rnd(4,20);ans=w*l;q=`Area of rectangle ${l} × ${w} is?`;exp=`${l} × ${w} = ${ans}.`}
   else if(type===6){let price=rnd(4,20)*10,d=[10,20,25,50][rnd(0,3)];ans=price-price*d/100;q=`${item[0].toUpperCase()+item.slice(1)} price ${price} riyals, discount ${d}%. New price?`;exp=`Discount = ${price*d/100}. ${price} − ${price*d/100} = ${ans}.`}
   else if(type===7){let a=rnd(2,9),b=rnd(2,9),k=rnd(3,12);ans=b*k;q=`Ratio of boys to girls is ${a}:${b}. If boys are ${a*k}, girls are?`;exp=`Multiply ratio by ${k}: girls = ${b} × ${k} = ${ans}.`}
@@ -243,7 +243,7 @@ for(let i=0;i<n;i++){let q,ans,exp;const name=names[rnd(0,names.length-1)],item=
  else{
   if(type===0){let x=rnd(3,18),a=rnd(3,9),b=rnd(2,20);ans=x;q=`If ${a}(x + ${b}) = ${a*(x+b)}, what is x?`;exp=`x + ${b} = ${x+b}, so x = ${x}.`}
   else if(type===1){let a=rnd(6,19),b=rnd(6,19),c=rnd(11,79);ans=a*b-c;q=`What is ${a} × ${b} − ${c}?`;exp=`${a} × ${b} = ${a*b}. − ${c} = ${ans}.`}
-  else if(type===2){let w=rnd(3,12),d=rnd(4,20);ans=d/2;q=`${w} workers finish a job in ${d} days. ${w*2} workers need?`;exp=`Double workers, half time: ${d} ÷ 2 = ${ans} days.`}
+  else if(type===2){let w=rnd(3,12),d=rnd(2,10)*2;ans=d/2;q=`${w} workers finish a job in ${d} days. ${w*2} workers need?`;exp=`Double workers, half time: ${d} ÷ 2 = ${ans} days.`}
   else if(type===3){let a=rnd(2,7),r=rnd(2,4);ans=a*r*r*r;q=`Next number? ${a}, ${a*r}, ${a*r*r}, ?`;exp=`Multiply by ${r} each time. Next is ${ans}.`}
   else if(type===4){let age=rnd(8,25),y=rnd(3,15);ans=age+y;q=`${name} is ${age} years old. Age after ${y} years?`;exp=`${age} + ${y} = ${ans}.`}
   else if(type===5){let red=rnd(2,9),blue=rnd(2,9);ans=red+blue;q=`A bag has ${red} red and ${blue} blue balls. Total balls? (Probability denominator)`;exp=`${red} + ${blue} = ${ans}.`}
@@ -251,7 +251,7 @@ for(let i=0;i<n;i++){let q,ans,exp;const name=names[rnd(0,names.length-1)],item=
   else if(type===7){let x=rnd(4,20);ans=x*x-1;q=`If x = ${x}, what is x² − 1?`;exp=`${x}² = ${x*x}. − 1 = ${ans}.`}
   else if(type===8){let p=rnd(5,40)*5;ans=p*120/100;q=`Price ${p} riyals increases by 20%. New price?`;exp=`20% of ${p} = ${p/5}. New = ${ans}.`}
   else if(type===9){let a=rnd(3,12),b=rnd(3,12),c=rnd(3,12);ans=a+b+c;q=`Average of three numbers is ${Math.round((a+b+c)/3)} approx. Their sum if numbers are ${a*3}, ${b*3}, ${c*3} divided by 3 is?`;exp=`(${a*3}+${b*3}+${c*3}) ÷ 3 = ${ans}.`}
-  else if(type===10){let s=rnd(40,120),t=rnd(2,6);ans=s/t;q=`Travel ${s} km in ${t} hours. Speed km/h?`;exp=`${s} ÷ ${t} = ${ans}.`}
+  else if(type===10){let t=rnd(2,6),ans=rnd(20,90),s=ans*t;q=`Travel ${s} km in ${t} hours. Speed km/h?`;exp=`${s} ÷ ${t} = ${ans}.`}
   else{let a=rnd(7,25),b=rnd(7,25);ans=(a+b)*(a-b);q=`What is (${a} + ${b}) × (${a} − ${b})?`;exp=`${a+b} × ${a-b} = ${ans}.`}}
  let oo=opts(ans,diff==='hard'?24:12);out.push({test:forTest||'gat',cat:'quant',diff,q,o:oo.o,a:oo.a,e:exp,id:'g'+(forTest||'gat')+diff+q})}
 return out}
