@@ -250,9 +250,9 @@ for(let i=0;i<n;i++){let q,ans,exp;const name=names[rnd(0,names.length-1)],item=
   else if(type===7){let x=rnd(4,20);ans=x*x-1;q=`If x = ${x}, what is x² − 1?`;exp=`${x}² = ${x*x}. − 1 = ${ans}.`}
   else if(type===8){let p=rnd(5,40)*5;ans=p*120/100;q=`Price ${p} riyals increases by 20%. New price?`;exp=`20% of ${p} = ${p/5}. New = ${ans}.`}
   else if(type===9){let a=rnd(24,96),b=rnd(24,96),c=rnd(24,96);while((a+b+c)%3)a++;ans=(a+b+c)/3;q=`Average of ${a}, ${b} and ${c} is?`;exp=`Sum = ${a+b+c}. ${a+b+c} ÷ 3 = ${ans}.`}
-  else if(type===10){let t=rnd(2,6),ans=rnd(20,90),s=ans*t;q=`Travel ${s} km in ${t} hours. Speed km/h?`;exp=`${s} ÷ ${t} = ${ans}.`}
+  else if(type===10){let t=rnd(2,6);ans=rnd(20,90);let s=ans*t;q=`Travel ${s} km in ${t} hours. Speed km/h?`;exp=`${s} ÷ ${t} = ${ans}.`}
   else{let a=rnd(7,25),b=rnd(7,25);ans=(a+b)*(a-b);q=`What is (${a} + ${b}) × (${a} − ${b})?`;exp=`${a+b} × ${a-b} = ${ans}.`}}
- let oo=opts(ans,diff==='hard'?24:12);if(!oo.o.includes(String(ans)))oo={o:[String(ans),String(ans+7),String(ans-5),String(ans+13)],a:0};out.push({test:forTest||'gat',cat:'quant',diff,q,o:oo.o,a:oo.a,e:exp,id:'g'+(forTest||'gat')+diff+q})}
+ if(!Number.isFinite(ans))continue;let oo=opts(ans,diff==='hard'?24:12);if(!oo.o.includes(String(ans))||oo.o.some(x=>x==='NaN'||x==='undefined'))oo={o:[String(ans),String(ans+7),String(ans-5),String(ans+13)],a:0};out.push({test:forTest||'gat',cat:'quant',diff,q,o:oo.o,a:oo.a,e:exp,id:'g'+(forTest||'gat')+diff+q})}
 return out}
 function genVerbal(diff){const banks={
 easy:[['Synonym of "big"?',['small','large','thin','weak'],1,'Large means big.'],['Opposite of "hot"?',['warm','cold','dry','bright'],1,'Opposite of hot is cold.'],['Choose correct: I ___ a student.',['is','am','are','be'],1,'I am.'],['Synonym of "quick"?',['slow','fast','late','soft'],1,'Quick means fast.']],
@@ -275,7 +275,7 @@ function saveS(){localStorage.setItem('etec_settings',JSON.stringify(S));applyS(
 function applyS(){document.body.classList.toggle('dark',S.dark);document.documentElement.style.setProperty('--fs',S.font+'px');
 $('setDark').checked=S.dark;$('setTimer').checked=S.timer;$('setExp').checked=S.exp;$('setSound').checked=S.sound;$('setFont').value=S.font;$('setGoal').value=S.goal;$('setCount').value=S.count}
 function chips(el,obj,get,set){el.innerHTML='';Object.entries(obj).forEach(([k,v])=>{const b=document.createElement('button');b.className='btn'+(get()===k?' sel':'');b.textContent=v;b.onclick=()=>{set(k);refresh()};el.appendChild(b)})}
-let BANK=allQuestions();
+let BANK=allQuestions().filter(q=>q&&q.q&&Array.isArray(q.o)&&q.o.length===4&&new Set(q.o).size===4&&q.a>=0&&q.a<4&&q.o.every(x=>x!==undefined&&x!==null&&String(x)!=='NaN'&&String(x)!=='undefined'&&String(x).trim()!==''));
 function pool(){let seen=new Set(JSON.parse(localStorage.getItem('etec_seen')||'[]'));
  let p=BANK.filter(q=>(test==='all'||q.test===test)&&(cat==='all'||q.cat===cat)&&(diff==='all'||q.diff===diff)&&TEST_CATS[test].includes(q.cat));
  let fresh=p.filter(q=>!seen.has(q.id));
@@ -295,7 +295,7 @@ function progress(){const h=JSON.parse(localStorage.getItem('etec_history')||'[]
  $('goalText').textContent=`Daily goal: ${today} / ${S.goal} questions today`;$('goalBar').style.width=Math.min(100,today/S.goal*100)+'%'}
 function show(id){['home','quiz','result','listView'].forEach(x=>$(x).classList.toggle('hidden',x!==id));window.scrollTo({top:0,behavior:'smooth'})}
 function beep(ok){if(!S.sound)return;try{const a=new AudioContext(),o=a.createOscillator();o.frequency.value=ok?880:220;o.connect(a.destination);o.start();o.stop(a.currentTime+.15)}catch(e){}}
-function start(){let p=mode==='mistakes'?JSON.parse(localStorage.getItem('etec_mistakes')||'[]'):pool();
+function start(){let p=mode==='mistakes'?JSON.parse(localStorage.getItem('etec_mistakes')||'[]').filter(q=>q&&Array.isArray(q.o)&&q.o.length===4&&q.o.every(x=>String(x)!=='NaN'&&String(x)!=='undefined')):pool();
  if(!p.length){alert('No saved mistakes yet. Do a practice first.');return}
  list=[...p].sort(()=>Math.random()-.5).slice(0,Math.min(count,p.length));
  let seen=new Set(JSON.parse(localStorage.getItem('etec_seen')||'[]'));list.forEach(q=>seen.add(q.id||q.q));
