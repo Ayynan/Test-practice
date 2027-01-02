@@ -310,16 +310,23 @@ function renderBoxes(){const el=$('qBoxes');if(!el)return;const pb=$('prevBtn');
   if(flags.has(i))b.classList.add('flag');else if(answers[i]!==undefined)b.classList.add('done');
   if(i===idx)b.classList.add('current');b.textContent=i+1;b.title='Question '+(i+1);
   b.onclick=()=>{idx=i;render()};el.appendChild(b)})}
-function render(){answered=false;if(typeof renderBoxes==='function')renderBoxes();const q=list[idx];$('qnum').textContent=`Question ${idx+1} of ${list.length}`;$('score').textContent=mode==='exam'?'Exam mode':'Score '+score;
+function render(){answered=!!answers[idx];if(typeof renderBoxes==='function')renderBoxes();const q=list[idx];$('qnum').textContent=`Question ${idx+1} of ${list.length}`;$('score').textContent=mode==='exam'?'Exam mode':'Score '+score;
  $('fill').style.width=(idx/list.length*100)+'%';$('qtag').textContent=TESTS[q.test][0]+' • '+(q.sub||(q.cat==='quant'?'Math':q.cat==='science'?'Science':q.test==='step'?'English Grammar':'Verbal'));$('qdiff').textContent=q.diff;
  $('flagBtn').textContent=flags.has(idx)?'Flagged':'Flag';$('qtext').textContent=q.q;$('exp').classList.add('hidden');$('next').classList.add('hidden');$('opts').innerHTML='';
  q.o.forEach((t,i)=>{const b=document.createElement('button');b.className='btn opt';b.innerHTML=`<span class="letter">${'ABCD'[i]}</span><span></span>`;b.lastChild.textContent=t;
- b.onclick=()=>choose(i,b);$('opts').appendChild(b)})}
-function choose(i,btn){if(answered||paused)return;answered=true;const q=list[idx],ok=i===q.a;answers[idx]={q,chosen:i,ok};if(ok)score++;beep(ok);dailyProgress('answered',1);if(q.diff==='hard')dailyProgress('hard',1);renderBoxes();
+ b.onclick=()=>choose(i,b);$('opts').appendChild(b)});
+ const prevAns=answers[idx];
+ if(prevAns){const btns=$('opts').children;
+  if(mode!=='exam'){btns[prevAns.chosen].classList.add(prevAns.ok?'correct':'wrong');btns[q.a].classList.add('correct');
+   if(S.exp){$('exp').textContent=(prevAns.ok?'Correct. ':'Not correct. ')+q.e;$('exp').classList.remove('hidden')}}
+  else btns[prevAns.chosen].classList.add('sel');
+  $('next').classList.remove('hidden');$('next').textContent=idx===list.length-1?'See result':'Next question'}}
+function choose(i,btn){if(paused)return;const q=list[idx],ok=i===q.a;const prevAns=answers[idx];if(prevAns&&prevAns.chosen===i)return;if(prevAns&&prevAns.ok)score--;answered=true;answers[idx]={q,chosen:i,ok};if(ok)score++;beep(ok);if(!prevAns){dailyProgress('answered',1);if(q.diff==='hard')dailyProgress('hard',1)}renderBoxes();
+ [...$('opts').children].forEach(x=>x.classList.remove('correct','wrong','sel'));
  if(mode!=='exam'){btn.classList.add(ok?'correct':'wrong');$('opts').children[q.a].classList.add('correct');
   if(S.exp){$('exp').textContent=(ok?'Correct. ':'Not correct. ')+q.e;$('exp').classList.remove('hidden')}}
  else btn.classList.add('sel');
- if(!ok){let m=JSON.parse(localStorage.getItem('etec_mistakes')||'[]');if(!m.some(x=>x.q===q.q)){m.push(q);localStorage.setItem('etec_mistakes',JSON.stringify(m))}}
+ {let m=JSON.parse(localStorage.getItem('etec_mistakes')||'[]');if(ok){m=m.filter(x=>x.q!==q.q)}else if(!m.some(x=>x.q===q.q)){m.push(q)}localStorage.setItem('etec_mistakes',JSON.stringify(m))}
  $('score').textContent=mode==='exam'?'Exam mode':'Score '+score;$('next').classList.remove('hidden');$('next').textContent=idx===list.length-1?'See result':'Next question'}
 $('next').onclick=()=>{idx++;idx<list.length?render():finish()};
 $('prevBtn').onclick=()=>{if(idx>0){idx--;render()}};
