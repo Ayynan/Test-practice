@@ -337,7 +337,7 @@ $('skipBtn').onclick=()=>{const used=new Set(list.map(x=>x.id||x.q));
 $('flagBtn').onclick=()=>{flags.has(idx)?flags.delete(idx):flags.add(idx);renderFlag()};function renderFlag(){$('flagBtn').textContent=flags.has(idx)?'Flagged':'Flag';renderBoxes()}
 $('pauseBtn').onclick=()=>{paused=!paused;$('pauseBtn').textContent=paused?'Resume':'Pause';$('opts').style.opacity=paused?.25:1};
 $('quitBtn').onclick=()=>{if(confirm('Quit this practice?')){clearInterval(tick);show('home');refresh()}};
-function finish(){clearInterval(tick);const pct=Math.round(score/list.length*100),secs=Math.round((Date.now()-started)/1000);
+function finish(){const missing=list.findIndex((q,i)=>!answers[i]);if(missing>=0){idx=missing;render();alert('Question '+(missing+1)+' is not answered yet. Solve that question first.');return}clearInterval(tick);const pct=Math.round(score/list.length*100),secs=Math.round((Date.now()-started)/1000);
  const h=JSON.parse(localStorage.getItem('etec_history')||'[]');h.push({day:new Date().toISOString().slice(0,10),test,score,total:list.length,pct,secs});localStorage.setItem('etec_history',JSON.stringify(h));if(typeof syncUp==='function')syncUp();
  show('result');$('review').classList.add('hidden');$('final').textContent=pct+'%';
  $('msg').textContent=pct>=80?'Excellent. You are ready for harder questions.':pct>=50?'Good work. Review your mistakes and try again.':'Keep going. Every practice makes you stronger.';
